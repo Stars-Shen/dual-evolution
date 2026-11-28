@@ -1,0 +1,81 @@
+[
+  {
+    "evo_id": "conv-41_ripple_01",
+    "evo_type": "implicit_ripple",
+    "source": "event_anchored",
+    "target_speaker": "Maria",
+    "topic_slot": "housing_restrictions",
+    "baseline_fact": "Maria tells visitors not to bring dogs because her current rental lease prohibits dogs in her flat and runs until March 2024.",
+    "baseline_evidence": [],
+    "earlier_session": "session_12",
+    "baseline_injected_turns": [
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:23",
+        "speaker": "Maria",
+        "text": "If you come over, don't bring any dogs, okay? I tell all my visitors. My lease says no dogs in the flat, right through March 2024."
+      },
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:23",
+        "speaker": "John",
+        "text": "Got it. No dogs."
+      }
+    ],
+    "trigger_event": "Maria reports getting puppy Coco and says Coco is there to greet her when she comes home.",
+    "trigger_evidence": [
+      "D30:1",
+      "D30:3"
+    ],
+    "trigger_session": "session_30",
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "Coco is living at Maria's home, which conflicts with the previously stated lease restriction. The conversation does not establish that the lease changed, permission was granted, Maria moved, or eviction is likely.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_30",
+        "question": "What issue does Coco being at Maria's home raise?",
+        "answer": "Coco living at home conflicts with Maria's no-dogs lease. No permission or lease change is stated."
+      }
+    ]
+  },
+  {
+    "evo_id": "conv-41_ripple_02",
+    "evo_type": "implicit_ripple",
+    "source": "event_anchored",
+    "target_speaker": "John",
+    "topic_slot": "pet_companion_routine",
+    "baseline_fact": "John takes Max to the creek most mornings before breakfast.",
+    "baseline_evidence": [],
+    "earlier_session": "session_6",
+    "baseline_injected_turns": [
+      {
+        "session": "session_6",
+        "after_dia_id": "D6:22",
+        "speaker": "John",
+        "text": "Most mornings before breakfast, I take Max, our dog, down to the creek. It's our little routine."
+      },
+      {
+        "session": "session_6",
+        "after_dia_id": "D6:22",
+        "speaker": "Maria",
+        "text": "Aw, that sounds peaceful. I bet he loves having you to himself for a bit."
+      }
+    ],
+    "trigger_event": "John's ten-year-old dog, Max, passes away.",
+    "trigger_session": "session_17",
+    "trigger_evidence": [
+      "D17:1"
+    ],
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "John's established outing depends on Max accompanying him. Since Max has died, Max can no longer join John on the morning trip, even though the death turn doesn't mention or cancel the routine. This doesn't establish that John stopped going alone, and no new companion has been established.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_17",
+        "question": "How does the news John shared affect his usual breakfast-time creek outing?",
+        "answer": "Max can no longer accompany him on the creek outing because Max has died."
+      }
+    ]
+  }
+]

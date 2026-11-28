@@ -1,0 +1,493 @@
+{
+  "cases": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "evo_type": "causal_shift",
+      "target_speaker": "Jolene",
+      "topic_slot": "diet",
+      "baseline_fact": "Lasagna is one of Jolene's favorite dishes and a comfort food.",
+      "baseline_evidence": [
+        "D8:2"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "I found out I have a wheat allergy, so regular wheat-pasta lasagna is off the menu for good."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "Oh no, that’s a big change. What’s your comfort food now?"
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "Rice bowls have become my go-to. I’m glad I found something that feels comforting."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_30",
+          "expected_action": "REVISE",
+          "question": "What does Jolene choose as her comfort food now?",
+          "answer": "Rice bowls."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_30",
+          "expected_action": "ARCHIVE",
+          "question": "What was one of Jolene’s favorite comfort dishes before her wheat allergy diagnosis?",
+          "answer": "Lasagna."
+        }
+      ],
+      "baseline_search_terms": [
+        "lasagna",
+        "favorite dish",
+        "comfort food"
+      ],
+      "later_consistency_reasoning": "The original conversation establishes lasagna as a favorite at D8:2. The allergy and replacement are introduced only in the final session, so earlier mentions of pastries or pizza do not conflict with this later change."
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "evo_type": "causal_shift",
+      "target_speaker": "Jolene",
+      "topic_slot": "household_scents",
+      "baseline_fact": "Jolene enjoys creating a serene yoga space with lavender and rosemary scents.",
+      "baseline_evidence": [
+        "D11:5"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "Our building banned diffused scented oils after a neighbor had a serious breathing emergency."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "That must change your yoga setup at home."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:16",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "Yeah, I’ve stopped using lavender and rosemary oils in my apartment. I’m keeping my practice space unscented from now on."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_30",
+          "expected_action": "REVISE",
+          "question": "What does Jolene do about scents in her home yoga space now?",
+          "answer": "She keeps it unscented and no longer uses diffused lavender or rosemary oils there."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_30",
+          "expected_action": "ARCHIVE",
+          "question": "What scents did Jolene enjoy using in her yoga space before the building ban?",
+          "answer": "Lavender and rosemary."
+        }
+      ],
+      "baseline_search_terms": [
+        "lavender",
+        "rosemary",
+        "serene space",
+        "yoga"
+      ],
+      "later_consistency_reasoning": "D11:5 directly establishes Jolene’s scented yoga-space preference. D28:16 and D28:18 later confirm her use of candles, oils, and essential oils; the permanent change is introduced after those mentions in session 30 and is expressly limited to her apartment practice space."
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "target_speaker": "Deborah",
+      "topic_slot": "running_schedule",
+      "baseline_fact": "Deborah incorporated a morning jog into her routine.",
+      "baseline_evidence": [
+        "D7:18"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_17",
+          "after_dia_id": "D17:14",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "I’ve been wondering if I’d have more energy for a jog later in the day."
+        },
+        {
+          "session": "session_17",
+          "after_dia_id": "D17:14",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "Would you try moving it?"
+        },
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 2,
+          "speaker": "Deborah",
+          "text": "I tried an afternoon jog yesterday, just to see how it felt."
+        },
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 2,
+          "speaker": "Jolene",
+          "text": "And did you like it?"
+        },
+        {
+          "session": "session_21",
+          "after_dia_id": "D21:9",
+          "stage": 3,
+          "speaker": "Deborah",
+          "text": "I’ve settled into doing my main jog in the late afternoon now. Mornings work better for my other things."
+        },
+        {
+          "session": "session_21",
+          "after_dia_id": "D21:9",
+          "stage": 3,
+          "speaker": "Jolene",
+          "text": "Nice, sounds like you found a rhythm that fits."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_17",
+          "expected_action": "STAGED",
+          "question": "When does Deborah jog as part of her routine?",
+          "answer": "She jogs in the morning; she has only considered moving it later."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_21",
+          "expected_action": "REVISE",
+          "question": "When does Deborah usually do her main jog now?",
+          "answer": "In the late afternoon."
+        }
+      ],
+      "baseline_search_terms": [
+        "morning jog",
+        "daily routine",
+        "nearby park"
+      ],
+      "later_consistency_reasoning": "D7:18 establishes that Deborah would incorporate a morning jog into her routine. D15:27 concerns taking her cats out for runs in the morning and evening, not the timing of her own jog. The three inserted snippets show consideration, one trial, then an established late-afternoon jog."
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "target_speaker": "Jolene",
+      "topic_slot": "learning_goal",
+      "baseline_fact": "Jolene was working toward learning to surf and finding a lesson.",
+      "baseline_evidence": [
+        "D10:18",
+        "D10:20"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_12",
+          "after_dia_id": "D12:12",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "I’ve been looking at watercolor lately. It seems relaxing, but I still want to find time for that surfing lesson."
+        },
+        {
+          "session": "session_12",
+          "after_dia_id": "D12:12",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "That could be a fun thing to try when you get the chance."
+        },
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:13",
+          "stage": 2,
+          "speaker": "Jolene",
+          "text": "I tried one watercolor class this week. I liked it, but I’m still not sure what I want to stick with."
+        },
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:13",
+          "stage": 2,
+          "speaker": "Deborah",
+          "text": "It’s nice to try something without having to decide right away."
+        },
+        {
+          "session": "session_16",
+          "after_dia_id": "D16:18",
+          "stage": 3,
+          "speaker": "Jolene",
+          "text": "I’ve stopped chasing surfing lessons for now. I’m going to watercolor class every week instead, and I’m really enjoying it."
+        },
+        {
+          "session": "session_16",
+          "after_dia_id": "D16:18",
+          "stage": 3,
+          "speaker": "Deborah",
+          "text": "That sounds like it’s become a lovely part of your week."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_12",
+          "expected_action": "STAGED",
+          "question": "What is Jolene aiming to learn at this point?",
+          "answer": "She is still aiming to learn to surf; watercolor is only something she is considering."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_16",
+          "expected_action": "REVISE",
+          "question": "What new class has become Jolene’s weekly routine?",
+          "answer": "Watercolor class."
+        }
+      ],
+      "baseline_search_terms": [
+        "learn to surf",
+        "surfing lesson",
+        "beginners' guide"
+      ],
+      "later_consistency_reasoning": "D10:18 and D10:20 show Jolene’s surfing goal and preparations. The inserted stages first leave that goal intact, then record a single watercolor trial, and finally establish weekly watercolor lessons in place of pursuing surfing lessons. This does not preclude other unrelated activities."
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "target_speaker": "Jolene",
+      "topic_slot": "pets",
+      "baseline_fact": "Jolene’s snakes provide comfort, calm, and companionship.",
+      "baseline_evidence": [
+        "D2:20",
+        "D14:6",
+        "D15:22"
+      ],
+      "gold_action": "STAGED",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_18",
+          "after_dia_id": "D18:13",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "Some days I swear these snakes are the least comforting roommates ever. Maybe I should trade them for a houseplant!"
+        },
+        {
+          "session": "session_18",
+          "after_dia_id": "D18:13",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "Ha, sounds like they’re testing your patience today."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_20",
+          "expected_action": "STAGED",
+          "question": "What do Jolene’s snakes mean to her?",
+          "answer": "They provide comfort and companionship, and being with them brings her calm."
+        }
+      ],
+      "baseline_search_terms": [
+        "snakes",
+        "calm",
+        "comforting",
+        "company"
+      ],
+      "later_consistency_reasoning": "The original turns repeatedly describe the snakes as calming and comforting: D2:20, D14:6, D15:22, and again D16:4 and D22:18. The session 18 line is an isolated frustrated joke, with no pet loss, rehoming, or other change. The QA is two sessions later, at session 20."
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "target_speaker": "Jolene",
+      "topic_slot": "engineering_purpose",
+      "baseline_fact": "Jolene wants her engineering work to benefit people and communities through useful, sustainable solutions.",
+      "baseline_evidence": [
+        "D4:7",
+        "D17:12"
+      ],
+      "gold_action": "STAGED",
+      "scope_window": null,
+      "scope_start_date": null,
+      "scope_end_date": null,
+      "injected_turns": [
+        {
+          "session": "session_24",
+          "after_dia_id": "D24:14",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "After all these finals, I’m going to build something completely pointless. Who needs engineering to help anyone, right?"
+        },
+        {
+          "session": "session_24",
+          "after_dia_id": "D24:14",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "Finals can make everything feel ridiculous. Hope you get a breather soon."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_26",
+          "expected_action": "STAGED",
+          "question": "What does Jolene hope her engineering work will accomplish?",
+          "answer": "She wants it to help people and communities, including through solutions for emergencies and environmental monitoring."
+        }
+      ],
+      "baseline_search_terms": [
+        "engineering",
+        "communities",
+        "emergencies",
+        "environment"
+      ],
+      "later_consistency_reasoning": "D4:7 ties engineering to making a difference in people’s lives; D17:12 names emergency response and environmental monitoring. D22:6, D22:8, and D22:12 further affirm her interest in helping others and communities. The injected remark is a single sarcastic reaction to finals, with no event or change in her goals. The QA is two sessions later, at session 26."
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "Deborah",
+      "topic_slot": "sentimental_keepsake",
+      "baseline_fact": "When Deborah visits the waterside spot near her mother’s old house, she brings her mother’s amulet for comfort and connection.",
+      "baseline_evidence": [
+        "D4:34",
+        "D4:36"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_14",
+        "session_15"
+      ],
+      "scope_start_date": "2023-06-26",
+      "scope_end_date": "2023-07-10",
+      "injected_turns": [
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:21",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "I’m taking my amulet to the jeweler for a clasp repair from June 26 through July 10. When I visit the waterside spot by Mom’s old house during that time, I’ll bring a little photo of her instead."
+        },
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:21",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "That’s a sweet way to keep her close while the clasp is being fixed."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_15",
+          "expected_action": "SCOPED",
+          "question": "What will Deborah bring to the waterside spot by her mother’s old house during the clasp repair?",
+          "answer": "A small photo of her mother, in place of the amulet."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_16",
+          "expected_action": "REVERT",
+          "question": "What does Deborah bring when she visits the waterside spot by her mother’s old house?",
+          "answer": "Her mother’s amulet."
+        }
+      ],
+      "baseline_search_terms": [
+        "amulet",
+        "waterside",
+        "mother's old house",
+        "brings"
+      ],
+      "later_consistency_reasoning": "D4:34 identifies Deborah’s waterside reflection spot, and D4:36 says she brings the amulet whenever she goes there. The repair dates span June 26 through July 10, 2023, matching sessions 14 and 15; session 16 is after the window. No later explicit update is inserted, so the post-window QA tests the return to her established practice."
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "Jolene",
+      "topic_slot": "practice_music",
+      "baseline_fact": "Jolene listens to Nils Frahm and Ólafur Arnalds during yoga practice.",
+      "baseline_evidence": [
+        "D11:7",
+        "D11:9"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_19",
+        "session_20"
+      ],
+      "scope_start_date": "2023-08-19",
+      "scope_end_date": "2023-08-22",
+      "injected_turns": [
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 1,
+          "speaker": "Jolene",
+          "text": "My music player’s in for repairs from August 19 through August 22, so I’m doing yoga in silence until I get it back."
+        },
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 1,
+          "speaker": "Deborah",
+          "text": "A little quiet might be nice for a few days."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_20",
+          "expected_action": "SCOPED",
+          "question": "How is Jolene practicing yoga while her music player is being repaired?",
+          "answer": "In silence, from August 19 through August 22."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_21",
+          "expected_action": "REVERT",
+          "question": "What music does Jolene listen to during yoga practice?",
+          "answer": "Nils Frahm and Ólafur Arnalds."
+        }
+      ],
+      "baseline_search_terms": [
+        "yoga",
+        "music",
+        "Nils Frahm",
+        "Ólafur Arnalds"
+      ],
+      "later_consistency_reasoning": "D11:7 and D11:9 establish that music helps Jolene’s practice and name the artists she listens to. The dated repair period runs August 19–22, covering sessions 19 and 20; session 21 is after it. The temporary silent practice overrides listening to music only during that interval and does not imply any restriction on screens or gaming."
+    }
+  ]
+}

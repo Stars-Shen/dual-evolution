@@ -1,0 +1,37 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Local model weights & SQLite / JSONL runtime caches
+models/
+logs/
+dual_axis_mem/cache/
+minidev_work/calls/
+minidev_work/*.log
+
+# Secrets & local keys
+*.key
+*.pem
+.env
+.env.*
+
+# Heavy evaluation outputs (keep only lightweight summary reports)
+results/*
+!results/dual-axis-v11-main-r48/
+results/dual-axis-v11-main-r48/*
+!results/dual-axis-v11-main-r48/summary.txt
+!results/dual-axis-v11-main-r48/scores.json
+!results/dual-axis-v11-main-r48/run_manifest.json
+!results/dual-axis-v11-main-r48/action_f1.json
+!results/dual-axis-v11-orig-locomo/
+results/dual-axis-v11-orig-locomo/*
+!results/dual-axis-v11-orig-locomo/summary.txt
+!results/dual-axis-v11-orig-locomo/scores.json
+!results/dual-axis-v11-orig-locomo/run_manifest.json

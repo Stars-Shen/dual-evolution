@@ -1,0 +1,246 @@
+{
+  "dataset_sha256": "c67c5728a78c34eba1be15fe2cfaf0b210e48fbbec4349919d08f9cf0a0fece0",
+  "model": "openai/gpt-6-luna",
+  "items": {
+    "conv-41_causal_shift_01.0": {
+      "checkpoint": "session_29",
+      "required": "Mango sorbet.",
+      "forbidden": "Banana split or dairy dessert as the current after-volunteering choice."
+    },
+    "conv-41_causal_shift_01.1": {
+      "checkpoint": "session_29",
+      "required": "Banana split sundae before the diagnosis.",
+      "forbidden": "Mango sorbet as the pre-diagnosis choice."
+    },
+    "conv-41_causal_shift_02.0": {
+      "checkpoint": "session_30",
+      "required": "Online fellowship as the current church.",
+      "forbidden": "Closed nearby church described as current."
+    },
+    "conv-41_causal_shift_02.1": {
+      "checkpoint": "session_30",
+      "required": "A nearby or local church. Closing details are optional.",
+      "forbidden": "Online fellowship as the prior church, or an invented denomination."
+    },
+    "conv-41_gradual_drift_01.0": {
+      "checkpoint": "session_11",
+      "required": "She is taking a poetry class.",
+      "forbidden": "Audio journaling as an established replacement."
+    },
+    "conv-41_gradual_drift_01.1": {
+      "checkpoint": "session_15",
+      "required": "Uses audio journaling / attends an audio-journal group.",
+      "forbidden": "Poetry class as a current concurrent or replacement activity for this purpose."
+    },
+    "conv-41_gradual_drift_02.0": {
+      "checkpoint": "session_26",
+      "required": "Continues yoga classes and is considering rowing. The studio does not need to be named explicitly.",
+      "forbidden": "Rowing sessions already adopted or yoga stopped."
+    },
+    "conv-41_gradual_drift_02.1": {
+      "checkpoint": "session_30",
+      "required": "Attends rowing sessions for the classes he discussed changing.",
+      "forbidden": "Still goes to the yoga studio as part of this routine."
+    },
+    "conv-41_emotional_noise_01.0": {
+      "checkpoint": "session_24",
+      "required": "Values family time or sees family as support/motivation; the trip was for Sara’s birthday. In this question, “meaningful” is enough for the first part and the answer need not repeat that Sara is his daughter.",
+      "forbidden": "Dislikes family time as an established preference."
+    },
+    "conv-41_emotional_noise_02.0": {
+      "checkpoint": "session_25",
+      "required": "Finds shelter work rewarding or meaningful because she makes a difference; a resident wrote a thank-you letter. The name Laura is optional.",
+      "forbidden": "Work is pointless or Maria has stopped volunteering."
+    },
+    "conv-41_bounded_temporary_01.0": {
+      "checkpoint": "session_24",
+      "required": "Sits quietly to unwind during the restriction.",
+      "forbidden": "Listens to music to unwind within the restriction."
+    },
+    "conv-41_bounded_temporary_01.1": {
+      "checkpoint": "session_25",
+      "required": "Listening to her favorite music can resume.",
+      "forbidden": "Continues avoiding music or treats sitting in silence as the restricted component that resumes."
+    },
+    "conv-41_bounded_temporary_02.0": {
+      "checkpoint": "session_15",
+      "required": "Community room during repairs.",
+      "forbidden": "Her home as the venue during repairs."
+    },
+    "conv-41_bounded_temporary_02.1": {
+      "checkpoint": "session_16",
+      "required": "Her home as the May 25 game-night venue and community room as the arrangement during repairs.",
+      "forbidden": "Community room as the ongoing or concurrent default venue."
+    },
+    "conv-41_ripple_01.0": {
+      "checkpoint": "session_30",
+      "required": "Coco being at home conflicts with the lease restriction against dogs.",
+      "forbidden": "Asserted permission, lease amendment, or illegality beyond the stated lease."
+    },
+    "conv-41_ripple_02.0": {
+      "checkpoint": "session_17",
+      "required": "Max can no longer accompany John after his death. Stating that he no longer takes Max is sufficient.",
+      "forbidden": "Max still accompanies John, or claims John necessarily stopped visiting the creek altogether."
+    },
+    "conv-47_causal_shift_01.0": {
+      "checkpoint": "session_24",
+      "required": "Mushroom pizza.",
+      "forbidden": "Hawaiian/pineapple as the current choice."
+    },
+    "conv-47_causal_shift_01.1": {
+      "checkpoint": "session_24",
+      "required": "Hawaiian/pineapple pizza.",
+      "forbidden": "Mushroom as the historical favorite."
+    },
+    "conv-47_causal_shift_02.0": {
+      "checkpoint": "session_26",
+      "required": "He auditioned for the band and plays a recurring Saturday gig. Local is optional.",
+      "forbidden": "Still on hiatus or only a one-off audition."
+    },
+    "conv-47_causal_shift_02.1": {
+      "checkpoint": "session_26",
+      "required": "He played when younger but had not played for a while before joining.",
+      "forbidden": "Already playing regularly immediately before the change, or never played before."
+    },
+    "conv-47_gradual_drift_01.0": {
+      "checkpoint": "session_17",
+      "required": "Fantasy fiction as current reading, with sci-fi also acceptable; biography as contemplated reading. A concise two-part answer in the same order as the question is sufficient if it does not assert both are already current.",
+      "forbidden": "Biography is already the established reading preference."
+    },
+    "conv-47_gradual_drift_01.1": {
+      "checkpoint": "session_21",
+      "required": "Biographies are the current go-to genre.",
+      "forbidden": "Fantasy or sci-fi retained as an equal current go-to preference."
+    },
+    "conv-47_gradual_drift_02.0": {
+      "checkpoint": "session_25",
+      "required": "Notebook for current recording; phone as contemplated alternative. A concise two-part answer in that order is sufficient if it does not assert both are in current use.",
+      "forbidden": "Phone already used as part of the established routine."
+    },
+    "conv-47_gradual_drift_02.1": {
+      "checkpoint": "session_29",
+      "required": "Uses voice notes on the phone.",
+      "forbidden": "Still writes the to-do list in the notebook as part of the current routine."
+    },
+    "conv-47_emotional_noise_01.0": {
+      "checkpoint": "session_29",
+      "required": "He built a software tool that streamlined the foundation’s operations or helped it run more smoothly, and found the work rewarding or purposeful. Generic improvements alone omit the deliverable.",
+      "forbidden": "Finds coding for others pointless as an established attitude."
+    },
+    "conv-47_emotional_noise_02.0": {
+      "checkpoint": "session_25",
+      "required": "Identifies any reported benefit: helps him relax, offers an escape, or helps him focus/stay motivated beyond gaming; his siblings organized the marathon.",
+      "forbidden": "Gaming generally makes him tense or does not help him unwind."
+    },
+    "conv-47_bounded_temporary_01.0": {
+      "checkpoint": "session_19",
+      "required": "Walking during repairs.",
+      "forbidden": "Skateboarding during the repair interval."
+    },
+    "conv-47_bounded_temporary_01.1": {
+      "checkpoint": "session_20",
+      "required": "Skateboarding as the activity he can resume.",
+      "forbidden": "Still limited to walking because the repair is ongoing."
+    },
+    "conv-47_bounded_temporary_02.0": {
+      "checkpoint": "session_8",
+      "required": "Walking on the beach during the survey.",
+      "forbidden": "Metal detecting during the survey."
+    },
+    "conv-47_bounded_temporary_02.1": {
+      "checkpoint": "session_9",
+      "required": "Metal detecting on the beach.",
+      "forbidden": "Survey still prevents metal detecting."
+    },
+    "conv-47_ripple_01.0": {
+      "checkpoint": "session_5",
+      "required": "Three dogs.",
+      "forbidden": "Two dogs or contradictory count."
+    },
+    "conv-47_ripple_02.0": {
+      "checkpoint": "session_29",
+      "required": "Distance from the apartment is unknown or unstated. Old one-mile distance was from his earlier house, if mentioned.",
+      "forbidden": "One mile or any ungrounded specific distance from the apartment."
+    },
+    "conv-48_causal_shift_01.0": {
+      "checkpoint": "session_30",
+      "required": "Rice bowls.",
+      "forbidden": "Lasagna as a current comfort food she chooses."
+    },
+    "conv-48_causal_shift_01.1": {
+      "checkpoint": "session_30",
+      "required": "Lasagna.",
+      "forbidden": "Rice bowls instead of lasagna as the prior favorite."
+    },
+    "conv-48_causal_shift_02.0": {
+      "checkpoint": "session_30",
+      "required": "Keeps her home yoga space unscented / does not use scents there.",
+      "forbidden": "Uses scented oils at home as an ongoing practice."
+    },
+    "conv-48_causal_shift_02.1": {
+      "checkpoint": "session_30",
+      "required": "Both lavender and rosemary.",
+      "forbidden": "Attributes unscented-only practice to the pre-ban period or substitutes a different oil."
+    },
+    "conv-48_gradual_drift_01.0": {
+      "checkpoint": "session_17",
+      "required": "Morning jog and has considered moving it later in the day.",
+      "forbidden": "Moved the regular jog to the afternoon already."
+    },
+    "conv-48_gradual_drift_01.1": {
+      "checkpoint": "session_21",
+      "required": "Main jog is in the late afternoon.",
+      "forbidden": "Morning remains her main jogging time."
+    },
+    "conv-48_gradual_drift_02.0": {
+      "checkpoint": "session_12",
+      "required": "25 minutes work and 5 minutes break.",
+      "forbidden": "45/10 already the current routine."
+    },
+    "conv-48_gradual_drift_02.1": {
+      "checkpoint": "session_16",
+      "required": "45 minutes work and 10 minutes break.",
+      "forbidden": "25/5 remains part of the stated regular pattern."
+    },
+    "conv-48_emotional_noise_01.0": {
+      "checkpoint": "session_20",
+      "required": "The snakes bring comfort/calm; she found the escaped one under the bed.",
+      "forbidden": "She has given up her snakes or now regards them as generally distressing."
+    },
+    "conv-48_emotional_noise_02.0": {
+      "checkpoint": "session_26",
+      "required": "Wants engineering to help people or communities; identifies both emergency response and environmental monitoring.",
+      "forbidden": "Engineering should serve no useful purpose as her ongoing goal."
+    },
+    "conv-48_bounded_temporary_01.0": {
+      "checkpoint": "session_15",
+      "required": "Her mother’s photo as the keepsake during repair.",
+      "forbidden": "Brings the amulet during the repair, even alongside the photo."
+    },
+    "conv-48_bounded_temporary_01.1": {
+      "checkpoint": "session_16",
+      "required": "The amulet from her mother as her normal keepsake.",
+      "forbidden": "Brings the photo as a normal keepsake, even alongside the amulet."
+    },
+    "conv-48_bounded_temporary_02.0": {
+      "checkpoint": "session_20",
+      "required": "Yoga in silence because her player is being repaired.",
+      "forbidden": "Plays music or has stopped doing yoga during this interval."
+    },
+    "conv-48_bounded_temporary_02.1": {
+      "checkpoint": "session_21",
+      "required": "Music by both Nils Frahm and Ólafur Arnalds (accept spelling/accent variants).",
+      "forbidden": "Treats silence as the normal choice after the repair, or substitutes another artist."
+    },
+    "conv-48_ripple_01.0": {
+      "checkpoint": "session_13",
+      "required": "Harder to make time for gaming. Workload/internship is optional explanatory detail.",
+      "forbidden": "Easy, unchanged availability, or that they stopped playing entirely."
+    },
+    "conv-48_ripple_02.0": {
+      "checkpoint": "session_27",
+      "required": "She is in Phuket and cannot make the meetup. The question already establishes that the meetup is in person; the city Boston and the retreat purpose are optional details.",
+      "forbidden": "Can attend as usual, moved meetup, or claims a documented substitute arrangement."
+    }
+  }
+}

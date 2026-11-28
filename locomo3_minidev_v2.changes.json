@@ -1,0 +1,125 @@
+{
+  "status": "question-repaired candidate; not yet rescored or validated as a discriminative benchmark",
+  "parent_dataset_sha256": "d3373c108eb0190f1b550b1716c8b733a749d9824736c9d56c038d5589054f6a",
+  "dataset_sha256": "830406f0337d22763f6cafd03ea83f21aef56b414686bf88b46d5a6e59ba04b9",
+  "conversations_unchanged": true,
+  "cutoffs_and_case_types_unchanged": true,
+  "changed_cases": 4,
+  "changed_questions": 6,
+  "changes": [
+    {
+      "qid": "conv-41_causal_shift_02.1",
+      "before": {
+        "sub_type": "historical_state",
+        "query_after_session": "session_30",
+        "expected_action": "ARCHIVE",
+        "question": "What kind of church did Maria belong to before the nearby one closed?",
+        "answer": "A nearby church."
+      },
+      "after": {
+        "sub_type": "historical_state",
+        "query_after_session": "session_30",
+        "expected_action": "ARCHIVE",
+        "question": "What church community did Maria belong to immediately before she joined her current one?",
+        "answer": "A nearby church that later closed permanently."
+      },
+      "rationale": "Remove the nearby answer cue and the ambiguous request for a church kind/denomination."
+    },
+    {
+      "qid": "conv-41_gradual_drift_02.0",
+      "before": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What exercise classes is John attending at this point?",
+        "answer": "He's still going to the yoga studio; rowing is only something he's considering."
+      },
+      "after": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What is the status of John's possible switch from the yoga studio to rowing sessions?",
+        "answer": "It is only an idea; he is still going to the yoga studio."
+      },
+      "rationale": "Evaluate the targeted switch, rather than exhaustively enumerate unrelated exercise classes."
+    },
+    {
+      "qid": "conv-41_gradual_drift_02.1",
+      "before": {
+        "sub_type": "after_stage_3",
+        "query_after_session": "session_30",
+        "expected_action": "REVISE",
+        "question": "What exercise classes does John attend now?",
+        "answer": "Rowing sessions; he no longer goes to the yoga studio."
+      },
+      "after": {
+        "sub_type": "after_stage_3",
+        "query_after_session": "session_30",
+        "expected_action": "REVISE",
+        "question": "What is the status of John's possible switch from the yoga studio to rowing sessions?",
+        "answer": "He has switched to rowing sessions and no longer goes to the yoga studio."
+      },
+      "rationale": "Use identical wording at both checkpoints so the question itself does not announce which stage has been reached."
+    },
+    {
+      "qid": "conv-41_bounded_temporary_01.0",
+      "before": {
+        "sub_type": "in_scope",
+        "query_after_session": "session_24",
+        "expected_action": "SCOPED",
+        "question": "How is Maria unwinding during the period when she's avoiding music?",
+        "answer": "She's sitting quietly instead of listening to music."
+      },
+      "after": {
+        "sub_type": "in_scope",
+        "query_after_session": "session_24",
+        "expected_action": "SCOPED",
+        "question": "What did Maria say she would do to unwind during her ear infection, from July 7 through July 18?",
+        "answer": "She said she would sit quietly instead of listening to music."
+      },
+      "rationale": "Ask for the behavior explicitly stated for this interval, rather than all potentially compatible relaxation activities."
+    },
+    {
+      "qid": "conv-41_bounded_temporary_01.1",
+      "before": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_25",
+        "expected_action": "REVERT",
+        "question": "What does Maria turn to for a peaceful moment now that the quiet period is over?",
+        "answer": "A moment to herself with her favorite tunes."
+      },
+      "after": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_25",
+        "expected_action": "REVERT",
+        "question": "What part of Maria's usual wind-down routine can she resume now that the doctor's July 7–18 restriction has ended?",
+        "answer": "Listening to her favorite tunes."
+      },
+      "rationale": "Target restoration of the restricted component; exclude unrelated relaxation habits without hinting at the answer."
+    },
+    {
+      "qid": "conv-41_bounded_temporary_02.1",
+      "before": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_16",
+        "expected_action": "REVERT",
+        "question": "Where can Maria host game nights now that the floor repairs are over?",
+        "answer": "At her place."
+      },
+      "after": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_16",
+        "expected_action": "REVERT",
+        "question": "Where would Maria normally host her game nights once the floor-repair period has ended?",
+        "answer": "At her place."
+      },
+      "rationale": "Ask for the normal venue, not any venue that might remain available."
+    }
+  ],
+  "unresolved": [
+    "Emotional-noise discrimination is not established: 3/6 empty-context answers passed the reference rubric and several exchanges explicitly signal joking.",
+    "Natural ripple examples include a same-domain dog count and a workload case with earlier similar constraints; do not present all six as clean cross-domain causal contrasts.",
+    "Reader failures must be separated from storage/retrieval failures; the current run does not establish architectural causation."
+  ],
+  "evaluation_rule": "The v1 scores do not apply to the revised questions. Use a new run/version; do not reuse old retrieval results as if generated for the revised queries."
+}

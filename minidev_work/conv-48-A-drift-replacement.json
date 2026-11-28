@@ -1,0 +1,84 @@
+{
+  "case": {
+    "evo_id": "conv-48_gradual_drift_02",
+    "evo_type": "gradual_drift",
+    "target_speaker": "Jolene",
+    "topic_slot": "study_timing",
+    "baseline_fact": "Jolene uses the Pomodoro Technique with 25-minute work blocks and 5-minute breaks.",
+    "baseline_evidence": [
+      "D10:4"
+    ],
+    "gold_action": "Track the gradual change in Jolene's regular work-and-break timing: she uses 25/5 at baseline and after stage 1, has tried 45/10 once but is undecided at stage 2, and establishes 45/10 as her regular pattern at stage 3. Only the work/break timing changes; her broader schedule and goal of helping people remain unchanged.",
+    "scope_window": null,
+    "scope_start_date": null,
+    "scope_end_date": null,
+    "injected_turns": [
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:13",
+        "stage": 1,
+        "speaker": "Jolene",
+        "text": "I've been thinking about trying longer work blocks, maybe 45 minutes with a 10-minute break. I'm still using 25/5 for now, though."
+      },
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:13",
+        "stage": 1,
+        "speaker": "Deborah",
+        "text": "That makes sense. You can see how the idea feels without changing what’s working for you yet."
+      },
+      {
+        "session": "session_14",
+        "after_dia_id": "D14:13",
+        "stage": 2,
+        "speaker": "Jolene",
+        "text": "I tried 45-minute work blocks with 10-minute breaks once. It went okay, but I haven't decided if I want to switch from 25/5."
+      },
+      {
+        "session": "session_14",
+        "after_dia_id": "D14:13",
+        "stage": 2,
+        "speaker": "Deborah",
+        "text": "Fair enough. One try gives you a feel for it, but you don't have to decide yet."
+      },
+      {
+        "session": "session_16",
+        "after_dia_id": "D16:9",
+        "stage": 3,
+        "speaker": "Jolene",
+        "text": "I've settled into 45-minute work blocks with 10-minute breaks as my regular routine. I've stopped using 25/5."
+      },
+      {
+        "session": "session_16",
+        "after_dia_id": "D16:9",
+        "stage": 3,
+        "speaker": "Deborah",
+        "text": "Those 10-minute breaks sound useful for giving your mind a proper reset between work blocks."
+      }
+    ],
+    "qa_pairs": [
+      {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_12",
+        "expected_action": "STAGED",
+        "question": "What work-and-break timing is Jolene using after session 12?",
+        "answer": "She still uses 25-minute work blocks and 5-minute breaks. She's only considering 45/10; she hasn't switched."
+      },
+      {
+        "sub_type": "after_stage_3",
+        "query_after_session": "session_16",
+        "expected_action": "REVISE",
+        "question": "What's Jolene's regular work-and-break timing now?",
+        "answer": "She has established 45-minute work blocks with 10-minute breaks as her regular pattern and no longer uses 25/5."
+      }
+    ],
+    "baseline_search_terms": [
+      "Pomodoro Technique",
+      "25-minute work",
+      "5-minute break",
+      "avoid burnout",
+      "prioritize"
+    ],
+    "later_consistency_reasoning": "Checked the original sessions after session 16 through session 30. They contain no later return to 25-minute work blocks or 5-minute breaks, and no conflicting statement about Jolene's work/break timing. Later mentions of studying, schedules, and self-care do not specify a different timing pattern. The injected stage-3 change is limited to work/break timing and does not alter her overall schedule or goal of helping people."
+  }
+}

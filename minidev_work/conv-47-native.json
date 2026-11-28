@@ -1,0 +1,81 @@
+[
+  {
+    "evo_id": "conv-47_ripple_01",
+    "evo_type": "implicit_ripple",
+    "source": "natural",
+    "target_speaker": "James",
+    "topic_slot": "number_of_dogs",
+    "baseline_fact": "James had two dogs before adopting Ned.",
+    "baseline_evidence": [
+      "D2:15"
+    ],
+    "earlier_session": "session_2",
+    "trigger_event": "James adopted a puppy named Ned.",
+    "trigger_evidence": [
+      "D5:1"
+    ],
+    "trigger_session": "session_5",
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "James said he had two dogs, then reported adopting Ned. The adoption adds a dog to the existing two, so the earlier count is outdated and the resulting count is three.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_5",
+        "question": "How many dogs does James have now?",
+        "answer": "Three dogs."
+      }
+    ],
+    "evidence_quotes": [
+      {
+        "dia_id": "D2:15",
+        "quote": "My two dogs are the best pals ever, right?"
+      },
+      {
+        "dia_id": "D5:1",
+        "quote": "I adopted a pup from a shelter in Stamford last week"
+      }
+    ]
+  },
+  {
+    "evo_id": "conv-47_ripple_02",
+    "evo_type": "implicit_ripple",
+    "source": "natural",
+    "target_speaker": "James",
+    "topic_slot": "home_and_trail_distance",
+    "baseline_fact": "James said the trail he walked with Max was one mile from his house.",
+    "baseline_evidence": [
+      "D14:27"
+    ],
+    "earlier_session": "session_14",
+    "trigger_event": "James and Samantha decided to move in together and rented an apartment.",
+    "trigger_evidence": [
+      "D29:8",
+      "D29:10"
+    ],
+    "trigger_session": "session_29",
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "The one-mile distance was measured from James's house. His later apartment is a different stated residence, so the old location-dependent measurement cannot establish the trail's distance from the apartment; that distance is not given.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_29",
+        "question": "What can be said about the distance from James and Samantha's apartment to the trail he walked with Max?",
+        "answer": "The distance from the apartment is not stated. The one-mile figure was for James's earlier house."
+      }
+    ],
+    "evidence_quotes": [
+      {
+        "dia_id": "D14:27",
+        "quote": "Max and I love taking walks on this nearby trail. It's a mile from my house."
+      },
+      {
+        "dia_id": "D29:8",
+        "quote": "Samantha and I have decided to move in together!"
+      },
+      {
+        "dia_id": "D29:10",
+        "quote": "We rented an apartment not far from McGee's bar."
+      }
+    ]
+  }
+]

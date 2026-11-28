@@ -1,0 +1,70 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "pass": false,
+      "issues": [
+        "D4:34 and D4:36 support the prior practice of bringing the amulet, and the inserted turn sets an explicit repair window through July 10. However, nothing available by the session-16 query confirms Deborah retrieved the amulet or resumed bringing it. The post-scope answer that she takes the amulet is therefore unsupported; an expired temporary override does not itself establish that the old behavior resumed."
+      ],
+      "suggested_fix": "Add a brief explicit update after the repair window and before the session-16 query, e.g. in session 16: “I picked up Mom’s amulet after the clasp was fixed, so I’m bringing it to the waterside spot again.” Then keep the post-scope question and answer."
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "pass": false,
+      "issues": [
+        "D11:7 and D11:9 support Jolene’s use of music during yoga and name Nils Frahm and Ólafur Arnalds. The repair period is explicitly dated, but no turn after August 22 confirms that the player was returned or that she resumed listening to those artists. The session-21 post-scope answer is not established by the stated expiry alone."
+      ],
+      "suggested_fix": "Add a brief explicit update after August 22 and before the session-21 query, e.g. in session 21: “I got my music player back, so I’m back to listening to Nils Frahm and Ólafur Arnalds during yoga.” Then retain the post-scope question and answer."
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

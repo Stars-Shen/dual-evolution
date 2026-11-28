@@ -1,0 +1,82 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-47_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_causal_shift_02",
+      "pass": false,
+      "issues": [
+        "The baseline is supported by D24:13 and D24:15, and the restart is a plausible permanent update. But the exchange is inserted after D26:13, immediately before the untouched D26:14–D26:15 sign-off. D26:14 (“Cool, John. Will do!”) responds to the original Cyberpunk discussion, not the newly inserted band update, so the insertion disrupts the original turn flow."
+      ],
+      "suggested_fix": "Move the band update to a point in session_26 where it can be followed by the inserted exchange without leaving D26:14 responding to an earlier topic. Keep the original D26:14–D26:15 sign-off together and after the inserted exchange."
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_01",
+      "pass": false,
+      "issues": [
+        "The stages and their answers are supported, and the old fantasy routine remains correct at the end of session_17. However, stage 1 follows John’s D17:11 and stage 2 follows John’s closing remark at D19:17, so both restart with another John turn after a topic-closing turn. Stage 3 ends with an injected James turn immediately before untouched James D21:11, creating consecutive same-speaker turns and an awkward transition."
+      ],
+      "suggested_fix": "Re-time the three exchanges so they do not follow John’s closing turns or end directly before another James turn. For stage 3, place John’s update after D21:10 and have the inserted exchange end with John, allowing untouched James D21:11 to follow naturally."
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_02",
+      "pass": false,
+      "issues": [
+        "The baseline and gradual progression are well supported. But stage 2 is appended after James’s D27:10 and begins with another James turn; after the inserted James/John exchange, untouched John D27:11 (“I’m here for you”) follows another John turn and no longer fits the immediate exchange. Stage 1 and stage 3 are otherwise supported."
+      ],
+      "suggested_fix": "Move stage 2 to a point where it can alternate naturally with the untouched turns, and ensure its final injected turn does not make D27:11 an incoherent repeat. Keep the notebook-to-phone progression and the stage-1 notebook status unchanged."
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_01",
+      "pass": false,
+      "issues": [
+        "The sarcastic one-off does not establish a real change, and the baseline is supported. However, placing it after D27:10 makes the injected James response (“Want to talk about what happened?”) immediately precede untouched John D27:11 (“I’m here for you”), which reverses the apparent support roles and disrupts the original exchange."
+      ],
+      "suggested_fix": "Move this brief aside to a point in session_27 where the injected response can be the end of that exchange, without interrupting the D27:10–D27:14 support sequence."
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_02",
+      "pass": false,
+      "issues": [
+        "The baseline is supported and the remark reads as a one-off sarcastic contradiction, not a genuine change. But inserting it after D23:11 breaks the link between that turn and untouched John D23:12 (“I really hope so too”), which refers to the new gaming equipment. The exchange then returns to the earlier topic without a natural transition."
+      ],
+      "suggested_fix": "Move the quip and brief response to a point near the end of session_23 where the exchange can finish before the original sign-off, rather than between D23:11 and D23:12."
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_02",
+      "pass": false,
+      "issues": [
+        "The baseline and dated restriction are supported, and the scope correctly covers sessions 7–8 but not session 9. The insertion after D7:8 interrupts James’s statement about clearing his head in nature; after the inserted exchange, untouched John D7:9 no longer follows that statement naturally."
+      ],
+      "suggested_fix": "Move the survey exchange to after D7:21, so it does not split the D7:8–D7:9 exchange. Keep the survey dates and the session_8/session_9 query cutoffs unchanged."
+    },
+    {
+      "evo_id": "conv-47_ripple_01",
+      "pass": false,
+      "issues": [
+        "D2:15 supports the two-dog baseline and D5:1 says James adopted a puppy, so the turn-level inference is plausible. However, the session_5 event_summary explicitly says he “now has three dogs.” With that explicit updated count available in the supplied input, the answer is not an implicit ripple."
+      ],
+      "suggested_fix": "Do not use this as an implicit-ripple case with the current source material. Replace it with a different case whose real trigger event does not explicitly state the resulting value."
+    },
+    {
+      "evo_id": "conv-47_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [
+    "The stage-2 task-organization exchange and emotional-noise case 1 are both anchored after D27:10. Their ordering is ambiguous and they jointly interfere with untouched D27:11; separate or re-time them so each exchange preserves the original session flow."
+  ],
+  "overall_pass": false
+}

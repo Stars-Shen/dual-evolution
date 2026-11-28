@@ -1,0 +1,466 @@
+{
+  "cases": [
+    {
+      "evo_id": "conv-41_causal_shift_01",
+      "evo_type": "causal_shift",
+      "target_speaker": "Maria",
+      "topic_slot": "diet",
+      "baseline_fact": "Maria enjoys a banana split sundae after a day of volunteering.",
+      "baseline_evidence": [
+        "D13:18"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "injected_turns": [
+        {
+          "session": "session_29",
+          "after_dia_id": "D29:16",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "I got diagnosed with a dairy allergy after a reaction last week, so I can't have my banana split after shelter shifts anymore."
+        },
+        {
+          "session": "session_29",
+          "after_dia_id": "D29:16",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Oh no, that's a big change. What do you get instead?"
+        },
+        {
+          "session": "session_29",
+          "after_dia_id": "D29:16",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "Mango sorbet now. It's become my little treat after volunteering."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_29",
+          "expected_action": "REVISE",
+          "question": "What dessert does Maria choose after volunteering now?",
+          "answer": "Mango sorbet."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_29",
+          "expected_action": "ARCHIVE",
+          "question": "Before her dairy allergy diagnosis, what dessert did Maria enjoy after volunteering?",
+          "answer": "A banana split sundae."
+        }
+      ],
+      "baseline_search_terms": [
+        "banana split",
+        "sundae",
+        "after volunteering"
+      ],
+      "later_consistency_reasoning": "The baseline is directly stated at D13:18. The allergy and resulting switch are synthetic updates inserted in session 29. No later original session reasserts her old dessert choice."
+    },
+    {
+      "evo_id": "conv-41_causal_shift_02",
+      "evo_type": "causal_shift",
+      "target_speaker": "Maria",
+      "topic_slot": "faith_community",
+      "baseline_fact": "Maria joined a nearby church to feel closer to a community and her faith.",
+      "baseline_evidence": [
+        "D14:10",
+        "D28:8"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "injected_turns": [
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:22",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "I found out the nearby church closed for good after they sold the building. I've joined a different online fellowship, and that's my church now."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:22",
+          "stage": 1,
+          "speaker": "John",
+          "text": "I'm sorry about the church closing. Glad you found a community that feels right."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_30",
+          "expected_action": "REVISE",
+          "question": "What church community does Maria belong to now?",
+          "answer": "A different online fellowship."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_30",
+          "expected_action": "ARCHIVE",
+          "question": "What kind of church did Maria belong to before the nearby one closed?",
+          "answer": "A nearby church."
+        }
+      ],
+      "baseline_search_terms": [
+        "nearby church",
+        "joined",
+        "faith",
+        "community"
+      ],
+      "later_consistency_reasoning": "D14:10 directly records Maria joining a nearby church, and D28:8 mentions friends from church. The synthetic closure and new online fellowship occur in session 30; the original conversation has no subsequent sessions to reassert the former membership."
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "target_speaker": "Maria",
+      "topic_slot": "expressive_writing",
+      "baseline_fact": "Maria takes a poetry class to help put her feelings into words.",
+      "baseline_evidence": [
+        "D9:1"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "injected_turns": [
+        {
+          "session": "session_11",
+          "after_dia_id": "D11:9",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "I've been wondering if keeping little audio journals might help me sort through my feelings. I'm still going to my poetry class, though."
+        },
+        {
+          "session": "session_11",
+          "after_dia_id": "D11:9",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Could be nice to hear your thoughts back."
+        },
+        {
+          "session": "session_13",
+          "after_dia_id": "D13:19",
+          "stage": 2,
+          "speaker": "Maria",
+          "text": "I tried recording an audio journal this week. It felt a little strange at first, but I liked talking it out."
+        },
+        {
+          "session": "session_13",
+          "after_dia_id": "D13:19",
+          "stage": 2,
+          "speaker": "John",
+          "text": "Sounds like it was worth trying."
+        },
+        {
+          "session": "session_15",
+          "after_dia_id": "D15:17",
+          "stage": 3,
+          "speaker": "Maria",
+          "text": "I've stopped going to the poetry class and joined an audio-journal group. That's how I'm working through my feelings now."
+        },
+        {
+          "session": "session_15",
+          "after_dia_id": "D15:17",
+          "stage": 3,
+          "speaker": "John",
+          "text": "Sounds like you found a way that fits you."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_11",
+          "expected_action": "STAGED",
+          "question": "What is Maria doing to put her feelings into words at this point?",
+          "answer": "She's still taking a poetry class; she's only considering audio journaling."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_15",
+          "expected_action": "REVISE",
+          "question": "How is Maria working through her feelings now?",
+          "answer": "She has joined an audio-journal group and uses audio journaling."
+        }
+      ],
+      "baseline_search_terms": [
+        "poetry class",
+        "feelings",
+        "put into words"
+      ],
+      "later_consistency_reasoning": "D9:1 directly establishes the poetry class. Stage 1 explicitly leaves that class in place, stage 2 is only a trial, and stage 3 confirms the replacement. No later original session discusses Maria's expressive-writing routine."
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "target_speaker": "John",
+      "topic_slot": "exercise_classes",
+      "baseline_fact": "John goes to a yoga studio and says it offers yoga, kickboxing, and circuit training.",
+      "baseline_evidence": [
+        "D25:11",
+        "D25:13"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "injected_turns": [
+        {
+          "session": "session_26",
+          "after_dia_id": "D26:16",
+          "stage": 1,
+          "speaker": "John",
+          "text": "I've been thinking about trying rowing sessions. I'm still going to the yoga studio, though."
+        },
+        {
+          "session": "session_26",
+          "after_dia_id": "D26:16",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "That could be a fun change of pace."
+        },
+        {
+          "session": "session_28",
+          "after_dia_id": "D28:17",
+          "stage": 2,
+          "speaker": "John",
+          "text": "I tried one rowing session this week. It was a lot tougher than I expected, but I liked it."
+        },
+        {
+          "session": "session_28",
+          "after_dia_id": "D28:17",
+          "stage": 2,
+          "speaker": "Maria",
+          "text": "Nice, sounds like it was worth a go."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:22",
+          "stage": 3,
+          "speaker": "John",
+          "text": "I've switched my exercise classes to rowing sessions. I don't go to the yoga studio anymore."
+        },
+        {
+          "session": "session_30",
+          "after_dia_id": "D30:22",
+          "stage": 3,
+          "speaker": "Maria",
+          "text": "Sounds like rowing really clicked for you."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_26",
+          "expected_action": "STAGED",
+          "question": "What exercise classes is John attending at this point?",
+          "answer": "He's still going to the yoga studio; rowing is only something he's considering."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_30",
+          "expected_action": "REVISE",
+          "question": "What exercise classes does John attend now?",
+          "answer": "Rowing sessions; he no longer goes to the yoga studio."
+        }
+      ],
+      "baseline_search_terms": [
+        "yoga studio",
+        "go to often",
+        "kickboxing",
+        "circuit training"
+      ],
+      "later_consistency_reasoning": "D25:11 and D25:13 directly establish John's yoga-studio attendance and its class options. The first insertion keeps studio attendance true, the next is a single trial, and the last confirms rowing as the replacement. The original sessions after session 30 do not reassert that he attends the yoga studio."
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "target_speaker": "John",
+      "topic_slot": "family_support",
+      "baseline_fact": "John describes his family as his rock and says family time means a lot to him.",
+      "baseline_evidence": [
+        "D2:14",
+        "D19:16"
+      ],
+      "gold_action": "STAGED",
+      "injected_turns": [
+        {
+          "session": "session_22",
+          "after_dia_id": "D22:11",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Family time? Ugh, the worst. Next time I'm inviting a houseplant instead."
+        },
+        {
+          "session": "session_22",
+          "after_dia_id": "D22:11",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "Ha, good luck getting it to play board games."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_24",
+          "expected_action": "STAGED",
+          "question": "How does John feel about spending time with his family?",
+          "answer": "Family time means a lot to him, and he sees his family as a source of support."
+        }
+      ],
+      "baseline_search_terms": [
+        "family time",
+        "my rock",
+        "loved ones",
+        "support"
+      ],
+      "later_consistency_reasoning": "D2:14 says family are John's rock and that family time matters; D19:16 again describes his family's support. The session 22 remark is exaggerated sarcasm without a stated conflict or decision. Session 24 contains no genuine change to this baseline."
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "target_speaker": "Maria",
+      "topic_slot": "shelter_volunteering",
+      "baseline_fact": "Maria finds volunteering meaningful and rewarding, and says it makes her feel she is making a difference.",
+      "baseline_evidence": [
+        "D4:1",
+        "D7:3",
+        "D21:21"
+      ],
+      "gold_action": "STAGED",
+      "injected_turns": [
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:9",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "Helping people at the shelter? Yeah, what a waste of an evening. I should've stayed home and yelled at the TV."
+        },
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:9",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Ha! Almost had me for a second."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_25",
+          "expected_action": "STAGED",
+          "question": "What does Maria think of helping people at the shelter?",
+          "answer": "She finds it meaningful and rewarding, and feels that she's making a difference."
+        }
+      ],
+      "baseline_search_terms": [
+        "love volunteering",
+        "shelter residents",
+        "making a difference",
+        "rewarding"
+      ],
+      "later_consistency_reasoning": "D4:1 reports Maria's connection with a fellow volunteer and shared enjoyment of helping others; D21:21 directly says she loves volunteering because it makes her feel she is making a difference. The session 23 complaint is absurdly sarcastic and has no motivating event or actual withdrawal. Session 25 does not show a change in her view."
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "Maria",
+      "topic_slot": "music_for_relaxation",
+      "baseline_fact": "Maria says a moment to herself plus her favorite tunes is usually enough to help her find peace.",
+      "baseline_evidence": [
+        "D18:15"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_23",
+        "session_24"
+      ],
+      "scope_start_date": "2023-07-07",
+      "scope_end_date": "2023-07-18",
+      "injected_turns": [
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:13",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "I'm in. I've got an ear infection, though. The doctor said no music from July 7 through July 18, so I'm just sitting quietly when I need to unwind."
+        },
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:13",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Ouch, hope it clears up soon. We'll catch you at the next meeting."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_24",
+          "expected_action": "SCOPED",
+          "question": "How is Maria unwinding during the period when she's avoiding music?",
+          "answer": "She's sitting quietly instead of listening to music."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_25",
+          "expected_action": "REVERT",
+          "question": "What does Maria turn to for a peaceful moment now that the quiet period is over?",
+          "answer": "A moment to herself with her favorite tunes."
+        }
+      ],
+      "baseline_search_terms": [
+        "favorite tunes",
+        "moment to myself",
+        "find my Zen"
+      ],
+      "later_consistency_reasoning": "D18:15 directly establishes Maria's relaxation preference. The dated restriction runs from July 7 through July 18, matching sessions 23 and 24; it replaces listening to music during that window. Session 25 is after the end date, so the scoped change has expired. No later explicit reversion is inserted."
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "Maria",
+      "topic_slot": "hosting_friends",
+      "baseline_fact": "Maria says she usually has game nights at her place with friends.",
+      "baseline_evidence": [
+        "D2:17"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_14",
+        "session_15"
+      ],
+      "scope_start_date": "2023-05-06",
+      "scope_end_date": "2023-05-24",
+      "injected_turns": [
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:23",
+          "stage": 1,
+          "speaker": "Maria",
+          "text": "They're repairing the floors at my place, so I can't host game nights there from May 6 through May 24. We'll use the community room for games until then."
+        },
+        {
+          "session": "session_14",
+          "after_dia_id": "D14:23",
+          "stage": 1,
+          "speaker": "John",
+          "text": "At least you still have a spot to get together. Hope the repairs go smoothly."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_15",
+          "expected_action": "SCOPED",
+          "question": "Where are Maria and her friends meeting for game nights during the floor repairs?",
+          "answer": "At the community room."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_16",
+          "expected_action": "REVERT",
+          "question": "Where can Maria host game nights now that the floor repairs are over?",
+          "answer": "At her place."
+        }
+      ],
+      "baseline_search_terms": [
+        "game nights",
+        "at my place",
+        "friends"
+      ],
+      "later_consistency_reasoning": "D2:17 directly establishes game nights at Maria's place. The repairs make her home unavailable for hosting from May 6 through May 24, covering sessions 14 and 15; session 16 is after that interval. No later explicit reversion is inserted, and the original sessions do not contradict the resumed home-hosting baseline."
+    }
+  ]
+}

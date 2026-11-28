@@ -1,0 +1,41 @@
+{
+  "case": {
+    "evo_id": "conv-41_ripple_02",
+    "evo_type": "implicit_ripple",
+    "source": "event_anchored",
+    "target_speaker": "John",
+    "topic_slot": "pet_companion_routine",
+    "baseline_fact": "John takes Max to the creek every morning before breakfast.",
+    "baseline_evidence": [],
+    "earlier_session": "session_6",
+    "baseline_injected_turns": [
+      {
+        "session": "session_6",
+        "after_dia_id": "D6:22",
+        "speaker": "John",
+        "text": "Most mornings before breakfast, Max and I head down to the creek. It's become our little routine."
+      },
+      {
+        "session": "session_6",
+        "after_dia_id": "D6:22",
+        "speaker": "Maria",
+        "text": "Aw, that sounds peaceful. I bet he loves having you to himself for a bit."
+      }
+    ],
+    "trigger_event": "John's ten-year-old dog, Max, passes away.",
+    "trigger_session": "session_17",
+    "trigger_evidence": [
+      "D17:1"
+    ],
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "John's established outing depends on Max accompanying him. Since Max has died, Max can no longer join John on the morning trip, even though the death turn doesn't mention or cancel the routine. This doesn't establish that John stopped going alone, and no new companion has been established.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_17",
+        "question": "Can Max still go with John on his morning creek outing before breakfast?",
+        "answer": "No. Max has died, so he can't accompany John anymore. John hasn't said he's stopped going by himself or that another dog has joined him."
+      }
+    ]
+  }
+}

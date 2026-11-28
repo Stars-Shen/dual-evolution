@@ -1,0 +1,5 @@
+{
+  "accepted": false,
+  "reason": "D19:18 is the correct baseline, but the intervening turns prevent a logically necessary ripple. D25:1 explicitly introduces a new job, without saying whether the D19 routine carried over; D28:1 then says John lost a job at a mechanical engineering company, without establishing that it was the job associated with the D19 routine. D28:5 also leaves open a prospective tech job. Sessions 20–24 and 26–27 do not resolve those links. Thus the old regular-hours routine cannot be affirmed as current, but neither can its loss as a current commitment be attributed necessarily to D28:1. A QA answer saying it should no longer be treated as current would overstate the evidence; saying it is merely unconfirmed would not establish the requested ripple update.",
+  "case": null
+}

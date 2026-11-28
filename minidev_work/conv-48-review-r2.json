@@ -1,0 +1,70 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "pass": false,
+      "issues": [
+        "The current-state answer adds that the oils are “diffused,” which is not stated in the baseline or update (D11:5, D28:16, D28:18, synthetic session 30 update)."
+      ],
+      "suggested_fix": "Change the answer to: “She keeps the room unscented and has stopped using lavender and rosemary oils at home.”"
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "pass": false,
+      "issues": [
+        "The case’s gold_action is a descriptive paragraph rather than the required staged-to-revise action; the supplied structural_errors also identifies this as a wrong gold action. The dialogue itself supports the tentative-to-trial-to-stable progression (D10:4; synthetic updates in sessions 12, 14, and 16)."
+      ],
+      "suggested_fix": "Set gold_action to “STAGED → REVISE” (or the benchmark’s exact canonical equivalent)."
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

@@ -1,0 +1,68 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-41_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_ripple_01",
+      "pass": false,
+      "issues": [
+        "D19:18 states that John usually works regular hours and sometimes brings work home, but does not establish that this schedule is specific to a particular workplace. D25:1 says he has a new job, which does not logically require his hours or work-home pattern to have changed or become inapplicable. The proposed unknown-current-value ripple is therefore not supported by a logically required indirect consequence."
+      ],
+      "suggested_fix": "Remove this ripple case unless an untouched original event establishes a consequence that necessarily affects the stated schedule. Do not treat the new job alone as proof that the earlier schedule no longer applies."
+    },
+    {
+      "evo_id": "conv-41_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

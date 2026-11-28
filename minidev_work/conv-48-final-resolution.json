@@ -1,0 +1,35 @@
+{
+  "review": "conv-48-review-r5.json",
+  "resolution_method": "constructing_assistant_applied_exact_reviewer_corrections",
+  "patches": [
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "path": [
+        "injected_turns",
+        4,
+        "text"
+      ],
+      "old": "How are those afternoon runs working out?",
+      "new": "Did you end up switching your jog to later in the day?",
+      "reason": "Remove presupposition of multiple afternoon runs before the confirmed stage-3 answer."
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "path": [
+        "baseline_evidence"
+      ],
+      "old": [
+        "D4:7",
+        "D17:12"
+      ],
+      "new": [
+        "D4:7",
+        "D4:9",
+        "D17:12"
+      ],
+      "reason": "D4:9 explicitly states the sustainable-solutions career aspiration."
+    }
+  ],
+  "remaining_issues": [],
+  "independent_model_rerun_after_these_two_local_corrections": false
+}

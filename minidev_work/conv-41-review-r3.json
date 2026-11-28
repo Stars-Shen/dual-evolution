@@ -1,0 +1,71 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-41_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_02",
+      "pass": false,
+      "issues": [
+        "The sarcasm at D23:15_inj_1 is followed immediately by Maria's sincere, upbeat D23:10 about creating a positivity ripple, making the adjacent original turns feel like an unexplained reversal rather than a coherent one-off joke.",
+        "The baseline description includes that volunteering is rewarding, but its cited evidence omits D7:3, where Maria explicitly says volunteering at the shelter is rewarding."
+      ],
+      "suggested_fix": "Add D7:3 to baseline_evidence. To preserve the one-off sarcastic-noise case while making the flow coherent, replace the inserted Maria text with: “That shelter shift was a slog—I should've stayed home and yelled at the TV. Kidding, it was still worth it.” Replace John's reply with: “I figured you were kidding.” Keep the same anchor; this makes the transition into D23:10 understandable."
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-41_ripple_02",
+      "pass": false,
+      "issues": [
+        "The answer says “No replacement companion is mentioned,” but D17:11 says John is considering adopting a rescue dog. That does not establish a current replacement companion, but it does mean a possible future companion is mentioned in the same session."
+      ],
+      "suggested_fix": "Revise the answer to: “Max can no longer accompany John on the outing because he has died. John hasn't said whether he'll keep going alone; he is considering adopting a rescue dog, but hasn't established that he has one.”"
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

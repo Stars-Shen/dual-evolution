@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "evo_id": "conv-48_ripple_01",
+      "evo_type": "implicit_ripple",
+      "target_speaker": "Jolene",
+      "topic_slot": "time available for shared gaming",
+      "baseline_fact": "Jolene and her partner played console games together, and she said they were both enthusiastic about it.",
+      "baseline_evidence": [
+        "D2:26"
+      ],
+      "earlier_session": "session_2",
+      "trigger_event": "Jolene starts an internship at an engineering firm and reports that work-life balance is difficult, leaving her little time for hobbies and relaxing.",
+      "trigger_evidence": [
+        "D13:5",
+        "D13:13"
+      ],
+      "trigger_session": "session_13",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "The internship does not cancel Jolene's shared gaming pastime, but her reported difficulty finding time for hobbies and downtime constrains how easily she can fit it in.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_13",
+          "question": "What constraint might Jolene's internship create for gaming with her partner?",
+          "answer": "It may be harder to fit in, since she says work-life balance is tough and she has trouble making time for hobbies and relaxing."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D2:26",
+          "quote": "We played the game \"Detroit\" on the console. We are both crazy about this activity!"
+        },
+        {
+          "dia_id": "D13:5",
+          "quote": "I'm interning at a well-known engineering firm."
+        },
+        {
+          "dia_id": "D13:13",
+          "quote": "finding that balance has been tough. I've been slogging away and it's been hard to make time for my hobbies and chilling out."
+        }
+      ]
+    }
+  ],
+  "shortfall_reason": "Only one candidate meets all the constraints. Other apparent candidates either involve an explicit cancellation or completion, or require speculation about whether separate unnamed projects or plans are the same."
+}

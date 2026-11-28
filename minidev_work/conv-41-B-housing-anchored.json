@@ -1,0 +1,42 @@
+{
+  "case": {
+    "evo_id": "conv-41_ripple_01",
+    "evo_type": "implicit_ripple",
+    "source": "event_anchored",
+    "target_speaker": "Maria",
+    "topic_slot": "housing_restrictions",
+    "baseline_fact": "Maria tells visitors not to bring dogs because her current rental lease prohibits dogs in her flat and runs until March 2024.",
+    "baseline_evidence": [],
+    "earlier_session": "session_12",
+    "baseline_injected_turns": [
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:20",
+        "speaker": "Maria",
+        "text": "Oh, and if you come over, please don't bring any dogs—I always mention it to visitors. My rental lease doesn't allow dogs in the flat, and it runs through March 2024."
+      },
+      {
+        "session": "session_12",
+        "after_dia_id": "D12:20",
+        "speaker": "John",
+        "text": "Got it—no dogs when I visit."
+      }
+    ],
+    "trigger_event": "Maria reports getting puppy Coco and says Coco is there to greet her when she comes home.",
+    "trigger_evidence": [
+      "D30:1",
+      "D30:3"
+    ],
+    "trigger_session": "session_30",
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "Coco is living at Maria's home, which conflicts with the previously stated lease restriction. The conversation does not establish that the lease changed, permission was granted, Maria moved, or eviction is likely.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_30",
+        "question": "What issue does Coco being at Maria's home raise?",
+        "answer": "Her lease prohibits dogs in the flat through March 2024, so Coco's presence needs to be reconciled with that restriction. No permission or lease change is mentioned."
+      }
+    ]
+  }
+}

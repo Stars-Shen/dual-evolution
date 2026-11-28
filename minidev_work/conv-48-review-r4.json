@@ -1,0 +1,68 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "pass": false,
+      "issues": [
+        "D8:2 establishes lasagna as one of Jolene’s favorite dishes, but does not establish that she ate it regularly or that it was her usual dish. The injected phrase “my usual lasagna” adds an unsupported habit. The historical question also overstates the baseline by calling lasagna a “favorite comfort dish.”"
+      ],
+      "suggested_fix": "Change the injected answer to: “No, I found out I’m allergic to wheat, so I’ve given up lasagna for good. Rice bowls are my comfort food now.” Change the historical question to “What was one of Jolene’s favorite dishes before her wheat allergy diagnosis?” The answer can remain “Lasagna.”"
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

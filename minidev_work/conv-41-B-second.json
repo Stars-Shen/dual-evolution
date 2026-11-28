@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "evo_id": "conv-41_ripple_01",
+      "evo_type": "implicit_ripple",
+      "target_speaker": "John",
+      "topic_slot": "work schedule scope after job change",
+      "baseline_fact": "At his then-current workplace, John usually worked regular hours and sometimes brought work home.",
+      "baseline_evidence": [
+        "D19:18"
+      ],
+      "earlier_session": "session_19",
+      "trigger_event": "John started a new job.",
+      "trigger_evidence": [
+        "D25:1"
+      ],
+      "trigger_session": "session_25",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "John reported the regular-hours pattern in the context of his earlier workplace. Once he starts a new job, that earlier schedule cannot be carried over as an established fact about his current job. This constrains the scope of the old fact; it does not establish what his new schedule is or whether it differs.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_25",
+          "question": "Does the regular-hours schedule John described earlier establish what his schedule is at his new job?",
+          "answer": "No. That schedule was reported for his earlier workplace, so it cannot be assumed to apply to the new job."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D19:18",
+          "quote": "I usually work during regular work hours, but sometimes I bring work home too."
+        },
+        {
+          "dia_id": "D25:1",
+          "quote": "I'm really enjoying my new job. My team has been super encouraging and inspiring."
+        }
+      ]
+    }
+  ],
+  "shortfall_reason": "Only one candidate meets the strict requirements. I rejected the prior aptitude-test candidate because it directly updates the latest test outcome. I found no second candidate with a sufficiently supported indirect consequence, a baseline and trigger at least three sessions apart, and a reliable link between them."
+}

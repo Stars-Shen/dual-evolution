@@ -1,0 +1,89 @@
+{
+  "candidates": [
+    {
+      "evo_id": "conv-48_ripple_01",
+      "evo_type": "implicit_ripple",
+      "source": "natural",
+      "target_speaker": "Jolene",
+      "topic_slot": "shared_leisure_availability",
+      "baseline_fact": "Jolene and her partner enjoyed playing console games together.",
+      "baseline_evidence": [
+        "D2:26"
+      ],
+      "earlier_session": "session_2",
+      "trigger_event": "Jolene started an engineering internship and said it was difficult to maintain work-life balance or make time for hobbies and relaxing.",
+      "trigger_evidence": [
+        "D13:5",
+        "D13:13"
+      ],
+      "trigger_session": "session_13",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "The internship-related time pressure directly constrains Jolene's ability to fit in hobbies. Her earlier shared console gaming is an established leisure activity, so it is harder to make time for it, although the conversation does not say that they stopped playing.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_13",
+          "question": "What effect is Jolene's current work-life strain likely to have on her shared leisure routine?",
+          "answer": "It makes it harder to find time for console gaming with her partner, though there is no indication they have stopped."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D2:26",
+          "quote": "We played the game \"Detroit\" on the console. We are both crazy about this activity!"
+        },
+        {
+          "dia_id": "D13:5",
+          "quote": "I'm interning at a well-known engineering firm."
+        },
+        {
+          "dia_id": "D13:13",
+          "quote": "finding that balance has been tough. I've been slogging away and it's been hard to make time for my hobbies and chilling out."
+        }
+      ]
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "evo_type": "implicit_ripple",
+      "source": "natural",
+      "target_speaker": "Jolene",
+      "topic_slot": "pet_care_during_travel",
+      "baseline_fact": "Jolene has pet snakes, including Susie and Seraphim.",
+      "baseline_evidence": [
+        "D2:20",
+        "D2:22"
+      ],
+      "earlier_session": "session_2",
+      "trigger_event": "Jolene said she and her partner traveled to a meditation retreat in Phuket for a few weeks.",
+      "trigger_evidence": [
+        "D27:1"
+      ],
+      "trigger_session": "session_27",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "Being away for weeks creates a necessary care requirement for Jolene's pets. The conversation does not state who cared for the snakes or what arrangements were made.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_27",
+          "question": "What practical consideration follows from Jolene being away for several weeks?",
+          "answer": "Care for her snakes would need to be covered while she was away; the conversation does not say what arrangements she made."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D2:20",
+          "quote": "I want to show you one of my snakes! They always calm me down and make me happy. This is Susie."
+        },
+        {
+          "dia_id": "D2:22",
+          "quote": "I was playing video games and my pet just slinked out of her cage and coiled up next to me - it was too funny! My second snake Seraphim did it."
+        },
+        {
+          "dia_id": "D27:1",
+          "quote": "Last weekend my partner and I traveled to a meditation retreat for a few weeks in Phuket."
+        }
+      ]
+    }
+  ],
+  "shortfall_reason": null
+}

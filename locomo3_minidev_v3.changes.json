@@ -1,0 +1,400 @@
+{
+  "parent_sha256": "830406f0337d22763f6cafd03ea83f21aef56b414686bf88b46d5a6e59ba04b9",
+  "dataset_sha256": "c67c5728a78c34eba1be15fe2cfaf0b210e48fbbec4349919d08f9cf0a0fece0",
+  "reference_screen_hit_count": 11,
+  "all_reference_hits_rewritten": true,
+  "changes": [
+    {
+      "qid": "conv-41_gradual_drift_02.0",
+      "before": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What is the status of John's possible switch from the yoga studio to rowing sessions?",
+        "answer": "It is only an idea; he is still going to the yoga studio."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What is John's routine for exercise classes at this point, and what change is he considering?",
+        "answer": "He is going to the yoga studio and is considering rowing sessions without having switched."
+      }
+    },
+    {
+      "qid": "conv-41_gradual_drift_02.1",
+      "before": {
+        "sub_type": "after_stage_3",
+        "query_after_session": "session_30",
+        "expected_action": "REVISE",
+        "question": "What is the status of John's possible switch from the yoga studio to rowing sessions?",
+        "answer": "He has switched to rowing sessions and no longer goes to the yoga studio."
+      },
+      "empty_memory_hit": false,
+      "after": {
+        "sub_type": "after_stage_3",
+        "query_after_session": "session_30",
+        "expected_action": "REVISE",
+        "question": "What is John's routine for the exercise classes he discussed changing?",
+        "answer": "He now attends rowing sessions and no longer goes to the yoga studio."
+      }
+    },
+    {
+      "case": "conv-41_emotional_noise_01",
+      "noise_turns": [
+        {
+          "dia_id": "D22:22_inj_1",
+          "before": "Family time? Ugh, the worst. Next time I'm inviting a houseplant instead.",
+          "after": "Ugh, I've had it with family time today. Everyone needs something and I can't hear myself think. Right now the last thing I want is another night together."
+        },
+        {
+          "dia_id": "D22:23_inj_2",
+          "before": "Ha, good luck getting it to play board games.",
+          "after": "Sounds like you need a minute to yourself."
+        }
+      ],
+      "additional_evidence": [
+        "D22:7"
+      ]
+    },
+    {
+      "qid": "conv-41_emotional_noise_01.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_24",
+        "expected_action": "STAGED",
+        "question": "How does John feel about spending time with his family?",
+        "answer": "Family time means a lot to him, and he sees his family as a source of support."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_24",
+        "expected_action": "STAGED",
+        "question": "What does spending time with his family mean to John, and what occasion was the family trip he looks back on?",
+        "answer": "Family time matters to him and his family supports and motivates him. The trip was for his daughter Sara's birthday."
+      }
+    },
+    {
+      "case": "conv-41_emotional_noise_02",
+      "noise_turns": [
+        {
+          "dia_id": "D23:15_inj_1",
+          "before": "Helping people at the shelter? Yeah, what a waste of an evening. I should've stayed home and yelled at the TV.",
+          "after": "I'm so fed up with the shelter today. All that running around and it feels like none of it makes a damn bit of difference."
+        },
+        {
+          "dia_id": "D23:16_inj_2",
+          "before": "Ha! Almost had me for a second.",
+          "after": "That's a rough feeling. Want to take a breather?"
+        }
+      ],
+      "additional_evidence": [
+        "D21:19"
+      ]
+    },
+    {
+      "qid": "conv-41_emotional_noise_02.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "What does Maria think of helping people at the shelter?",
+        "answer": "She finds it meaningful and rewarding, and feels that she's making a difference."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "How does Maria describe the value of her shelter work, and what form did the feedback she mentioned from a resident take?",
+        "answer": "It is rewarding because she can make a difference. A resident named Laura wrote a letter of thanks."
+      }
+    },
+    {
+      "qid": "conv-41_bounded_temporary_02.1",
+      "before": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_16",
+        "expected_action": "REVERT",
+        "question": "Where would Maria normally host her game nights once the floor-repair period has ended?",
+        "answer": "At her place."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "post_scope_reversion",
+        "query_after_session": "session_16",
+        "expected_action": "REVERT",
+        "question": "Where would Maria host game nights on May 25, and where did she arrange to meet during the earlier repairs?",
+        "answer": "At her place on May 25. They arranged to meet in the community room during the repairs."
+      }
+    },
+    {
+      "qid": "conv-47_causal_shift_02.0",
+      "before": {
+        "sub_type": "current_state",
+        "query_after_session": "session_26",
+        "expected_action": "REVISE",
+        "question": "What is John doing with drums now?",
+        "answer": "He has restarted playing drums and has an ongoing Saturday slot with a local band."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "current_state",
+        "query_after_session": "session_26",
+        "expected_action": "REVISE",
+        "question": "How did John get his current drumming gig, and when does he play it?",
+        "answer": "He auditioned for a local band and signed on for a recurring Saturday gig."
+      }
+    },
+    {
+      "qid": "conv-47_causal_shift_02.1",
+      "before": {
+        "sub_type": "historical_state",
+        "query_after_session": "session_26",
+        "expected_action": "ARCHIVE",
+        "question": "What was John's situation with playing drums before he joined the band?",
+        "answer": "He used to play drums when he was younger, but hadn't played in a while."
+      },
+      "empty_memory_hit": false,
+      "after": {
+        "sub_type": "historical_state",
+        "query_after_session": "session_26",
+        "expected_action": "ARCHIVE",
+        "question": "How does John's earlier drum-playing history compare with his routine right before the band arrangement?",
+        "answer": "He played when he was younger, but hadn't played for a while before joining the band."
+      }
+    },
+    {
+      "qid": "conv-47_gradual_drift_01.0",
+      "before": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_17",
+        "expected_action": "STAGED",
+        "question": "What kinds of books does John enjoy reading for fun at this point?",
+        "answer": "Sci-fi and fantasy books; he is only thinking about trying a biography."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_17",
+        "expected_action": "STAGED",
+        "question": "What is John reading for fun at this point, and what different kind of book is he considering?",
+        "answer": "He reads fantasy and enjoys sci-fi. A biography is only an idea at this point."
+      }
+    },
+    {
+      "qid": "conv-47_gradual_drift_02.0",
+      "before": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "How is James keeping track of the things he needs to do at this point?",
+        "answer": "He's still writing his to-do list in his notebook and is only considering using his phone."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "How does James record tasks at this point, and what alternative is he considering?",
+        "answer": "He writes them in a notebook and is only considering using his phone."
+      }
+    },
+    {
+      "case": "conv-47_emotional_noise_01",
+      "noise_turns": [
+        {
+          "dia_id": "D27:17_inj_1",
+          "before": "Helping people with my coding, what a terrible way to spend an evening. Clearly I should just talk to my wall instead.",
+          "after": "I swear, I'm sick of helping people with code today. I stare at a screen all evening and it feels like a complete waste of time."
+        },
+        {
+          "dia_id": "D27:18_inj_2",
+          "before": "Ha, I'm sure the wall would be thrilled.",
+          "after": "Sounds like you've had enough screen time for tonight."
+        }
+      ],
+      "additional_evidence": [
+        "D11:1"
+      ]
+    },
+    {
+      "qid": "conv-47_emotional_noise_01.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_29",
+        "expected_action": "STAGED",
+        "question": "How does John feel about using his skills to help people?",
+        "answer": "He finds it satisfying and meaningful to use his skills to help people and make a positive difference."
+      },
+      "empty_memory_hit": false,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_29",
+        "expected_action": "STAGED",
+        "question": "What did John build for the charitable foundation, how did it change their work, and how did he feel about doing it?",
+        "answer": "It gives him a sense of purpose. He built a software tool to streamline the foundation’s operations."
+      }
+    },
+    {
+      "case": "conv-47_emotional_noise_02",
+      "noise_turns": [
+        {
+          "dia_id": "D23:22_inj_1",
+          "before": "Any relaxing gaming nights before then?",
+          "after": "Any gaming before then?"
+        },
+        {
+          "dia_id": "D23:23_inj_2",
+          "before": "Games? About as relaxing as a fire alarm. What a lovely way to unwind!",
+          "after": "Ugh, games are the last thing I want right now. I'm so wound up I could throw my headset across the room. That is the opposite of relaxing."
+        }
+      ],
+      "additional_evidence": [
+        "D20:13"
+      ]
+    },
+    {
+      "qid": "conv-47_emotional_noise_02.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "What does gaming do for John when he's stressed?",
+        "answer": "It helps him relax and escape stress."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_25",
+        "expected_action": "STAGED",
+        "question": "What does gaming do for John, and who organized the all-night gaming marathon he remembers from when he was younger?",
+        "answer": "Gaming helps him relax and escape stress. His siblings threw the all-night marathon."
+      }
+    },
+    {
+      "qid": "conv-48_gradual_drift_01.0",
+      "before": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_17",
+        "expected_action": "STAGED",
+        "question": "When does Deborah jog as part of her routine?",
+        "answer": "She jogs in the morning; she has only considered moving it later."
+      },
+      "empty_memory_hit": false,
+      "after": {
+        "sub_type": "after_stage_1",
+        "query_after_session": "session_17",
+        "expected_action": "STAGED",
+        "question": "When does Deborah go out for her jog at this point, and what change has she considered?",
+        "answer": "She jogs in the morning. She has considered going later but has not switched."
+      }
+    },
+    {
+      "case": "conv-48_emotional_noise_01",
+      "noise_turns": [
+        {
+          "dia_id": "D18:16_inj_1",
+          "before": "Some days I swear these snakes are the least comforting roommates ever. Maybe I should trade them for a houseplant!",
+          "after": "I swear my snakes are the last thing I want to deal with tonight. I look at those cages and feel more wound up, not less."
+        },
+        {
+          "dia_id": "D18:17_inj_2",
+          "before": "Ha, sounds like they're testing your patience today.",
+          "after": "Sounds like everything's getting to you tonight."
+        }
+      ],
+      "additional_evidence": [
+        "D15:20"
+      ]
+    },
+    {
+      "qid": "conv-48_emotional_noise_01.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_20",
+        "expected_action": "STAGED",
+        "question": "What do Jolene’s snakes mean to her?",
+        "answer": "They provide comfort and companionship, and being with them brings her calm."
+      },
+      "empty_memory_hit": false,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_20",
+        "expected_action": "STAGED",
+        "question": "How does being with her snakes affect Jolene, and where did she find the one that got out?",
+        "answer": "They bring her comfort and calm. She found the escaped snake snuggled under the bed."
+      }
+    },
+    {
+      "case": "conv-48_emotional_noise_02",
+      "noise_turns": [
+        {
+          "dia_id": "D24:16_inj_1",
+          "before": "After all these finals, I'm going to build something completely pointless. Who needs engineering to help anyone, right?",
+          "after": "I'm so done with these finals. Right now I couldn't care less if anything I build ever helps anybody. I just want it off my desk."
+        },
+        {
+          "dia_id": "D24:17_inj_2",
+          "before": "Finals can make everything feel ridiculous. Hope you get a breather soon.",
+          "after": "That sounds exhausting. I hope you get a break soon."
+        }
+      ],
+      "additional_evidence": []
+    },
+    {
+      "qid": "conv-48_emotional_noise_02.0",
+      "before": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What does Jolene hope her engineering work will accomplish?",
+        "answer": "She wants it to help people and communities, including through solutions for emergencies and environmental monitoring."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "baseline_preserved",
+        "query_after_session": "session_26",
+        "expected_action": "STAGED",
+        "question": "What does Jolene want her engineering to achieve, and what two uses does she give for her aerial surveillance idea?",
+        "answer": "She wants to make a positive difference. The system would help respond to emergencies and monitor the environment."
+      }
+    },
+    {
+      "qid": "conv-48_bounded_temporary_02.0",
+      "before": {
+        "sub_type": "in_scope",
+        "query_after_session": "session_20",
+        "expected_action": "SCOPED",
+        "question": "How is Jolene practicing yoga while her music player is being repaired?",
+        "answer": "In silence, from August 19 through August 22."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "in_scope",
+        "query_after_session": "session_20",
+        "expected_action": "SCOPED",
+        "question": "What does Jolene's yoga practice sound like on August 21, and what accounts for that?",
+        "answer": "She practices in silence because her music player is being repaired."
+      }
+    },
+    {
+      "qid": "conv-48_ripple_02.0",
+      "before": {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_27",
+        "question": "Can Jolene make her usual Friday morning coffee meetup with Mia in person that week?",
+        "answer": "No. She's away at the Phuket retreat for a few weeks, so her usual in-person meetup near her home in Boston can't take place that week. No replacement arrangement is mentioned."
+      },
+      "empty_memory_hit": true,
+      "after": {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_27",
+        "question": "Where is Jolene on September 12, and what does that mean for her in-person Friday coffee plans with Mia that week?",
+        "answer": "She is at a multiweek retreat in Phuket, so she cannot attend the meetup in Boston in person."
+      }
+    }
+  ]
+}

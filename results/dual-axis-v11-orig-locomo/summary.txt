@@ -1,0 +1,25 @@
+=== Original LoCoMo Zero-Regression Report [main] ===
+Standard Cat 1–4 Judge Acc : 340/493 (68.97%)
+Standard Cat 1–4 Micro F1  : 42.31% (Macro F1: 36.36%)
+Cat 5 Adversarial Acc      : 64/129 (49.61%) [Strict phrase match: 13.95%]
+Grand Total (All 622 QAs)  : 404/622 (64.95%)
+
+--- Breakdown by Official LoCoMo Category ---
+  Cat-1 Multi-Hop     :  36/ 72 (50.00%) | Stemmed F1=33.21%
+  Cat-2 Temporal      :  57/103 (55.34%) | Stemmed F1=50.78%
+  Cat-3 Open-Domain   :  13/ 31 (41.94%) | Stemmed F1=17.20%
+  Cat-4 Single-Hop    : 234/287 (81.53%) | Stemmed F1=44.26%
+  Cat-5 Adversarial   :  64/129 (49.61%) | Stemmed F1=13.95%
+
+--- Breakdown by Conversation (Cat 1–4 | All) ---
+  conv-41   : Cat 1–4 = 117/152 (76.97%) | All = 140/193 (72.54%)
+  conv-47   : Cat 1–4 =  92/150 (61.33%) | All = 111/190 (58.42%)
+  conv-48   : Cat 1–4 = 131/191 (68.59%) | All = 153/239 (64.02%)
+
+--- Side-by-Side Comparison on conv-41/47/48 (Official Cat 1–4, n=493) ---
+  Method                           |        Judge Acc | Stemmed F1 | Delta Acc
+  ----------------------------------------------------------------------------
+  Qwen3-8B Frozen Baseline         | 376/493 (76.27%) |     57.36% |    -7.30%
+  TiMem (GPT-6-Luna Hosted Ref)    | 386/493 (78.30%) |        N/A |    -9.33%
+  Nemori (GPT-6-Luna Hosted Ref)   | 355/493 (72.01%) |        N/A |    -3.04%
+  Dual-Axis v1.1 (main)            | 340/493 (68.97%) |     42.31% |  baseline

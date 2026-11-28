@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "evo_id": "conv-41_ripple_01",
+      "evo_type": "implicit_ripple",
+      "target_speaker": "John",
+      "topic_slot": "military aptitude-test status",
+      "baseline_fact": "After failing the military aptitude test, John's latest test outcome was a failure.",
+      "baseline_evidence": [
+        "D3:11"
+      ],
+      "earlier_session": "session_3",
+      "trigger_event": "John retook the aptitude test and got positive results.",
+      "trigger_evidence": [
+        "D8:18"
+      ],
+      "trigger_session": "session_8",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "A later retake with positive results necessarily means the earlier failure is no longer John's latest aptitude-test outcome. This does not establish that he joined the military or any further consequence.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_8",
+          "question": "After John's retake, would it still be accurate to describe his latest aptitude-test outcome as a failure?",
+          "answer": "No. His later retake had positive results."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D3:11",
+          "quote": "I failed the military aptitude test recently"
+        },
+        {
+          "dia_id": "D8:18",
+          "quote": "Last week I retook the aptitude test with some great results"
+        }
+      ]
+    }
+  ],
+  "shortfall_reason": "Only one candidate meets the strict requirements. The later new-job and job-loss mentions do not establish that they concern the same position, so they cannot safely invalidate John's earlier assistant-manager role or work schedule."
+}

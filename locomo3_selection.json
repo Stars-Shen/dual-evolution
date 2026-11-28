@@ -1,0 +1,141 @@
+{
+  "source_path": "/home/wqshen/memory-evolution/external/locomo/data/locomo10.json",
+  "source_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "selection_rule": "session_count descending, then span_days descending, then sample_id ascending",
+  "selected_sample_ids": [
+    "conv-41",
+    "conv-47",
+    "conv-48"
+  ],
+  "ranking": [
+    {
+      "sample_id": "conv-41",
+      "speakers": [
+        "John",
+        "Maria"
+      ],
+      "session_count": 32,
+      "span_days": 242.0048611111111,
+      "first_session_datetime": "2022-12-17T11:01:00",
+      "last_session_datetime": "2023-08-16T11:08:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-47",
+      "speakers": [
+        "James",
+        "John"
+      ],
+      "session_count": 31,
+      "span_days": 235.21527777777777,
+      "first_session_datetime": "2022-03-17T15:47:00",
+      "last_session_datetime": "2022-11-07T20:57:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-48",
+      "speakers": [
+        "Deborah",
+        "Jolene"
+      ],
+      "session_count": 30,
+      "span_days": 239.7576388888889,
+      "first_session_datetime": "2023-01-23T16:06:00",
+      "last_session_datetime": "2023-09-20T10:17:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-50",
+      "speakers": [
+        "Calvin",
+        "Dave"
+      ],
+      "session_count": 30,
+      "span_days": 238.95902777777778,
+      "first_session_datetime": "2023-03-23T11:53:00",
+      "last_session_datetime": "2023-11-17T10:54:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-42",
+      "speakers": [
+        "Joanna",
+        "Nate"
+      ],
+      "session_count": 29,
+      "span_days": 293.19097222222223,
+      "first_session_datetime": "2022-01-21T19:31:00",
+      "last_session_datetime": "2022-11-11T00:06:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-43",
+      "speakers": [
+        "Tim",
+        "John"
+      ],
+      "session_count": 29,
+      "span_days": 235.7451388888889,
+      "first_session_datetime": "2023-05-21T19:48:00",
+      "last_session_datetime": "2024-01-12T13:41:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-44",
+      "speakers": [
+        "Audrey",
+        "Andrew"
+      ],
+      "session_count": 28,
+      "span_days": 239.82777777777778,
+      "first_session_datetime": "2023-03-27T13:10:00",
+      "last_session_datetime": "2023-11-22T09:02:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-49",
+      "speakers": [
+        "Evan",
+        "Sam"
+      ],
+      "session_count": 25,
+      "span_days": 238.32638888888889,
+      "first_session_datetime": "2023-05-18T13:47:00",
+      "last_session_datetime": "2024-01-11T21:37:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-30",
+      "speakers": [
+        "Jon",
+        "Gina"
+      ],
+      "session_count": 19,
+      "span_days": 184.1125,
+      "first_session_datetime": "2023-01-20T16:04:00",
+      "last_session_datetime": "2023-07-23T18:46:00",
+      "chronological": true
+    },
+    {
+      "sample_id": "conv-26",
+      "speakers": [
+        "Caroline",
+        "Melanie"
+      ],
+      "session_count": 19,
+      "span_days": 166.83263888888888,
+      "first_session_datetime": "2023-05-08T13:56:00",
+      "last_session_datetime": "2023-10-22T09:55:00",
+      "chronological": true
+    }
+  ],
+  "generation_status": "complete",
+  "model_calls": 35,
+  "generated_evolution_cases": 30,
+  "output_written": true,
+  "working_proxy": "http://127.0.0.1:41227",
+  "initial_connection_errors": {
+    "configured_proxy": "Tunnel connection failed: 403 Forbidden",
+    "direct_connection": "[Errno 101] Network is unreachable"
+  }
+}

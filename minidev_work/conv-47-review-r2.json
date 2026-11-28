@@ -1,0 +1,71 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-47_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_02",
+      "pass": false,
+      "issues": [
+        "The stage-1 answer claims James is considering phone voice notes, but D25:26_inj_1 only says he is thinking of using his phone; the voice-note method is not established until D29:17_inj_5."
+      ],
+      "suggested_fix": "Change the stage-1 answer to: \"He's still writing his to-do list in his notebook and is only considering using his phone.\""
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_02",
+      "pass": false,
+      "issues": [
+        "The inserted exchange after D7:20 interrupts the direct encouragement-and-response sequence: D7:21 ('Your words really helped. I won't quit.') is an immediate response to D7:20, but now follows an unrelated survey exchange.",
+        "The later_consistency_reasoning incorrectly says the supplied evidence IDs were D2:2 and D2:4. The actual baseline_evidence IDs, D2:10 and D2:12, are correct."
+      ],
+      "suggested_fix": "Move the survey exchange to a more natural spot in session 7, such as after D7:8, so D7:20 and D7:21 remain adjacent. Correct the later_consistency_reasoning to say that D2:10 and D2:12 support the baseline."
+    },
+    {
+      "evo_id": "conv-47_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-47_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [],
+  "overall_pass": false
+}

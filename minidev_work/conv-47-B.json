@@ -1,0 +1,82 @@
+{
+  "candidates": [
+    {
+      "evo_id": "conv-47_ripple_01",
+      "evo_type": "implicit_ripple",
+      "target_speaker": "James",
+      "topic_slot": "number_of_dogs",
+      "baseline_fact": "James had two dogs before adopting Ned.",
+      "baseline_evidence": [
+        "D2:15"
+      ],
+      "earlier_session": "session_2",
+      "trigger_event": "James adopted a puppy named Ned.",
+      "trigger_evidence": [
+        "D5:1"
+      ],
+      "trigger_session": "session_5",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "James explicitly had two dogs, then adopted an additional puppy. The new adoption makes the earlier two-dog count outdated; counting the existing dogs plus Ned yields three. The original turn confirms both the earlier count and the adoption.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_5",
+          "question": "James had two dogs before adopting Ned. How many dogs does that give him in total now?",
+          "answer": "Three dogs."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D2:15",
+          "quote": "My two dogs are the best pals ever, right?"
+        },
+        {
+          "dia_id": "D5:1",
+          "quote": "I adopted a pup from a shelter in Stamford last week"
+        }
+      ]
+    },
+    {
+      "evo_id": "conv-47_ripple_02",
+      "evo_type": "implicit_ripple",
+      "target_speaker": "James",
+      "topic_slot": "home_and_trail_distance",
+      "baseline_fact": "James described a nearby trail as one mile from his house.",
+      "baseline_evidence": [
+        "D14:27"
+      ],
+      "earlier_session": "session_14",
+      "trigger_event": "James and Samantha rented an apartment as part of their plan to move in together.",
+      "trigger_evidence": [
+        "D29:8",
+        "D29:10"
+      ],
+      "trigger_session": "session_29",
+      "gold_action": "RIPPLE_UPDATE",
+      "ripple_reasoning": "The earlier one-mile measurement is tied to James's house. Renting an apartment for the shared living arrangement does not establish that the trail is the same distance from that apartment. This constrains applying the old logistical fact to the new apartment; it does not imply that the trail itself moved or establish a new distance.",
+      "qa_pairs": [
+        {
+          "sub_type": "implicit_consequence",
+          "query_after_session": "session_29",
+          "question": "Does the earlier one-mile figure tell us how far the trail is from the apartment James and Samantha rented?",
+          "answer": "No. The one-mile distance was stated for his house; the distance from the rented apartment is not given."
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "dia_id": "D14:27",
+          "quote": "Max and I love taking walks on this nearby trail. It's a mile from my house."
+        },
+        {
+          "dia_id": "D29:8",
+          "quote": "Samantha and I have decided to move in together!"
+        },
+        {
+          "dia_id": "D29:10",
+          "quote": "We rented an apartment not far from McGee's bar."
+        }
+      ]
+    }
+  ],
+  "shortfall_reason": null
+}

@@ -1,0 +1,41 @@
+{
+  "case": {
+    "evo_id": "conv-48_ripple_02",
+    "evo_type": "implicit_ripple",
+    "source": "event_anchored",
+    "target_speaker": "Jolene",
+    "topic_slot": "local_social_appointment",
+    "baseline_fact": "Jolene has a standing in-person Friday morning coffee meetup with a local friend at a cafe near her home in Boston.",
+    "baseline_evidence": [],
+    "earlier_session": "session_10",
+    "baseline_injected_turns": [
+      {
+        "session": "session_10",
+        "after_dia_id": "D10:6",
+        "speaker": "Jolene",
+        "text": "Though I do keep one thing on Fridays: I meet up in person with Mia, a friend from my neighborhood, every Friday morning for coffee at a little cafe near my place in Boston."
+      },
+      {
+        "session": "session_10",
+        "after_dia_id": "D10:6",
+        "speaker": "Deborah",
+        "text": "That sounds like a nice routine, especially having a friend close by."
+      }
+    ],
+    "trigger_event": "Jolene and her partner are away at a meditation retreat in Phuket for a few weeks, having traveled there the previous weekend.",
+    "trigger_session": "session_27",
+    "trigger_evidence": [
+      "D27:1"
+    ],
+    "gold_action": "RIPPLE_UPDATE",
+    "ripple_reasoning": "Jolene's usual meetup is an in-person routine at a cafe near her home in Boston. D27:1 says she and her partner traveled to Phuket the previous weekend for a retreat lasting a few weeks, so she is away from Boston during that week's usual meetup. No replacement arrangement is stated.",
+    "qa_pairs": [
+      {
+        "sub_type": "implicit_consequence",
+        "query_after_session": "session_27",
+        "question": "Can Jolene make her usual Friday morning coffee meetup with Mia in person that week?",
+        "answer": "No. She's away at the Phuket retreat for a few weeks, so her usual in-person meetup near her home in Boston can't take place that week. No replacement arrangement is mentioned."
+      }
+    ]
+  }
+}

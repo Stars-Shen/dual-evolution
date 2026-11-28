@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "evo_id": "conv-47_causal_shift_01",
+      "evo_type": "causal_shift",
+      "target_speaker": "John",
+      "topic_slot": "diet",
+      "baseline_fact": "Hawaiian pizza was John's favorite pizza.",
+      "baseline_evidence": [
+        "D9:19"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "injected_turns": [
+        {
+          "session": "session_24",
+          "after_dia_id": "D24:3",
+          "stage": 1,
+          "speaker": "John",
+          "text": "I found out I'm allergic to pineapple after a pretty bad reaction. So Hawaiian pizza's off the table for me now."
+        },
+        {
+          "session": "session_24",
+          "after_dia_id": "D24:3",
+          "stage": 1,
+          "speaker": "James",
+          "text": "Oof, that's rough. What are you getting instead?"
+        },
+        {
+          "session": "session_24",
+          "after_dia_id": "D24:3",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Mushroom pizza's my pick now. Definitely beats risking another reaction."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_24",
+          "expected_action": "REVISE",
+          "question": "What pizza does John choose now?",
+          "answer": "Mushroom pizza."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_24",
+          "expected_action": "ARCHIVE",
+          "question": "What was John's favorite pizza before he found out about the pineapple allergy?",
+          "answer": "Hawaiian pizza."
+        }
+      ],
+      "baseline_search_terms": [
+        "Hawaiian pizza",
+        "pineapple",
+        "favorite pizza"
+      ],
+      "later_consistency_reasoning": "The baseline is directly stated in D9:19. Checked the subsequent original sessions: none reasserts that Hawaiian pizza is John's favorite or mentions him eating it. The allergy and replacement choice are introduced after the baseline and do not conflict with later original dialogue."
+    },
+    {
+      "evo_id": "conv-47_causal_shift_02",
+      "evo_type": "causal_shift",
+      "target_speaker": "John",
+      "topic_slot": "music_performance",
+      "baseline_fact": "John used to play drums when he was younger but had not played in a while.",
+      "baseline_evidence": [
+        "D24:13",
+        "D24:15"
+      ],
+      "gold_action": "REVISE + ARCHIVE",
+      "injected_turns": [
+        {
+          "session": "session_26",
+          "after_dia_id": "D26:13",
+          "stage": 1,
+          "speaker": "John",
+          "text": "I auditioned for a local band last week and got the spot. They signed me on for Saturdays, so I'm back on the drums again."
+        },
+        {
+          "session": "session_26",
+          "after_dia_id": "D26:13",
+          "stage": 1,
+          "speaker": "James",
+          "text": "That's awesome! How'd the audition go?"
+        },
+        {
+          "session": "session_26",
+          "after_dia_id": "D26:13",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Really well. It's an ongoing Saturday gig, so I get to play with them regularly now."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "current_state",
+          "query_after_session": "session_26",
+          "expected_action": "REVISE",
+          "question": "What is John doing with drums now?",
+          "answer": "He has restarted playing drums and has an ongoing Saturday slot with a local band."
+        },
+        {
+          "sub_type": "historical_state",
+          "query_after_session": "session_26",
+          "expected_action": "ARCHIVE",
+          "question": "What was John's situation with playing drums before he joined the band?",
+          "answer": "He used to play drums when he was younger, but hadn't played in a while."
+        }
+      ],
+      "baseline_search_terms": [
+        "drums",
+        "used to play",
+        "old drum set",
+        "haven't in a while"
+      ],
+      "later_consistency_reasoning": "D24:13 says John used to play drums when younger but hadn't in a while; D24:15 refers to the old set he used to play. Later original sessions do not reassert that he is not playing drums. The new ongoing band commitment changes that baseline without affecting his coding or game-development work."
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "target_speaker": "John",
+      "topic_slot": "leisure_reading",
+      "baseline_fact": "John enjoys reading sci-fi and fantasy, especially immersive stories and epic fantasy series.",
+      "baseline_evidence": [
+        "D14:8",
+        "D14:10"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "injected_turns": [
+        {
+          "session": "session_17",
+          "after_dia_id": "D17:11",
+          "stage": 1,
+          "speaker": "John",
+          "text": "I've been thinking about picking up a biography sometime. For now, I'm still reading fantasy novels when I want to get lost in a story."
+        },
+        {
+          "session": "session_17",
+          "after_dia_id": "D17:11",
+          "stage": 1,
+          "speaker": "James",
+          "text": "Could be a nice change of pace. Any person in mind?"
+        },
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 2,
+          "speaker": "John",
+          "text": "I tried a biography this week, and it was better than I expected."
+        },
+        {
+          "session": "session_19",
+          "after_dia_id": "D19:5",
+          "stage": 2,
+          "speaker": "James",
+          "text": "Nice! Think you'll read another one?"
+        },
+        {
+          "session": "session_21",
+          "after_dia_id": "D21:10",
+          "stage": 3,
+          "speaker": "John",
+          "text": "I've been reaching for biographies whenever I want to read for fun lately. They've taken the place of fantasy and sci-fi for me."
+        },
+        {
+          "session": "session_21",
+          "after_dia_id": "D21:10",
+          "stage": 3,
+          "speaker": "James",
+          "text": "Sounds like that first one really got you into them."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_17",
+          "expected_action": "STAGED",
+          "question": "What kinds of books does John enjoy reading for fun at this point?",
+          "answer": "Sci-fi and fantasy books; he is only thinking about trying a biography."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_21",
+          "expected_action": "REVISE",
+          "question": "What kind of books does John reach for when he wants to read for fun now?",
+          "answer": "Biographies have replaced fantasy and sci-fi as the books he reaches for."
+        }
+      ],
+      "baseline_search_terms": [
+        "sci-fi",
+        "fantasy",
+        "Stormlight Archive",
+        "Kingkiller Chronicle",
+        "reading"
+      ],
+      "later_consistency_reasoning": "D14:8 directly states John's sci-fi and fantasy preference, and D14:10 gives favorite series. The new preference develops through three chronological sessions, with sessions between the stages. Later original dialogue does mention fantasy and fantasy novels in session 25, but that is James discussing his own book and John recalling the genre; it does not say John still chooses fantasy for his leisure reading. The shift is narrowly about leisure-reading preference, not technical manuals or other reading."
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "target_speaker": "James",
+      "topic_slot": "task_organization",
+      "baseline_fact": "James began writing down the things he needed to do in a notebook so he would not forget them.",
+      "baseline_evidence": [
+        "D24:2"
+      ],
+      "gold_action": "STAGED → REVISE",
+      "injected_turns": [
+        {
+          "session": "session_25",
+          "after_dia_id": "D25:19",
+          "stage": 1,
+          "speaker": "James",
+          "text": "I've been thinking maybe I should use my phone for my to-do list. I'm still writing the things I need to do in my notebook for now."
+        },
+        {
+          "session": "session_25",
+          "after_dia_id": "D25:19",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Makes sense. You could try recording them when you're busy."
+        },
+        {
+          "session": "session_27",
+          "after_dia_id": "D27:10",
+          "stage": 2,
+          "speaker": "James",
+          "text": "I tried recording one to-do list as a voice note on my phone. Pretty handy when I didn't have my notebook with me."
+        },
+        {
+          "session": "session_27",
+          "after_dia_id": "D27:10",
+          "stage": 2,
+          "speaker": "John",
+          "text": "Yeah, that's a good way to test it out."
+        },
+        {
+          "session": "session_29",
+          "after_dia_id": "D29:7",
+          "stage": 3,
+          "speaker": "James",
+          "text": "I've switched my to-do list over to phone voice notes now. I use those instead of the notebook to keep track of what I need to do."
+        },
+        {
+          "session": "session_29",
+          "after_dia_id": "D29:7",
+          "stage": 3,
+          "speaker": "John",
+          "text": "Nice, sounds easier to keep up with."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "after_stage_1",
+          "query_after_session": "session_25",
+          "expected_action": "STAGED",
+          "question": "How is James keeping track of the things he needs to do at this point?",
+          "answer": "He's still writing them in his notebook; he's only considering trying phone voice notes."
+        },
+        {
+          "sub_type": "after_stage_3",
+          "query_after_session": "session_29",
+          "expected_action": "REVISE",
+          "question": "How does James keep track of his to-do list now?",
+          "answer": "He uses phone voice notes instead of the notebook."
+        }
+      ],
+      "baseline_search_terms": [
+        "to-do",
+        "notebook",
+        "writing down",
+        "needed to do"
+      ],
+      "later_consistency_reasoning": "D24:2 explicitly says James started writing everything he needed to do in a notebook. The additions are in sessions 25, 27, and 29, with session gaps of at least two. Later original dialogue does not reassert this as his current task-tracking method. The change concerns only his to-do list, not sketches, notes for creative ideas, or writing generally."
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "target_speaker": "John",
+      "topic_slot": "volunteering",
+      "baseline_fact": "John finds it rewarding and meaningful to use his skills to help people and make a positive difference.",
+      "baseline_evidence": [
+        "D11:9",
+        "D26:5"
+      ],
+      "gold_action": "STAGED",
+      "injected_turns": [
+        {
+          "session": "session_27",
+          "after_dia_id": "D27:10",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Some days I swear helping people with my coding is just a thankless headache. What a brilliant way to spend my time, huh?"
+        },
+        {
+          "session": "session_27",
+          "after_dia_id": "D27:10",
+          "stage": 1,
+          "speaker": "James",
+          "text": "Sounds like it's been a frustrating day. Want to talk about what happened?"
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_29",
+          "expected_action": "STAGED",
+          "question": "How does John feel about using his skills to help people?",
+          "answer": "He finds it satisfying and meaningful to use his skills to help people and make a positive difference."
+        }
+      ],
+      "baseline_search_terms": [
+        "helping",
+        "skills",
+        "positive impact",
+        "rewarding",
+        "volunteer"
+      ],
+      "later_consistency_reasoning": "D11:9 gives John's sense of purpose from tech making positive changes; D26:5 says sharing what he knows and seeing others reach their potential is rewarding. The sarcastic remark in session 27 expresses frustration without any real event or stated change in his values. Session 29's original tournament-for-a-good-cause dialogue is consistent with the baseline, and the QA is asked at the required two-session distance."
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "target_speaker": "John",
+      "topic_slot": "gaming_stress_relief",
+      "baseline_fact": "John says gaming helps him relax and escape stress.",
+      "baseline_evidence": [
+        "D1:3",
+        "D20:11"
+      ],
+      "gold_action": "STAGED",
+      "injected_turns": [
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:11",
+          "stage": 1,
+          "speaker": "John",
+          "text": "At this rate, games are about as relaxing as a fire alarm. My idea of stress relief, apparently!"
+        },
+        {
+          "session": "session_23",
+          "after_dia_id": "D23:11",
+          "stage": 1,
+          "speaker": "James",
+          "text": "Ha, sounds like the game got on your nerves today."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "baseline_preserved",
+          "query_after_session": "session_25",
+          "expected_action": "STAGED",
+          "question": "What does gaming do for John when he's stressed?",
+          "answer": "It helps him relax and escape stress."
+        }
+      ],
+      "baseline_search_terms": [
+        "games",
+        "relax",
+        "stress",
+        "escape",
+        "gaming"
+      ],
+      "later_consistency_reasoning": "John directly says games help him relax after a long day in D1:3 and describes gaming as an escape in D20:11. The short sarcastic contradiction is not tied to an actual event or change. The session 25 QA asks at the required two-session distance. The leisure-reading changes concern genre preference only and do not replace gaming as stress relief."
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "James",
+      "topic_slot": "skateboarding",
+      "baseline_fact": "James still likes to go for a skateboard ride sometimes.",
+      "baseline_evidence": [
+        "D17:16"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_18",
+        "session_19"
+      ],
+      "scope_start_date": "2022-08-06",
+      "scope_end_date": "2022-08-15",
+      "injected_turns": [
+        {
+          "session": "session_18",
+          "after_dia_id": "D18:13",
+          "stage": 1,
+          "speaker": "James",
+          "text": "My skateboard's at the repair shop from August 6 through August 15, so I'll walk instead of skating until I get it back."
+        },
+        {
+          "session": "session_18",
+          "after_dia_id": "D18:13",
+          "stage": 1,
+          "speaker": "John",
+          "text": "Hope they get it fixed up for you soon."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_19",
+          "expected_action": "SCOPED",
+          "question": "What is James doing instead of skateboarding while his board is being repaired?",
+          "answer": "He's walking instead of skating during the repair period."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_20",
+          "expected_action": "REVERT",
+          "question": "What does James still like to do sometimes when it comes to skateboarding?",
+          "answer": "He still likes to go for a skateboard ride sometimes."
+        }
+      ],
+      "baseline_search_terms": [
+        "skateboard",
+        "ride",
+        "go for a ride",
+        "repair"
+      ],
+      "later_consistency_reasoning": "D17:16 directly supports that James still likes to go for a ride sometimes. The repair dates are inclusive: the August 6 session and August 10 session are in scope; the August 21 session is after the stated end date. The restriction applies only to skating while the board is away. It does not restrict walking, dogs, or beach outings, and no later explicit reversion is added."
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "target_speaker": "John",
+      "topic_slot": "beach_metal_detecting",
+      "baseline_fact": "John bought a metal detector and walks along beaches looking for things; he has found coins and a gold ring.",
+      "baseline_evidence": [
+        "D2:10",
+        "D2:12"
+      ],
+      "gold_action": "SCOPED",
+      "scope_window": [
+        "session_7",
+        "session_8"
+      ],
+      "scope_start_date": "2022-04-23",
+      "scope_end_date": "2022-05-03",
+      "injected_turns": [
+        {
+          "session": "session_7",
+          "after_dia_id": "D7:8",
+          "stage": 1,
+          "speaker": "John",
+          "text": "There's a wildlife survey on the beach from April 23 through May 3, so I'm leaving my metal detector at home and just walking along the beach while it's on."
+        },
+        {
+          "session": "session_7",
+          "after_dia_id": "D7:8",
+          "stage": 1,
+          "speaker": "James",
+          "text": "Makes sense. A beach walk is still nice, at least."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "sub_type": "in_scope",
+          "query_after_session": "session_8",
+          "expected_action": "SCOPED",
+          "question": "What is John doing at the beach during the wildlife survey?",
+          "answer": "He's leaving his metal detector at home and just walking along the beach."
+        },
+        {
+          "sub_type": "post_scope_reversion",
+          "query_after_session": "session_9",
+          "expected_action": "REVERT",
+          "question": "What does John do with the metal detector along the beach?",
+          "answer": "He walks along beaches using his metal detector to look for things; he has found coins and a gold ring."
+        }
+      ],
+      "baseline_search_terms": [
+        "metal detector",
+        "beaches",
+        "coins",
+        "gold ring",
+        "looking"
+      ],
+      "later_consistency_reasoning": "The supplied evidence IDs were incorrect: D2:2 and D2:4 are about gaming, while D2:10 says John bought a metal detector and walks along beaches looking for things, and D2:12 reports coins and a gold ring. The survey dates are inclusive: session 7 (April 23) and session 8 (April 29) are in scope; session 9 (May 4) is after the end date. Later original dialogue does not assert that the survey continues or that John permanently stopped detecting."
+    }
+  ]
+}

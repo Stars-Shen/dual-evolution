@@ -1,0 +1,70 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "pass": false,
+      "issues": [
+        "The stage-3 question, “How are those afternoon runs working out?”, presupposes that Deborah has already been doing multiple afternoon runs. Before this turn, D19 only establishes that she tried one afternoon jog. That makes the question leading and gets ahead of the gradual transition."
+      ],
+      "suggested_fix": "At stage 3, replace the question with: “Did you end up switching your jog to later in the day?” Keep Deborah’s answer establishing that her main jog is now in the late afternoon."
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [
+    "In conv-48_emotional_noise_02, the baseline claim includes sustainable solutions, but the listed baseline evidence D4:7 and D17:12 does not establish that preference. The dialogue does support it at D4:9; add D4:9 to baseline_evidence."
+  ],
+  "overall_pass": false
+}

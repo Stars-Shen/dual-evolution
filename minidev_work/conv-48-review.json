@@ -1,0 +1,80 @@
+{
+  "reviews": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "pass": false,
+      "issues": [
+        "The baseline is supported by D8:2, and the allergy plus replacement clearly establishes a permanent change. However, the exchange is inserted after D30:16, between Jolene's thought at D30:16 and Deborah's response at D30:17. D30:17 then reads as if responding directly to D30:16 despite the intervening unrelated allergy conversation, disrupting the original turn flow."
+      ],
+      "suggested_fix": "Move this exchange to a point in session 30 where it can follow a natural conversational transition without separating D30:16 from D30:17, and keep it before the conversation's closing turns."
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "pass": false,
+      "issues": [
+        "D11:5 and D28:16/D28:18 support Jolene's scented yoga-space baseline; the new ban and lasting unscented practice are a plausible permanent replacement. But, like causal_shift_01, this exchange is inserted after D30:16 and interrupts the original D30:16–D30:17 response sequence. It also shares that exact insertion anchor with causal_shift_01, compounding the disruption."
+      ],
+      "suggested_fix": "Place this exchange at a natural conversational transition in session 30 without separating D30:16 from D30:17, and avoid stacking it at the same anchor as causal_shift_01."
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "pass": false,
+      "issues": [
+        "The morning-jog baseline is supported by D7:18, and D15:27 concerns the cats rather than Deborah's own jog. The staged progression is otherwise coherent. However, stage 1 after D17:14 separates Jolene's D17:14 from Deborah's apparent response at D17:15, making the original exchange less coherent.",
+        "Stage 3 after D21:9 interrupts the original sequence: Jolene's D21:10 thanks Deborah for support immediately follows the inserted jogging exchange, although it appears to respond to D21:9. This weakens insertion flow."
+      ],
+      "suggested_fix": "Relocate the stage 1 and stage 3 exchanges so they do not split the original D17:14–D17:15 or D21:9–D21:10 response sequences; preserve the stage order and session cutoffs."
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "pass": false,
+      "issues": [
+        "Stage 1 after D12:12 interrupts the original D12:12–D12:13 exchange, and stage 2 after D14:13 sits immediately before Jolene's unrelated D14:14 topic shift, making the original flow awkward. Stage 3 after D16:18 also interrupts Jolene's closing remark before the original D16:19–D16:20 close.",
+        "The asserted replacement of surfing lessons is inconsistent with later original turns: at D29:30 Jolene says she has just started learning surfing and has not gone yet, and at D29:34 she plans a surfing adventure. Those later turns do not support treating surfing as a dropped goal with watercolor replacing it."
+      ],
+      "suggested_fix": "Do not use this drift case as written. If retaining the watercolor progression, choose a different baseline goal that is not resumed in later original turns, and place each stage without disrupting the adjacent original exchanges."
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "pass": false,
+      "issues": [
+        "The dated repair interval and the baseline artists at D11:9 support the temporary override and intended reversion. But inserting the exchange after D19:5 separates the original D19:5–D19:6 sequence: Jolene's D19:6 plan-making response follows an unrelated music-player exchange rather than Deborah's yoga-event description. This breaks the original turn flow."
+      ],
+      "suggested_fix": "Move the repair exchange to a point in session 19 that does not separate D19:5 from D19:6, while keeping the stated August 19–22 window and before the session's closing turns."
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "pass": true,
+      "issues": [],
+      "suggested_fix": ""
+    }
+  ],
+  "cross_case_issues": [
+    "causal_shift_01 and causal_shift_02 use the same session_30 anchor after D30:16. Their exchanges would stack between D30:16 and D30:17, disrupting the original response sequence and each other's conversational flow. Use distinct, contextually suitable insertion points that preserve the original adjacency."
+  ],
+  "overall_pass": false
+}
