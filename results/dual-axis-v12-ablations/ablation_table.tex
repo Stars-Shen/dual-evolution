@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccccccc|ccccc}
+\toprule
+\textbf{Method / Ablation} & \textbf{Overall} & \textbf{Plast.} & \textbf{Stab.} & \textbf{SP-F1} & \textbf{Hist.} & \textbf{Paired} & \textbf{Act-F1} & \textbf{Causal} & \textbf{Drift} & \textbf{Scoped} & \textbf{Noise} & \textbf{Ripple} \\
+\midrule
+TiMem (Qwen3-8B) & 60.4 & 54.2 & 61.1 & 57.4 & 83.3 & 55.6 & -- & 83.3 & 66.7 & 66.7 & 50.0 & 0.0 \\
+Nemori (Qwen3-8B) & 62.5 & 58.3 & 55.6 & 56.9 & 100.0 & 61.1 & -- & 91.7 & 58.3 & 66.7 & 50.0 & 16.7 \\
+\midrule
+\textbf{Dual-Axis v1.2 (Full)} & 81.2 & 91.7 & 66.7 & 77.2 & 83.3 & 66.7 & 80.4 & 83.3 & 83.3 & 75.0 & 83.3 & 83.3 \\
+\midrule
+w/o Event Axis & 81.2 & 87.5 & 66.7 & 75.7 & 100.0 & 72.2 & 44.4 & 100.0 & 83.3 & 75.0 & 83.3 & 50.0 \\
+w/o Belief Gate & 83.3 & 91.7 & 72.2 & 80.8 & 83.3 & 66.7 & 56.6 & 91.7 & 83.3 & 75.0 & 100.0 & 66.7 \\
+w/o Staged Buffer & 66.7 & 83.3 & 38.9 & 53.0 & 83.3 & 50.0 & 66.7 & 83.3 & 41.7 & 83.3 & 33.3 & 83.3 \\
+w/o Channel-B Ripple & 81.2 & 83.3 & 72.2 & 77.4 & 100.0 & 72.2 & 82.9 & 91.7 & 83.3 & 83.3 & 83.3 & 50.0 \\
+w/o Hard Read Mask & 77.1 & 75.0 & 72.2 & 73.6 & 100.0 & 72.2 & 80.4 & 91.7 & 83.3 & 75.0 & 83.3 & 33.3 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation study on LoCoMo Mini-Dev v3 (Qwen3-8B backbone, locked GPT-6-Luna rubric).}
+\label{tab:minidev_ablation}
+\end{table*}

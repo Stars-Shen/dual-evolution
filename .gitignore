@@ -62,3 +62,14 @@ results/dual-axis-v12-ablations/*
 !results/dual-axis-v12-ablations/ablation_summary.md
 !results/dual-axis-v12-ablations/ablation_summary.json
 !results/dual-axis-v12-ablations/ablation_table.tex
+!results/dual-axis-v13-main/
+results/dual-axis-v13-main/*
+!results/dual-axis-v13-main/summary.txt
+!results/dual-axis-v13-main/scores.json
+!results/dual-axis-v13-main/run_manifest.json
+!results/dual-axis-v13-main/action_f1.json
+!results/dual-axis-v13-ablations/
+results/dual-axis-v13-ablations/*
+!results/dual-axis-v13-ablations/ablation_summary.md
+!results/dual-axis-v13-ablations/ablation_summary.json
+!results/dual-axis-v13-ablations/ablation_table.tex
