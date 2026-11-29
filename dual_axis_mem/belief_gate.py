@@ -822,7 +822,11 @@ class BeliefGate:
         new_domain = inherited_domain
         replaces_old = True
 
-        if self._llm is not None and target_active is not None:
+        if not self.cfg.evolution.enable_belief_gate:
+            # Ablation enable_belief_gate=False: genuine ungated direct overwrite on NLI conflict
+            replaces_old = True
+            updated_stmt = leaf.text
+        elif self._llm is not None and target_active is not None:
             # Include all same-turn (same session_id & dia_id) confirmed sibling clauses from the
             # same speaker (both preceding and trailing within the utterance) so split turns
             # ("switched to X" + "stopped doing Y") always synthesize into one complete update.
@@ -885,8 +889,13 @@ class BeliefGate:
             if target_active.status == 'Active' and target_active.speaker == leaf.speaker:
                 items_to_archive.append(target_active)
             # Also sweep redundant earlier mentions of the exact same superseded habit
-            # (e.g. multiple prior yoga-class or notebook to-do baseline items).
+            # (e.g. multiple prior yoga-class or notebook to-do baseline items) while requiring
+            # shared content tokens at moderate cosine so distinct hobbies never collateral-archive.
             if target_active.embedding is not None:
+                target_tokens = {
+                    tok for tok in re.findall(r'[a-z]{3,}', target_active.stmt.lower())
+                    if tok not in _ENTITY_STOPWORDS
+                }
                 for extra_it in contradicted_actives:
                     if (
                         extra_it.item_id == target_active.item_id
@@ -894,8 +903,14 @@ class BeliefGate:
                         or extra_it.speaker != leaf.speaker
                     ):
                         continue
-                    if extra_it.embedding is not None and cosine_sim(extra_it.embedding, target_active.embedding) >= 0.66:
-                        items_to_archive.append(extra_it)
+                    if extra_it.embedding is not None:
+                        extra_cos = cosine_sim(extra_it.embedding, target_active.embedding)
+                        extra_tokens = {
+                            tok for tok in re.findall(r'[a-z]{3,}', extra_it.stmt.lower())
+                            if tok not in _ENTITY_STOPWORDS
+                        }
+                        if extra_cos >= 0.78 or (extra_cos >= 0.66 and bool(target_tokens & extra_tokens)):
+                            items_to_archive.append(extra_it)
 
             for old_it in items_to_archive:
                 end_day = max(old_it.valid_start_day, leaf.timestamp_days)

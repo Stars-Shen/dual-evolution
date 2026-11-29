@@ -21,6 +21,8 @@ from pathlib import Path
 import time
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+import httpx
+
 try:
     from .config import ABLATIONS, WORKSPACE_ROOT, DualAxisConfig, get_config
     from .event_hierarchy import ClusterClsCacheStore, DebertaNLIClassifier, NLIScorer
@@ -70,7 +72,7 @@ PRIMARY_ABLATIONS: Tuple[str, ...] = (
 ABLATION_LABELS: Dict[str, str] = {
     'timem': 'TiMem (Qwen3-8B)',
     'nemori': 'Nemori (Qwen3-8B)',
-    'main': 'Dual-Axis v1.2 (Full)',
+    'main': 'Dual-Axis v1.3 (Full)',
     'wo_event_axis': 'w/o Event Axis',
     'wo_belief_gate': 'w/o Belief Gate',
     'wo_staged_buffer': 'w/o Staged Buffer',
@@ -272,6 +274,7 @@ async def run_ablation_suite(
     baseline_scores_path: Optional[Path] = None,
     reader_api_model: Optional[str] = None,
     judge: bool = True,
+    judge_only: bool = False,
     overwrite: bool = False,
     llm_client: Optional[AsyncLLMClient] = None,
     embedder: Optional[EmbeddingEncoder] = None,
@@ -320,40 +323,64 @@ async def run_ablation_suite(
                     cache_donor_dirs.append(ab_dir)
                     continue
 
-            print(f'\n================ [{idx}/{len(ablations)}] RUNNING ABLATION: {ab_name} ================', flush=True)
-            t0 = time.perf_counter()
             for donor in cache_donor_dirs:
                 _hardlink_judge_cache(donor, ab_dir)
 
             cfg = get_config(ab_name)
-            reader_client: Optional[OpenRouterLLMClient] = None
-            if reader_api_model:
-                reader_client = OpenRouterLLMClient(
-                    reader_api_model,
-                    concurrency=16,
-                    cache_dir=ab_dir / 'reader_calls',
-                )
-            try:
-                runner = MiniDevStreamingRunner(
-                    cfg,
-                    ab_dir,
-                    ablation_name=ab_name,
-                    llm_client=shared_llm,
-                    reader_llm_client=reader_client,
-                    embedder=shared_embedder,
-                    nli_scorer=shared_nli,
-                    stage1_cache=shared_s1,
-                    cls_cache=shared_cls,
-                )
-                summary = await runner.run(dataset=ds)
-                elapsed_s = time.perf_counter() - t0
+            answers_ready = (
+                not overwrite
+                and (ab_dir / 'evaluation.json').is_file()
+                and (ab_dir / 'action_f1.json').is_file()
+                and len(list((ab_dir / 'answers').glob('*.json'))) == 48
+            )
+
+            if answers_ready:
                 print(
-                    f'[{ab_name}] Finished streaming QA in {elapsed_s:.1f}s '
-                    f'(Action-F1={summary.action_metrics["action_f1"] * 100:.2f}%, '
-                    f'LLM calls={summary.total_llm_calls})',
+                    f'=== [{idx}/{len(ablations)}] REUSE 48 saved answers for {ab_name} (skipping streaming QA) ===',
                     flush=True,
                 )
-                if judge:
+            elif judge_only:
+                print(f'=== [{idx}/{len(ablations)}] SKIP {ab_name} (--judge-only and answers incomplete) ===', flush=True)
+                continue
+            else:
+                print(
+                    f'\n================ [{idx}/{len(ablations)}] RUNNING ABLATION: {ab_name} ================',
+                    flush=True,
+                )
+                t0 = time.perf_counter()
+                reader_client: Optional[OpenRouterLLMClient] = None
+                if reader_api_model:
+                    reader_client = OpenRouterLLMClient(
+                        reader_api_model,
+                        concurrency=16,
+                        cache_dir=ab_dir / 'reader_calls',
+                    )
+                try:
+                    runner = MiniDevStreamingRunner(
+                        cfg,
+                        ab_dir,
+                        ablation_name=ab_name,
+                        llm_client=shared_llm,
+                        reader_llm_client=reader_client,
+                        embedder=shared_embedder,
+                        nli_scorer=shared_nli,
+                        stage1_cache=shared_s1,
+                        cls_cache=shared_cls,
+                    )
+                    summary = await runner.run(dataset=ds)
+                    elapsed_s = time.perf_counter() - t0
+                    print(
+                        f'[{ab_name}] Finished streaming QA in {elapsed_s:.1f}s '
+                        f'(Action-F1={summary.action_metrics["action_f1"] * 100:.2f}%, '
+                        f'LLM calls={summary.total_llm_calls})',
+                        flush=True,
+                    )
+                finally:
+                    if reader_client is not None:
+                        await reader_client.aclose()
+
+            if judge or judge_only:
+                try:
                     scores = await grade_with_gpt6luna(ab_dir, cfg.paths.dataset, rubric_path)
                     completed_scores[ab_name] = scores
                     cache_donor_dirs.append(ab_dir)
@@ -366,9 +393,13 @@ async def run_ablation_suite(
                         ordered_ablations=ablations,
                     )
                     print('\n' + md_txt, flush=True)
-            finally:
-                if reader_client is not None:
-                    await reader_client.aclose()
+                except (httpx.HTTPError, RuntimeError) as exc:
+                    print(
+                        f'[WARN] Judge unreachable for {ab_name} ({exc}); '
+                        f'48 answers are safely saved on disk! Continuing remaining GPU ablations '
+                        f'(re-run with --judge-only once SSH tunnel 41227 reconnects).',
+                        flush=True,
+                    )
     finally:
         if owns_llm and isinstance(shared_llm, VLLMQwen3Client):
             await shared_llm.aclose()
@@ -401,13 +432,13 @@ async def _cli_main() -> None:
     parser.add_argument(
         '--output-root',
         type=Path,
-        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v12-ablations',
+        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v13-ablations',
         help='Parent directory storing one subfolder per ablation + consolidated Markdown/LaTeX tables.',
     )
     parser.add_argument(
         '--main-dir',
         type=Path,
-        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v12-main-submod',
+        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v13-main',
         help='Frozen main run directory for table reference and judge_calls cache seeding.',
     )
     parser.add_argument(
@@ -423,6 +454,7 @@ async def _cli_main() -> None:
         help='Optional OpenRouter reader model (defaults to local Qwen3-8B).',
     )
     parser.add_argument('--no-judge', action='store_true', help='Skip GPT-6-Luna rubric grading.')
+    parser.add_argument('--judge-only', action='store_true', help='Only grade already-generated 48-QA folders.')
     parser.add_argument('--overwrite', action='store_true', help='Re-run even if scores.json is already complete.')
     args = parser.parse_args()
 
@@ -433,6 +465,7 @@ async def _cli_main() -> None:
         baseline_scores_path=args.baseline_scores,
         reader_api_model=args.reader_api_model,
         judge=not args.no_judge,
+        judge_only=args.judge_only,
         overwrite=args.overwrite,
     )
     md_path = Path(args.output_root) / 'ablation_summary.md'

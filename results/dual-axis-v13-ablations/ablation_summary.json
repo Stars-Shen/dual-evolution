@@ -1,0 +1,164 @@
+{
+  "rows": [
+    {
+      "key": "timem",
+      "label": "TiMem (Qwen3-8B)",
+      "overall": 0.6041666666666666,
+      "overall_correct": 29,
+      "overall_n": 48,
+      "plasticity": 0.5416666666666666,
+      "stability": 0.6111111111111112,
+      "sp_f1": 0.5742971887550202,
+      "historical": 0.8333333333333334,
+      "paired": 0.5555555555555556,
+      "action_f1": null,
+      "evo_types": {
+        "causal_shift": 0.8333333333333334,
+        "gradual_drift": 0.6666666666666666,
+        "bounded_temporary": 0.6666666666666666,
+        "emotional_noise": 0.5,
+        "implicit_ripple": 0.0
+      }
+    },
+    {
+      "key": "nemori",
+      "label": "Nemori (Qwen3-8B)",
+      "overall": 0.625,
+      "overall_correct": 30,
+      "overall_n": 48,
+      "plasticity": 0.5833333333333334,
+      "stability": 0.5555555555555556,
+      "sp_f1": 0.5691056910569107,
+      "historical": 1.0,
+      "paired": 0.6111111111111112,
+      "action_f1": null,
+      "evo_types": {
+        "causal_shift": 0.9166666666666666,
+        "gradual_drift": 0.5833333333333334,
+        "bounded_temporary": 0.6666666666666666,
+        "emotional_noise": 0.5,
+        "implicit_ripple": 0.16666666666666666
+      }
+    },
+    {
+      "key": "main",
+      "label": "Dual-Axis v1.3 (Full)",
+      "overall": 0.875,
+      "overall_correct": 42,
+      "overall_n": 48,
+      "plasticity": 0.9583333333333334,
+      "stability": 0.7222222222222222,
+      "sp_f1": 0.8236914600550964,
+      "historical": 1.0,
+      "paired": 0.7777777777777778,
+      "action_f1": 0.8131868131868131,
+      "evo_types": {
+        "causal_shift": 1.0,
+        "gradual_drift": 0.8333333333333334,
+        "bounded_temporary": 0.8333333333333334,
+        "emotional_noise": 0.8333333333333334,
+        "implicit_ripple": 0.8333333333333334
+      }
+    },
+    {
+      "key": "wo_event_axis",
+      "label": "w/o Event Axis",
+      "overall": 0.8125,
+      "overall_correct": 39,
+      "overall_n": 48,
+      "plasticity": 0.875,
+      "stability": 0.6666666666666666,
+      "sp_f1": 0.7567567567567567,
+      "historical": 1.0,
+      "paired": 0.7222222222222222,
+      "action_f1": 0.4444444444444445,
+      "evo_types": {
+        "causal_shift": 1.0,
+        "gradual_drift": 0.8333333333333334,
+        "bounded_temporary": 0.75,
+        "emotional_noise": 0.8333333333333334,
+        "implicit_ripple": 0.5
+      }
+    },
+    {
+      "key": "wo_belief_gate",
+      "label": "w/o Belief Gate",
+      "overall": 0.8541666666666666,
+      "overall_correct": 41,
+      "overall_n": 48,
+      "plasticity": 0.875,
+      "stability": 0.7777777777777778,
+      "sp_f1": 0.823529411764706,
+      "historical": 1.0,
+      "paired": 0.8333333333333334,
+      "action_f1": 0.505050505050505,
+      "evo_types": {
+        "causal_shift": 1.0,
+        "gradual_drift": 0.8333333333333334,
+        "bounded_temporary": 0.9166666666666666,
+        "emotional_noise": 0.8333333333333334,
+        "implicit_ripple": 0.5
+      }
+    },
+    {
+      "key": "wo_staged_buffer",
+      "label": "w/o Staged Buffer",
+      "overall": 0.6875,
+      "overall_correct": 33,
+      "overall_n": 48,
+      "plasticity": 0.875,
+      "stability": 0.3888888888888889,
+      "sp_f1": 0.5384615384615385,
+      "historical": 0.8333333333333334,
+      "paired": 0.5555555555555556,
+      "action_f1": 0.7105263157894737,
+      "evo_types": {
+        "causal_shift": 0.9166666666666666,
+        "gradual_drift": 0.4166666666666667,
+        "bounded_temporary": 0.8333333333333334,
+        "emotional_noise": 0.3333333333333333,
+        "implicit_ripple": 0.8333333333333334
+      }
+    },
+    {
+      "key": "wo_ripple_materialization",
+      "label": "w/o Channel-B Ripple",
+      "overall": 0.8333333333333334,
+      "overall_correct": 40,
+      "overall_n": 48,
+      "plasticity": 0.875,
+      "stability": 0.7222222222222222,
+      "sp_f1": 0.7913043478260868,
+      "historical": 1.0,
+      "paired": 0.7777777777777778,
+      "action_f1": 0.8395061728395062,
+      "evo_types": {
+        "causal_shift": 1.0,
+        "gradual_drift": 0.8333333333333334,
+        "bounded_temporary": 0.8333333333333334,
+        "emotional_noise": 0.8333333333333334,
+        "implicit_ripple": 0.5
+      }
+    },
+    {
+      "key": "wo_hard_read_mask",
+      "label": "w/o Hard Read Mask",
+      "overall": 0.75,
+      "overall_correct": 36,
+      "overall_n": 48,
+      "plasticity": 0.7083333333333334,
+      "stability": 0.7222222222222222,
+      "sp_f1": 0.715210355987055,
+      "historical": 1.0,
+      "paired": 0.6666666666666666,
+      "action_f1": 0.8131868131868131,
+      "evo_types": {
+        "causal_shift": 0.9166666666666666,
+        "gradual_drift": 0.75,
+        "bounded_temporary": 0.75,
+        "emotional_noise": 0.8333333333333334,
+        "implicit_ripple": 0.3333333333333333
+      }
+    }
+  ]
+}

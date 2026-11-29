@@ -488,14 +488,17 @@ def _collect_unsafe_turn_keys(
     events: EventHierarchy,
     query_day: float,
     default_window_days: float = 7.0,
+    *,
+    enable_belief_gate: bool = True,
 ) -> set[Tuple[int, str]]:
     """Identify ``(session_id, dia_id)`` turns that contain quarantined Emotional_Vent /
     Tentative_Wish / Staged clauses or out-of-window Scoped overrides so raw-turn grounding
     in [ACTIVE BASELINE] can NEVER leak unconfirmed, emotional, or expired utterances."""
     unsafe: set[Tuple[int, str]] = set()
-    for lf in tree.leaves.values():
-        if lf.certainty_label != 'Factual_Action':
-            unsafe.add((lf.session_id, lf.dia_id))
+    if enable_belief_gate:
+        for lf in tree.leaves.values():
+            if lf.certainty_label != 'Factual_Action':
+                unsafe.add((lf.session_id, lf.dia_id))
     for st_item in tree.staged_items():
         for lid in st_item.leaf_ids:
             lf = tree.leaves.get(lid)
@@ -515,6 +518,8 @@ def _resolve_safe_source_turns(
     item: AtomicSummaryItem,
     tree: Optional[TemporalTree],
     unsafe_turn_keys: set[Tuple[int, str]],
+    *,
+    enable_belief_gate: bool = True,
 ) -> List[Tuple[int, str, float, str]]:
     """Dereference §2.2 ``P_leaf -> (session_id, dia_id)`` verbatim dialogue turns strictly for
     confirmed ``Active`` items without active ripple constraints, excluding any pre-revision
@@ -525,7 +530,7 @@ def _resolve_safe_source_turns(
     seen_keys: set[Tuple[int, str]] = set()
     for lid in item.leaf_ids:
         lf = tree.leaves.get(lid)
-        if lf is None or lf.certainty_label != 'Factual_Action':
+        if lf is None or (enable_belief_gate and lf.certainty_label != 'Factual_Action'):
             continue
         if lf.timestamp_days + 1e-6 < item.valid_start_day:
             continue
@@ -738,7 +743,11 @@ class DualRetriever:
         #    Active baseline ONLY admits status == "Active" items (0% Staged leakage!).
         t0 = self.conversation_start_dt
         unsafe_turns = _collect_unsafe_turn_keys(
-            tree, events, query_day, default_window_days=hp.default_bounded_window_days
+            tree,
+            events,
+            query_day,
+            default_window_days=hp.default_bounded_window_days,
+            enable_belief_gate=self.cfg.evolution.enable_belief_gate,
         )
         exact_q_dates, before_q_windows, q_month_years = _extract_query_date_anchors(question)
         baseline_entries: List[ScoredMemoryEntry] = []
@@ -778,7 +787,12 @@ class DualRetriever:
             for act_item in cand_actives:
                 item_dt = (t0 + timedelta(days=float(act_item.valid_start_day))) if t0 is not None else None
                 ann_stmt = _annotate_deictic_dates(act_item.stmt, item_dt)
-                safe_turns = _resolve_safe_source_turns(act_item, tree, unsafe_turns)
+                safe_turns = _resolve_safe_source_turns(
+                    act_item,
+                    tree,
+                    unsafe_turns,
+                    enable_belief_gate=self.cfg.evolution.enable_belief_gate,
+                )
                 raw_turn_text = ' '.join(
                     _annotate_deictic_dates(raw_txt, (t0 + timedelta(days=float(t_day))) if t0 is not None else None)
                     for _, _, t_day, raw_txt in safe_turns
@@ -997,7 +1011,12 @@ class DualRetriever:
                 rendered_stmt = _annotate_deictic_dates(it.stmt, item_dt)
                 base_lines.append(f'- ({it.speaker}, {it.domain}, recorded {spoken_str}): {rendered_stmt}')
                 if rank_idx < 18 and not it.constraints:
-                    for sid, did, t_day, raw_turn in _resolve_safe_source_turns(it, tree, unsafe_set):
+                    for sid, did, t_day, raw_turn in _resolve_safe_source_turns(
+                        it,
+                        tree,
+                        unsafe_set,
+                        enable_belief_gate=self.cfg.evolution.enable_belief_gate,
+                    ):
                         if (sid, did) in emitted_turns:
                             continue
                         emitted_turns.add((sid, did))

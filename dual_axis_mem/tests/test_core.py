@@ -1794,16 +1794,126 @@ def test_ablation_suite_table_formatter_offline(tmp_path: Path):
         {'wo_ripple_materialization': fake_wo_ripple},
         main_dir=main_dir,
     )
-    assert 'Dual-Axis v1.2 (Full)' in md_txt
+    assert 'Dual-Axis v1.3 (Full)' in md_txt
     assert 'w/o Channel-B Ripple' in md_txt
     assert '-8.33%' in md_txt
     assert r'\begin{table*}' in tex_txt and r'\bottomrule' in tex_txt
 
 
+def test_temporal_window_closure_and_retrospective_perfect_duration():
+    """Verify (1) retrospective perfect duration ('has been playing drums for a month') is NOT
+    misparsed as a future Bounded_Temporary window, and (2) expired Bounded_Temporary clusters
+    are physically closed in time and never absorb later sessions."""
+    from datetime import datetime
+    from dual_axis_mem.event_hierarchy import parse_explicit_window_days
+
+    t0 = datetime(2023, 1, 1, 0, 0, 0)
+    # Retrospective elapsed duration must NOT trigger a future temporary window
+    assert parse_explicit_window_days(
+        ['John has been playing drums for a month.'],
+        session_day=9.4,
+        conversation_start_dt=t0,
+    ) is None
+    # Explicit future/bounded windows still parse cleanly
+    win_may = parse_explicit_window_days(
+        ['Maria cannot host game nights from May 6 through May 24.'],
+        session_day=125.0,
+        conversation_start_dt=t0,
+    )
+    win_jul = parse_explicit_window_days(
+        ['The doctor said no music from July 7 through July 18.'],
+        session_day=187.0,
+        conversation_start_dt=t0,
+    )
+    assert win_may is not None and win_jul is not None
+    assert win_jul[0] > win_may[1] + 30.0
+
+    # Offline EventHierarchy (llm_client=None) with identical embeddings:
+    # the July restriction MUST NOT attach to the expired May cluster!
+    cfg = DualAxisConfig()
+    events = EventHierarchy(cfg, llm_client=None, conversation_start_dt=t0)
+    same_vec = _basis_vec(0, 8)
+    may_leaf = AtomicLeaf(
+        leaf_id='l_may', sample_id='c', speaker='Maria',
+        text='Maria cannot host game nights from May 6 through May 24.',
+        timestamp_days=125.5, session_id=14, dia_id='D14:24',
+        embedding=same_vec, certainty_label='Factual_Action',
+    )
+    jul_leaf = AtomicLeaf(
+        leaf_id='l_jul', sample_id='c', speaker='Maria',
+        text='The doctor said no music from July 7 through July 18.',
+        timestamp_days=187.5, session_id=23, dia_id='D23:16',
+        embedding=same_vec, certainty_label='Factual_Action',
+    )
+    later_routine = AtomicLeaf(
+        leaf_id='l_aug', sample_id='c', speaker='Maria',
+        text='Maria listens to music every evening.',
+        timestamp_days=215.0, session_id=26, dia_id='D26:2',
+        embedding=same_vec, certainty_label='Factual_Action',
+    )
+    r_may = asyncio.run(events.ingest_leaf(may_leaf))
+    r_jul = asyncio.run(events.ingest_leaf(jul_leaf))
+    r_aug = asyncio.run(events.ingest_leaf(later_routine))
+
+    assert r_may.cluster is not None and r_may.cluster.is_bounded
+    assert r_jul.cluster is not None and r_jul.cluster.is_bounded
+    assert r_jul.cluster.cluster_id != r_may.cluster.cluster_id
+    assert r_aug.cluster is not None and not r_aug.cluster.is_bounded
 
 
+def test_wo_belief_gate_genuine_direct_overwrite():
+    """Verify enable_belief_gate=False performs direct overwrite on NLI contradiction without
+    quarantining Emotional_Vent / Tentative_Wish or calling secondary LLM replaces_old gating."""
+    from dual_axis_mem.config import ABLATIONS
 
+    class RejectingPatchMockLLM(SchemaAwareMockLLM):
+        async def complete_json(self, messages, json_schema, *, max_tokens=1024):
+            props = json_schema.get('properties', {})
+            if 'replaces_old' in props:
+                return _MockResp(json.dumps({
+                    'replaces_old': False,
+                    'updated_stmt': 'rejected',
+                    'domain': 'social',
+                }))
+            return await super().complete_json(messages, json_schema, max_tokens=max_tokens)
 
+    same_vec = _basis_vec(0, 8)
+    nli = RuleMockNLI(rules=[('never', 'family', (0.01, 0.96))])
 
+    # 1) Full model (enable_belief_gate=True): Emotional_Vent stays quarantined out of Active
+    cfg_full = DualAxisConfig(evolution=ABLATIONS['main'])
+    tree_full = TemporalTree()
+    ev_full = EventHierarchy(cfg_full, llm_client=RejectingPatchMockLLM())
+    gate_full = BeliefGate(cfg_full, tree_full, ev_full, llm_client=RejectingPatchMockLLM(), nli_scorer=nli)
+    asyncio.run(gate_full.process_leaf(AtomicLeaf(
+        leaf_id='b1', sample_id='c', speaker='John',
+        text='John loves spending evenings with family.', timestamp_days=1.0,
+        session_id=1, dia_id='D1:1', embedding=same_vec, certainty_label='Factual_Action',
+    )))
+    asyncio.run(gate_full.process_leaf(AtomicLeaf(
+        leaf_id='v1', sample_id='c', speaker='John',
+        text='John swears he never wants another evening together.', timestamp_days=5.0,
+        session_id=2, dia_id='D2:1', embedding=same_vec, certainty_label='Emotional_Vent',
+    )))
+    assert len(tree_full.active_items()) == 1
+    assert 'loves spending evenings' in tree_full.active_items()[0].stmt
 
-
+    # 2) wo_belief_gate (enable_belief_gate=False): directly overwrites Active without LLM veto
+    cfg_ungated = DualAxisConfig(evolution=ABLATIONS['wo_belief_gate'])
+    tree_ungated = TemporalTree()
+    ev_ungated = EventHierarchy(cfg_ungated, llm_client=RejectingPatchMockLLM())
+    gate_ungated = BeliefGate(cfg_ungated, tree_ungated, ev_ungated, llm_client=RejectingPatchMockLLM(), nli_scorer=nli)
+    asyncio.run(gate_ungated.process_leaf(AtomicLeaf(
+        leaf_id='b1', sample_id='c', speaker='John',
+        text='John loves spending evenings with family.', timestamp_days=1.0,
+        session_id=1, dia_id='D1:1', embedding=same_vec, certainty_label='Factual_Action',
+    )))
+    log_u = asyncio.run(gate_ungated.process_leaf(AtomicLeaf(
+        leaf_id='v1', sample_id='c', speaker='John',
+        text='John swears he never wants another evening together.', timestamp_days=5.0,
+        session_id=2, dia_id='D2:1', embedding=same_vec, certainty_label='Emotional_Vent',
+    )))
+    assert log_u.route == 'REVISE'
+    assert len(tree_ungated.archived_items()) == 1
+    assert len(tree_ungated.active_items()) == 1
+    assert 'never wants another evening' in tree_ungated.active_items()[0].stmt

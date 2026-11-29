@@ -121,6 +121,16 @@ _DURATION_HYPHEN_RE = re.compile(
     rf'\b({_NUM_PATTERN})-(day|week|month)\b|\b(day|week|month)-long\b',
     flags=re.IGNORECASE,
 )
+_RETROSPECTIVE_PERFECT_FOR_RE = re.compile(
+    rf'\b(?:has|have|had)\s+(?:been\s+\w+ing|worked|lived|played|practiced|known|owned|used|volunteered)\b'
+    rf'[^.;!?]*?\bfor\s+(?:about\s+)?({_NUM_PATTERN})\s+(day|days|week|weeks|month|months)\b',
+    flags=re.IGNORECASE,
+)
+_FUTURE_BOUNDED_CUE_RE = re.compile(
+    r'\b(?:for\s+the\s+next|for\s+another|next\s+\w+\s+(?:day|days|week|weeks|month|months)|'
+    r'until|through|temporary|temporarily|while\s+it\'?s|repair\w*|doctor\s+said)\b',
+    flags=re.IGNORECASE,
+)
 _CN_DURATION_RE = re.compile(
     r'(?:住|待|出差|持续|为期|休养|维修|暂住)?([一二两三四五六七八九十\d]+)\s*(?:个)?(天|日|周|星期|礼拜|月)'
 )
@@ -585,7 +595,15 @@ def parse_explicit_window_days(
                         pass
 
     # 2) Relative English duration ("for one week", "for ten days", "10-day", "week-long")
+    # Exclude retrospective present/past-perfect elapsed durations ("has been playing drums for a month"),
+    # which denote [t - delta, t] history rather than a future temporary override [t, t + delta].
+    is_retrospective_elapsed = (
+        bool(_RETROSPECTIVE_PERFECT_FOR_RE.search(joined))
+        and not bool(_FUTURE_BOUNDED_CUE_RE.search(joined))
+    )
     for dur_re in (_DURATION_PREP_RE, _DURATION_NEXT_RE):
+        if dur_re is _DURATION_PREP_RE and is_retrospective_elapsed:
+            continue
         m_d = dur_re.search(joined)
         if m_d:
             raw_n, unit = m_d.groups()
@@ -1131,6 +1149,16 @@ class EventHierarchy:
             best_cluster: Optional[EventCluster] = None
             best_sim = -1.0
             for cluster in self.clusters.values():
+                if cluster.is_bounded:
+                    eff_end = (
+                        cluster.end_day
+                        if cluster.end_day is not None
+                        else (cluster.start_day + float(self.cfg.hparams.default_bounded_window_days))
+                    )
+                    if leaf.timestamp_days > eff_end + 1e-6:
+                        continue
+                    if cluster.speaker and leaf.speaker and cluster.speaker != leaf.speaker:
+                        continue
                 sim = cosine_sim(leaf.embedding, cluster.centroid)
                 if sim > best_sim:
                     best_sim = sim
@@ -1229,12 +1257,21 @@ class EventHierarchy:
         best_cluster: Optional[EventCluster] = None
         best_sim = -1.0
         for cluster in self.clusters.values():
-            if (
-                cluster.is_bounded
-                and leaf.certainty_label != 'Factual_Action'
-                and sched_window_leaf is None
-            ):
-                continue
+            if cluster.is_bounded:
+                # Temporal Window Closure Invariant: an expired Bounded_Temporary cluster
+                # (t_leaf > t_end) is physically closed in time and never absorbs later sessions;
+                # bounded temporary overrides are also strictly scoped to their speaker.
+                eff_end = (
+                    cluster.end_day
+                    if cluster.end_day is not None
+                    else (cluster.start_day + float(self.cfg.hparams.default_bounded_window_days))
+                )
+                if leaf.timestamp_days > eff_end + 1e-6:
+                    continue
+                if cluster.speaker and leaf.speaker and cluster.speaker != leaf.speaker:
+                    continue
+                if leaf.certainty_label != 'Factual_Action' and sched_window_leaf is None:
+                    continue
             sim = cosine_sim(leaf.embedding, cluster.centroid)
             if sim > best_sim:
                 best_sim = sim
@@ -1275,10 +1312,18 @@ class EventHierarchy:
                     session_date_str=session_date_str,
                 )
                 self._unclassified_cluster_ids.discard(best_cluster.cluster_id)
-                cand_b, cand_dom, _, _, _ = reclassified
-                # Do not swallow a Bounded_Temporary exception or a new-session Permanent_Shift
-                # into an older Ongoing_Routine cluster; spawn a dedicated episode cluster instead.
-                if cand_b == 'Bounded_Temporary' and best_cluster.boundary_type != 'Bounded_Temporary':
+                cand_b, cand_dom, _, _, cand_w_end = reclassified
+                # Do not swallow a Bounded_Temporary exception into an Ongoing_Routine cluster or
+                # into a Bounded_Temporary cluster with a distinct calendar end date; and do not
+                # swallow a new-session Permanent_Shift into an older Ongoing_Routine cluster.
+                if cand_b == 'Bounded_Temporary' and (
+                    best_cluster.boundary_type != 'Bounded_Temporary'
+                    or (
+                        cand_w_end is not None
+                        and best_cluster.end_day is not None
+                        and abs(cand_w_end - best_cluster.end_day) > 1.5
+                    )
+                ):
                     spawn_separate = True
                 elif cand_b == 'Permanent_Shift' and (
                     cand_dom != best_cluster.domain

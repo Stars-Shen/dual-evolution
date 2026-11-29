@@ -1,0 +1,14 @@
+=== Mini-Dev v3 Evaluation Summary [main] ===
+Overall            : 42/48 (87.50%)
+Plasticity         : 23/24 (95.83%)
+Stability          : 13/18 (72.22%)
+SP-F1              : 82.37%
+Historical Fidelity: 6/6 (100.00%)
+Paired Success     : 14/18 (77.78%)
+Memory Action F1   : 81.32%
+--- 5 Evolution Category Breakdown ---
+  bounded_temporary   : 10/12 (83.33%)
+  causal_shift        : 12/12 (100.00%)
+  emotional_noise     : 5/6 (83.33%)
+  gradual_drift       : 10/12 (83.33%)
+  implicit_ripple     : 5/6 (83.33%)
