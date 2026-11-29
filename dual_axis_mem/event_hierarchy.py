@@ -55,7 +55,7 @@ CANONICAL_DOMAINS: Tuple[str, ...] = (
     'diet',
     'work',
     'residence',
-    'pet',
+    'household',
     'travel',
     'health',
     'social',
@@ -812,7 +812,7 @@ def build_cluster_classification_messages(
         '  * "Permanent_Shift": concrete lasting life transition, medical/allergy diagnosis, '
         'building rule ban, closure of a long-used venue or organization, permanent switch/abandonment of an old habit '
         '("stopped X", "gave up X", "instead of X from now on", "committed to an ongoing recurring engagement"), '
-        'moving apartments/cities, pet adoption or pet death, or starting a demanding job/internship. '
+        'moving apartments/cities, household change such as gaining or losing a family member or pet, or starting a demanding job/internship. '
         'Do NOT label vague project setbacks, emotional remarks, or third-party stories as Permanent_Shift.\n'
         '  * "Ongoing_Routine": open-ended everyday habit, hobby, preference, static anecdote, '
         'photo description, or gradual interest.\n'
