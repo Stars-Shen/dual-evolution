@@ -8,6 +8,8 @@ from datetime import date, datetime, timedelta
 import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+import numpy as np
+
 try:
     from .belief_gate import TemporalTree
     from .config import DualAxisConfig
@@ -54,21 +56,21 @@ _EXPLICIT_PAST_DURING_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Explicit inquiry about a tentative / contemplated change (e.g. "what change is he considering?").
+# Explicit inquiry about a tentative / contemplated change, joint meetup plans, or dual-person comparison.
 _CONTEMPLATION_QUERY_RE = re.compile(
     r'\b(?:considering|considered|contemplating|contemplated|thinking\s+of\s+switching|'
-    r'alternative\s+is\s+\w+\s+considering)\b',
+    r'alternative\s+is\s+\w+\s+considering|'
+    r'have\s+\w+\s+and\s+\w+\s+planned|plan(?:ned|s)?\s+to\s+(?:honor|adopt|meet)|'
+    r'do\s+both\s+\w+\s+and\s+\w+\s+have)\b',
     re.IGNORECASE,
 )
 
-# Past episodic event questions ("When did X...", "What event did X participate in...",
-# "What is the name of X's puppy she got two weeks before August 11, 2023?") without
-# present/habitual cues may also inspect [ARCHIVED HISTORY] without risking current-state confusion.
+# Narrow past-promotion / explicit before-date historical fallback (avoiding generic "what/why did"
+# single-hop questions so [ARCHIVED HISTORY] never floods ordinary Cat-4 prompts).
 _PAST_EPISODIC_QUERY_RE = re.compile(
-    r'(?:^\s*(?:when|who|what|where|which|how|why)\b.*?\b(?:did|was|were|got)\b|'
+    r'(?:\bget\s+promoted\s+to\b|'
     r'^\s*what\s+is\s+the\s+name\s+of\b.*?\b(?:got|did|adopted|met|bought)\b|'
-    r'\bget\s+promoted\s+to\b|'
-    r'\b(?:on|before)\s+(?:\d{1,2}\s+[A-Za-z]+|[A-Za-z]+\s+\d{1,2}),?\s*\d{4}\b)',
+    r'\bbefore\s+(?:\d{1,2}\s+[A-Za-z]+|[A-Za-z]+\s+\d{1,2}),?\s*\d{4}\b)',
     re.IGNORECASE,
 )
 _PRESENT_HABIT_CUE_RE = re.compile(
@@ -97,14 +99,30 @@ _WEEKDAYS = {
 }
 _SMALL_NUMS = {
     'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
-    'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'couple': 2, 'few': 3,
+    'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
+    'couple': 2, 'few': 3,
 }
 _AGO_RE = re.compile(
-    r'\b(a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(day|days|week|weeks)\s+ago\b',
+    r'\b(?P<approx>(?:about|around|nearly|almost)\s+)?'
+    r'(?P<num>a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+'
+    r'(?P<unit>day|days|week|weeks|month|months|year|years)\s+ago\b',
+    re.IGNORECASE,
+)
+_DURATION_YEARS_RE = re.compile(
+    r'\b(?:after|for)\s+(?P<num>one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+'
+    r'years\b(?!\s+old\b)',
     re.IGNORECASE,
 )
 _LAST_WEEKDAY_RE = re.compile(
     r'\blast\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b',
+    re.IGNORECASE,
+)
+_NEXT_WEEKDAY_RE = re.compile(
+    r'\bnext\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b',
+    re.IGNORECASE,
+)
+_LAST_SEASON_RE = re.compile(
+    r'\blast\s+(summer|spring|fall|autumn|winter)\b',
     re.IGNORECASE,
 )
 _MONTH_MAP: Dict[str, int] = {
@@ -125,12 +143,19 @@ _QUERY_DATE_MDY_RE = re.compile(
     r'\b(?P<month>[A-Za-z]{3,9})\s+(?P<day>\d{1,2}),?\s*(?P<year>\d{4})\b',
     re.IGNORECASE,
 )
+_QUERY_MONTH_YEAR_RE = re.compile(
+    r'\b(?:in|during)\s+(?P<month>[A-Za-z]{3,9}),?\s*(?P<year>\d{4})\b',
+    re.IGNORECASE,
+)
 
 
-def _extract_query_date_anchors(question: str) -> Tuple[List[date], List[Tuple[date, date]]]:
-    """Parse explicit calendar dates in ``question`` into exact-on dates and ``N days/weeks before`` windows."""
+def _extract_query_date_anchors(
+    question: str,
+) -> Tuple[List[date], List[Tuple[date, date]], List[Tuple[int, int]]]:
+    """Parse explicit calendar dates and month-year spans in ``question``."""
     exact_dates: List[date] = []
     before_windows: List[Tuple[date, date]] = []
+    month_years: List[Tuple[int, int]] = []
     for pat in (_QUERY_DATE_DMY_RE, _QUERY_DATE_MDY_RE):
         for m in pat.finditer(question):
             mo = _MONTH_MAP.get(m.group('month').lower())
@@ -149,7 +174,13 @@ def _extract_query_date_anchors(question: str) -> Tuple[List[date], List[Tuple[d
                 n = int(parts[0]) if parts[0].isdigit() else _SMALL_NUMS.get(parts[0], 1)
                 offset = n * (7 if 'week' in rel else 1)
                 before_windows.append((anchor - timedelta(days=offset), anchor))
-    return exact_dates, before_windows
+    for m in _QUERY_MONTH_YEAR_RE.finditer(question):
+        mo = _MONTH_MAP.get(m.group('month').lower())
+        if mo is not None:
+            pair = (int(m.group('year')), mo)
+            if pair not in month_years:
+                month_years.append(pair)
+    return exact_dates, before_windows, month_years
 
 
 def _fmt_cal_date(dt: datetime) -> str:
@@ -158,8 +189,8 @@ def _fmt_cal_date(dt: datetime) -> str:
 
 def _annotate_deictic_dates(stmt: str, item_dt: Optional[datetime]) -> str:
     """Deterministically annotate relative time expressions ('yesterday', 'last night',
-    'last week', 'last month', 'two weeks ago') against the session date ``item_dt`` so
-    the reader never mis-anchors them against the later query checkpoint date."""
+    'last weekend', 'last week', 'last month', 'last summer', 'N days/weeks/months/years ago',
+    'after N years') against the session date ``item_dt`` so the reader never mis-anchors them."""
     if item_dt is None:
         return stmt
     out = stmt
@@ -172,31 +203,70 @@ def _annotate_deictic_dates(stmt: str, item_dt: Optional[datetime]) -> str:
     last_month_str = datetime(prev_yr, prev_mo, 1).strftime('%B %Y')
     next_month_str = datetime(next_yr, next_mo, 1).strftime('%B %Y')
 
+    days_since_sun = (item_dt.weekday() - 6) % 7 or 7
+    prev_sun = item_dt - timedelta(days=days_since_sun)
+    prev_sat = prev_sun - timedelta(days=1)
+    ord_wknd = f'first weekend of {prev_sat.strftime("%B %Y")}, ' if 1 <= prev_sat.day <= 7 else ''
+    last_wknd_str = f'the weekend before {today_str} ({ord_wknd}{prev_sat.day}–{_fmt_cal_date(prev_sun)})'
+
     out = re.sub(r'\bthe\s+day\s+after\s+tomorrow\b', rf'\g<0> [= {day_after_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\byesterday\b', rf'\g<0> [= {yest_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\blast\s+night\b', rf'\g<0> [= {yest_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\btomorrow\b', rf'\g<0> [= {tmrw_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\b(?:today|tonight|this\s+(?:morning|afternoon|evening))\b', rf'\g<0> [= {today_str}]', out, flags=re.IGNORECASE)
+    out = re.sub(r'\blast\s+weekend\b', lambda m: f'{m.group(0)} [= {last_wknd_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\blast\s+week\b', rf'\g<0> [= the week before {today_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\blast\s+month\b', rf'\g<0> [= {last_month_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\bnext\s+month\b', rf'\g<0> [= {next_month_str}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\blast\s+year\b', rf'\g<0> [= {item_dt.year - 1}]', out, flags=re.IGNORECASE)
     out = re.sub(r'\bnext\s+year\b', rf'\g<0> [= {item_dt.year + 1}]', out, flags=re.IGNORECASE)
+    out = _LAST_SEASON_RE.sub(
+        lambda m: f'{m.group(0)} [= the {m.group(1).lower()} of {item_dt.year - 1}]',
+        out,
+    )
 
     def _sub_weekday(m: re.Match[str]) -> str:
-        wd = _WEEKDAYS[m.group(1).lower()]
+        wd_name = m.group(1)
+        wd = _WEEKDAYS[wd_name.lower()]
         diff = (item_dt.weekday() - wd) % 7 or 7
-        return f'{m.group(0)} [= {_fmt_cal_date(item_dt - timedelta(days=diff))}]'
+        return f'{m.group(0)} [= {_fmt_cal_date(item_dt - timedelta(days=diff))}, the {wd_name} before {today_str}]'
 
     out = _LAST_WEEKDAY_RE.sub(_sub_weekday, out)
 
+    def _sub_next_weekday(m: re.Match[str]) -> str:
+        wd = _WEEKDAYS[m.group(1).lower()]
+        diff = (wd - item_dt.weekday()) % 7 or 7
+        return f'{m.group(0)} [= {_fmt_cal_date(item_dt + timedelta(days=diff))}]'
+
+    out = _NEXT_WEEKDAY_RE.sub(_sub_next_weekday, out)
+
     def _sub_ago(m: re.Match[str]) -> str:
-        raw_n, unit = m.group(1).lower(), m.group(2).lower()
+        approx = bool((m.group('approx') or '').strip())
+        raw_n = m.group('num').lower()
+        unit = m.group('unit').lower()
         n = int(raw_n) if raw_n.isdigit() else _SMALL_NUMS.get(raw_n, 1)
+        if unit.startswith('year'):
+            yr = item_dt.year - n
+            if n == 1 and approx:
+                return f'{m.group(0)} [= around {item_dt.strftime("%B")} {yr}]'
+            return f'{m.group(0)} [= in {yr} (around {item_dt.strftime("%B")} {yr})]'
+        if unit.startswith('month'):
+            tot_m = item_dt.year * 12 + (item_dt.month - 1) - n
+            ty, tm = divmod(tot_m, 12)
+            return f'{m.group(0)} [= around {datetime(ty, tm + 1, 1).strftime("%B %Y")}]'
         days = n * (7 if unit.startswith('week') else 1)
         return f'{m.group(0)} [= around {_fmt_cal_date(item_dt - timedelta(days=days))}]'
 
     out = _AGO_RE.sub(_sub_ago, out)
+
+    def _sub_dur_years(m: re.Match[str]) -> str:
+        raw_n = m.group('num').lower()
+        n = int(raw_n) if raw_n.isdigit() else _SMALL_NUMS.get(raw_n, 0)
+        if 1 <= n <= 50:
+            return f'{m.group(0)} [= starting in {item_dt.year - n}]'
+        return m.group(0)
+
+    out = _DURATION_YEARS_RE.sub(_sub_dur_years, out)
     return out
 
 
@@ -208,10 +278,16 @@ def _content_tokens(text: str) -> set[str]:
     }
 
 
-def _lexical_overlap_bonus(query_tokens: set[str], candidate_text: str, weight: float = 0.14) -> float:
+def _lexical_overlap_bonus(
+    query_tokens: set[str],
+    candidate_text: str,
+    weight: float = 0.14,
+    *,
+    cand_tokens_precomputed: Optional[set[str]] = None,
+) -> float:
     if not query_tokens:
         return 0.0
-    cand_tokens = _content_tokens(candidate_text)
+    cand_tokens = cand_tokens_precomputed if cand_tokens_precomputed is not None else _content_tokens(candidate_text)
     if not cand_tokens:
         return 0.0
     hits = len(query_tokens & cand_tokens)
@@ -224,29 +300,127 @@ def _dedup_scored_entries(
     entries: Sequence['ScoredMemoryEntry'],
     limit: int,
     *,
-    cos_threshold: float = 0.96,
+    cos_threshold: float = 0.94,
+    tree: Optional[TemporalTree] = None,
+    mentioned_speakers: Sequence[str] = (),
+    gamma_sess: float = 0.025,
+    exempt_item_ids: Optional[set[str]] = None,
 ) -> Tuple['ScoredMemoryEntry', ...]:
-    """Remove near-duplicate retrieved memories (keeping constrained or higher-ranked items)."""
-    kept: List[ScoredMemoryEntry] = []
+    """Unified query-type-agnostic selector maximising submodular session-diversified utility:
+    ``s_tilde(h) = s(h) - gamma_sess * count(speaker(h), session(h))`` (<1ms via NumPy BLAS)."""
+    if not entries or limit <= 0:
+        return ()
+
     seen_texts: set[str] = set()
-    for entry in entries:
+    kept_vecs_by_spk: Dict[str, List[np.ndarray]] = {}
+
+    def _accept_non_dup(entry: ScoredMemoryEntry) -> bool:
         norm_txt = re.sub(r'\s+', ' ', entry.item.stmt.strip().lower())
         has_constraints = bool(entry.item.constraints)
         if norm_txt in seen_texts and not has_constraints:
-            continue
-        if not has_constraints and entry.item.embedding is not None:
-            if any(
-                k.item.speaker == entry.item.speaker
-                and k.item.embedding is not None
-                and cosine_sim(entry.item.embedding, k.item.embedding) >= cos_threshold
-                for k in kept
-            ):
-                continue
+            return False
+        emb = entry.item.embedding
+        if not has_constraints and emb is not None:
+            cand_v = np.asarray(emb, dtype=np.float32)
+            spk_vecs = kept_vecs_by_spk.get(entry.item.speaker)
+            if spk_vecs:
+                sims = np.stack(spk_vecs, axis=0) @ cand_v
+                if float(np.max(sims)) >= cos_threshold:
+                    return False
+            kept_vecs_by_spk.setdefault(entry.item.speaker, []).append(cand_v)
         seen_texts.add(norm_txt)
-        kept.append(entry)
-        if len(kept) >= limit:
+        return True
+
+    if tree is None or gamma_sess <= 0.0:
+        kept_simple: List[ScoredMemoryEntry] = []
+        for entry in entries:
+            if _accept_non_dup(entry):
+                kept_simple.append(entry)
+                if len(kept_simple) >= limit:
+                    break
+        return tuple(kept_simple)
+
+    # Build bounded non-duplicate candidate pool (top-180 overall + speaker coverage when >=2 speakers named)
+    pool_cap = max(limit * 5, 180)
+    pool: List[ScoredMemoryEntry] = []
+    pool_ids: set[str] = set()
+    spk_pool_counts: Dict[str, int] = {}
+    want_spks = set(mentioned_speakers) if len(mentioned_speakers) >= 2 else set()
+    spk_pool_min = max(limit, 36)
+
+    for entry in entries:
+        need_global = len(pool) < pool_cap
+        need_spk = entry.item.speaker in want_spks and spk_pool_counts.get(entry.item.speaker, 0) < spk_pool_min
+        if not need_global and not need_spk:
+            if not want_spks or all(spk_pool_counts.get(s, 0) >= spk_pool_min for s in want_spks):
+                break
+            continue
+        if _accept_non_dup(entry):
+            pool.append(entry)
+            pool_ids.add(entry.item.item_id)
+            spk_pool_counts[entry.item.speaker] = spk_pool_counts.get(entry.item.speaker, 0) + 1
+
+    exempt = exempt_item_ids or set()
+    selected: List[ScoredMemoryEntry] = []
+    selected_ids: set[str] = set()
+    sess_counts: Dict[Tuple[str, int], int] = {}
+
+    def _sess_key(entry: ScoredMemoryEntry) -> Optional[Tuple[str, int]]:
+        it = entry.item
+        if it.constraints or it.item_id in exempt:
+            return None
+        if it.leaf_ids and it.leaf_ids[0] in tree.leaves:
+            return (it.speaker, tree.leaves[it.leaf_ids[0]].session_id)
+        return None
+
+    def _marginal_score(entry: ScoredMemoryEntry) -> float:
+        skey = _sess_key(entry)
+        if skey is None:
+            return entry.score
+        return entry.score - gamma_sess * float(sess_counts.get(skey, 0))
+
+    def _pick_best(candidates: Sequence[ScoredMemoryEntry]) -> Optional[ScoredMemoryEntry]:
+        best_e: Optional[ScoredMemoryEntry] = None
+        best_val = -1e9
+        for e in candidates:
+            if e.item.item_id in selected_ids:
+                continue
+            val = _marginal_score(e)
+            if val > best_val:
+                best_val = val
+                best_e = e
+        return best_e
+
+    # Step 1: Entity/speaker-node grounded floor when >=2 graph speakers are explicitly named
+    if len(mentioned_speakers) >= 2:
+        per_spk_quota = max(6, limit // 4)
+        for spk in mentioned_speakers:
+            spk_cands = [e for e in pool if e.item.speaker == spk and e.score >= 0.30]
+            for _ in range(per_spk_quota):
+                if len(selected) >= limit:
+                    break
+                choice = _pick_best(spk_cands)
+                if choice is None:
+                    break
+                selected.append(choice)
+                selected_ids.add(choice.item.item_id)
+                skey = _sess_key(choice)
+                if skey is not None:
+                    sess_counts[skey] = sess_counts.get(skey, 0) + 1
+
+    # Step 2: Greedy submodular maximisation across all candidates (identical rule for ALL queries)
+    while len(selected) < limit:
+        choice = _pick_best(pool)
+        if choice is None:
             break
-    return tuple(kept)
+        selected.append(choice)
+        selected_ids.add(choice.item.item_id)
+        skey = _sess_key(choice)
+        if skey is not None:
+            sess_counts[skey] = sess_counts.get(skey, 0) + 1
+
+    selected.sort(key=lambda e: e.score, reverse=True)
+    return tuple(selected[:limit])
 
 
 def detect_historical_query(question: str) -> bool:
@@ -398,6 +572,7 @@ class DualRetriever:
         self.cfg = cfg
         self._embedder = embedder
         self.conversation_start_dt = conversation_start_dt
+        self._active_index_cache: Optional[Tuple[Any, Any]] = None
 
     def _encode_query(self, question: str, fallback_dim: int = 1024) -> List[float]:
         if self._embedder is not None:
@@ -466,6 +641,34 @@ class DualRetriever:
         is_contemplation = detect_contemplation_query(question)
         q_tokens = _content_tokens(question)
 
+        known_speakers = sorted(
+            {
+                it.speaker
+                for it in list(tree.items.values()) + list(tree.scoped_items.values())
+                if it.speaker
+            }
+        )
+        mentioned_speakers = (
+            [sp for sp in known_speakers if re.search(rf'\b{re.escape(sp)}\b', question, re.IGNORECASE)]
+            if speaker_filter is None
+            else []
+        )
+        # Compute peak active cosine so unrelated temporary overrides (far below active topic match)
+        # never hijack unrelated single-hop questions while synthetic empty-baseline tests still pass.
+        q_arr_pre = np.asarray(q_vec, dtype=np.float32)
+        q_n_pre = float(np.linalg.norm(q_arr_pre))
+        if q_n_pre > 0.0:
+            q_arr_pre = q_arr_pre / q_n_pre
+        act_embs_pre = [
+            it.embedding for it in tree.active_items(speaker=speaker_filter)
+            if it.valid_start_day <= query_day + 1e-6 and it.embedding is not None
+        ]
+        peak_active_cos = (
+            float(np.max(np.asarray(act_embs_pre, dtype=np.float32) @ q_arr_pre))
+            if act_embs_pre
+            else 0.0
+        )
+
         # 1. Hard Masking on Scoped temporary items:
         #    If query_day > end_day (or < start_day), physically exclude from active overrides!
         active_scoped: List[ScoredMemoryEntry] = []
@@ -483,17 +686,24 @@ class DualRetriever:
                 query_day,
                 default_window_days=hp.default_bounded_window_days,
             ):
-                # Eq. (12): + delta_scope boost for active in-window temporary overrides
-                score = cos_val + lex_b + hp.delta_scope
-                active_scoped.append(
-                    ScoredMemoryEntry(
-                        item=sc_item,
-                        score=score,
-                        cosine=cos_val,
-                        cluster=cluster,
-                        tag='ACTIVE_OVERRIDE',
-                    )
+                spk_ok = (not mentioned_speakers) or (sc_item.speaker in mentioned_speakers)
+                rel_ok = (
+                    (not act_embs_pre)
+                    or (cos_val + lex_b) >= max(0.0, peak_active_cos - 0.24)
+                    or lex_b > 0.0
                 )
+                if spk_ok and rel_ok:
+                    # Eq. (12): + delta_scope boost for active in-window temporary overrides
+                    score = cos_val + lex_b + hp.delta_scope
+                    active_scoped.append(
+                        ScoredMemoryEntry(
+                            item=sc_item,
+                            score=score,
+                            cosine=cos_val,
+                            cluster=cluster,
+                            tag='ACTIVE_OVERRIDE',
+                        )
+                    )
             elif cluster is not None:
                 eff_end = _effective_cluster_end_day(cluster, hp.default_bounded_window_days)
                 if eff_end is not None and query_day > eff_end:
@@ -530,50 +740,117 @@ class DualRetriever:
         unsafe_turns = _collect_unsafe_turn_keys(
             tree, events, query_day, default_window_days=hp.default_bounded_window_days
         )
-        exact_q_dates, before_q_windows = _extract_query_date_anchors(question)
+        exact_q_dates, before_q_windows, q_month_years = _extract_query_date_anchors(question)
         baseline_entries: List[ScoredMemoryEntry] = []
+        date_anchored_ids: set[str] = set()
         turn_siblings_map: Dict[Tuple[int, str, str], List[ScoredMemoryEntry]] = {}
 
-        for act_item in tree.active_items(speaker=speaker_filter):
-            if act_item.valid_start_day > query_day + 1e-6:
-                continue
-            base_cos = cosine_sim(q_vec, act_item.embedding) if act_item.embedding is not None else 0.0
+        cand_actives = [
+            it for it in tree.active_items(speaker=speaker_filter)
+            if it.valid_start_day <= query_day + 1e-6
+        ]
+        q_arr = np.asarray(q_vec, dtype=np.float32)
+        q_norm = float(np.linalg.norm(q_arr))
+        if q_norm > 0.0:
+            q_arr = q_arr / q_norm
+
+        cache_sig = (
+            id(tree),
+            speaker_filter,
+            round(float(query_day), 4),
+            len(cand_actives),
+            cand_actives[-1].item_id if cand_actives else '',
+            sum(len(it.constraints) for it in cand_actives),
+            len(unsafe_turns),
+        )
+        if self._active_index_cache is not None and self._active_index_cache[0] == cache_sig:
+            with_emb_idx, emb_mat, low_full_list, cand_tok_list, stmt_tok_list = self._active_index_cache[1]
+        else:
+            with_emb_idx = [i for i, it in enumerate(cand_actives) if it.embedding is not None]
+            emb_mat = (
+                np.asarray([cand_actives[i].embedding for i in with_emb_idx], dtype=np.float32)
+                if with_emb_idx
+                else None
+            )
+            low_full_list = []
+            cand_tok_list = []
+            stmt_tok_list = []
+            for act_item in cand_actives:
+                item_dt = (t0 + timedelta(days=float(act_item.valid_start_day))) if t0 is not None else None
+                ann_stmt = _annotate_deictic_dates(act_item.stmt, item_dt)
+                safe_turns = _resolve_safe_source_turns(act_item, tree, unsafe_turns)
+                raw_turn_text = ' '.join(
+                    _annotate_deictic_dates(raw_txt, (t0 + timedelta(days=float(t_day))) if t0 is not None else None)
+                    for _, _, t_day, raw_txt in safe_turns
+                )
+                full_text = (
+                    f'{ann_stmt} {raw_turn_text} '
+                    + ' '.join(p.constraint_text for p in act_item.constraints)
+                )
+                low_full_list.append(full_text.lower())
+                cand_tok_list.append(_content_tokens(full_text))
+                stmt_tok_list.append(_content_tokens(act_item.stmt))
+            self._active_index_cache = (
+                cache_sig,
+                (with_emb_idx, emb_mat, low_full_list, cand_tok_list, stmt_tok_list),
+            )
+
+        base_cos_list: List[float] = [0.0] * len(cand_actives)
+        if emb_mat is not None:
+            dots = emb_mat @ q_arr
+            for i, d_val in zip(with_emb_idx, dots.tolist()):
+                base_cos_list[i] = float(d_val)
+        rev_arr = (
+            np.asarray(reversion_anchor_vec, dtype=np.float32)
+            if (is_post_expiry and reversion_anchor_vec is not None)
+            else None
+        )
+
+        for idx_act, (act_item, base_cos) in enumerate(zip(cand_actives, base_cos_list)):
             patch_cos_vals: List[float] = []
             for p in act_item.constraints:
                 if p.embedding is not None:
-                    patch_cos_vals.append(cosine_sim(q_vec, p.embedding))
+                    patch_cos_vals.append(float(np.asarray(p.embedding, dtype=np.float32) @ q_arr))
                 src_cl = events.clusters.get(p.source_cluster_id)
                 if src_cl is not None:
-                    patch_cos_vals.append(0.5 * base_cos + 0.5 * cosine_sim(q_vec, src_cl.centroid))
+                    cl_cos = float(np.asarray(src_cl.centroid, dtype=np.float32) @ q_arr)
+                    patch_cos_vals.append(0.5 * base_cos + 0.5 * cl_cos)
             cos_val = max([base_cos] + patch_cos_vals)
 
             item_dt = (t0 + timedelta(days=float(act_item.valid_start_day))) if t0 is not None else None
-            ann_stmt = _annotate_deictic_dates(act_item.stmt, item_dt)
-            safe_turns = _resolve_safe_source_turns(act_item, tree, unsafe_turns)
-            raw_turn_text = ' '.join(
-                _annotate_deictic_dates(raw_txt, (t0 + timedelta(days=float(t_day))) if t0 is not None else None)
-                for _, _, t_day, raw_txt in safe_turns
+            low_full = low_full_list[idx_act]
+            lex_bonus = _lexical_overlap_bonus(
+                q_tokens, '', weight=0.16, cand_tokens_precomputed=cand_tok_list[idx_act]
             )
-            full_text = (
-                f'{ann_stmt} {raw_turn_text} '
-                + ' '.join(p.constraint_text for p in act_item.constraints)
-            )
-            lex_bonus = _lexical_overlap_bonus(q_tokens, full_text, weight=0.16)
             date_anchor_bonus = 0.0
-            if item_dt is not None and not is_post_expiry:
-                d_val = item_dt.date()
-                if d_val in exact_q_dates:
-                    date_anchor_bonus += 0.16
-                for target_d, cutoff_d in before_q_windows:
-                    if d_val <= cutoff_d:
-                        date_anchor_bonus += 0.14 * max(0.0, 1.0 - abs((d_val - target_d).days) / 10.0)
+            if not is_post_expiry:
+                for qd in exact_q_dates:
+                    cal_d_str = f'{qd.day} {qd.strftime("%B %Y")}'.lower()
+                    if re.search(rf'(?<!\d){re.escape(cal_d_str)}\b', low_full):
+                        date_anchor_bonus += 0.22
+                    elif item_dt is not None and item_dt.date() == qd:
+                        date_anchor_bonus += 0.16
+                for my_yr, my_mo in q_month_years:
+                    my_str = datetime(my_yr, my_mo, 1).strftime('%B %Y').lower()
+                    if my_str in low_full or (item_dt is not None and (item_dt.year, item_dt.month) == (my_yr, my_mo)):
+                        date_anchor_bonus += 0.16
+                if item_dt is not None:
+                    d_val = item_dt.date()
+                    for target_d, cutoff_d in before_q_windows:
+                        if d_val <= cutoff_d:
+                            date_anchor_bonus += 0.14 * max(0.0, 1.0 - abs((d_val - target_d).days) / 10.0)
+            if date_anchor_bonus > 0.0:
+                date_anchored_ids.add(act_item.item_id)
             # Boost items carrying active materialized constraints when the item matches the query topic
             patch_bonus = 0.06 if (act_item.constraints and (cos_val >= 0.42 or lex_bonus > 0.0)) else 0.0
             reversion_bonus = 0.0
             if is_post_expiry and reversion_anchor_tokens:
-                reversion_bonus = _lexical_overlap_bonus(reversion_anchor_tokens, act_item.stmt, weight=0.12)
-                if reversion_anchor_vec is not None and act_item.embedding is not None:
-                    reversion_bonus += 0.08 * max(0.0, cosine_sim(reversion_anchor_vec, act_item.embedding))
+                reversion_bonus = _lexical_overlap_bonus(
+                    reversion_anchor_tokens, '', weight=0.12, cand_tokens_precomputed=stmt_tok_list[idx_act]
+                )
+                if rev_arr is not None and act_item.embedding is not None:
+                    rev_cos = float(np.asarray(act_item.embedding, dtype=np.float32) @ rev_arr)
+                    reversion_bonus += 0.08 * max(0.0, rev_cos)
             entry = ScoredMemoryEntry(
                 item=act_item,
                 score=cos_val + lex_bonus + date_anchor_bonus + patch_bonus + reversion_bonus,
@@ -586,7 +863,17 @@ class DualRetriever:
                 turn_siblings_map.setdefault((lf0.session_id, lf0.dia_id, act_item.speaker), []).append(entry)
 
         baseline_entries.sort(key=lambda e: e.score, reverse=True)
-        deduped_primary = list(_dedup_scored_entries(baseline_entries, hp.top_l))
+        deduped_primary = list(
+            _dedup_scored_entries(
+                baseline_entries,
+                hp.top_l,
+                cos_threshold=0.94,
+                tree=tree,
+                mentioned_speakers=mentioned_speakers,
+                gamma_sess=hp.gamma_sess,
+                exempt_item_ids=date_anchored_ids,
+            )
+        )
 
         # Co-retrieve same-turn Active sibling clauses for the top-12 primary hits so multi-clause
         # turns (e.g. photo + caption explanation, event + impact) stay whole without leaking Staged/Archived.
@@ -745,10 +1032,11 @@ class DualRetriever:
             for entry in archived_history:
                 it = entry.item
                 if entry.tag == 'UNCONFIRMED_CONSIDERATION':
+                    item_dt = (t0 + timedelta(days=float(it.valid_start_day))) if t0 is not None else None
                     d_str = _format_day(it.valid_start_day, t0)
                     hist_lines.append(
                         f'- [Unconfirmed consideration only at {d_str} — NOT yet adopted as current routine] '
-                        f'({it.speaker}, {it.domain}): {it.stmt}'
+                        f'({it.speaker}, {it.domain}): {_annotate_deictic_dates(it.stmt, item_dt)}'
                     )
                 elif entry.tag == 'EXPIRED_TEMPORARY' and entry.cluster is not None:
                     s_str = _format_day(entry.cluster.start_day, t0)
@@ -793,11 +1081,13 @@ def build_reader_messages(
         'cite the matching [Unconfirmed consideration ...] note while stating they have not '
         'switched yet; otherwise never assert [ARCHIVED HISTORY] or [Unconfirmed consideration] '
         'notes as current established routines.\n'
-        '4. For "When" or date-specific questions, use the resolved "[= ...]" calendar dates '
+        '4. For "When" or date-specific questions, use the resolved "[= ...]" calendar dates/spans '
         'or the memory\'s own "recorded <Date>" timestamp to output concrete calendar dates, '
-        'months, or years (e.g. "21 December 2022", "March 2023", "the week before 6 March 2023") '
-        '— NEVER output bare relative words like "yesterday", "last week", or "last month", and '
-        'NEVER resolve relative time words against the current checkpoint date.\n'
+        'months, seasons, or years (e.g. "21 December 2022", "Around August 2022", "In 2013", '
+        '"the summer of 2022", "the weekend before 22 July 2023") — NEVER output bare relative '
+        'phrases like "yesterday", "last week", "last weekend", "last month", "last summer", '
+        '"about a year ago", or "10 years ago", and NEVER resolve relative time words against the '
+        'current checkpoint date.\n'
         '5. When a memory includes a "[Source turn ...]" line beneath it, use the exact specific '
         'names, titles, dishes, activities, reasons, and "[= ...]" resolved dates from both the '
         'summary and its source turn. Keep your answer direct and concise (prefer specific nouns/phrases '

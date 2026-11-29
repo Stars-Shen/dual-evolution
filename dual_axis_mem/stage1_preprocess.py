@@ -534,6 +534,18 @@ class VLLMQwen3Client:
         self.cfg = llm_cfg
         self._rr_idx = 0
         self._client: Optional[httpx.AsyncClient] = None
+        self._ep_queue: Optional[asyncio.Queue[str]] = None
+        self._ep_queue_loop: Optional[asyncio.AbstractEventLoop] = None
+
+    def _get_ep_queue(self) -> asyncio.Queue[str]:
+        loop = asyncio.get_running_loop()
+        if self._ep_queue is None or self._ep_queue_loop is not loop:
+            q: asyncio.Queue[str] = asyncio.Queue()
+            for ep in self.cfg.endpoints:
+                q.put_nowait(ep)
+            self._ep_queue = q
+            self._ep_queue_loop = loop
+        return self._ep_queue
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None:
@@ -588,11 +600,15 @@ class VLLMQwen3Client:
                 patched_msgs[-1]['content'] = patched_msgs[-1]['content'] + schema_hint
                 payload['messages'] = patched_msgs
 
-            endpoint = self._next_endpoint()
+            ep_queue = self._get_ep_queue()
+            endpoint = await ep_queue.get()
             url = f'{endpoint}/chat/completions'
             try:
                 t_req = time.perf_counter()
-                response = await client.post(url, json=payload)
+                try:
+                    response = await client.post(url, json=payload)
+                finally:
+                    ep_queue.put_nowait(endpoint)
                 elapsed_ms = (time.perf_counter() - t_req) * 1000.0
                 if response.status_code in _RETRYABLE_STATUS_CODES:
                     raise httpx.HTTPStatusError(

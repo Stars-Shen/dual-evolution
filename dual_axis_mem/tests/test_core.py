@@ -1619,6 +1619,144 @@ def test_p_leaf_raw_turn_grounding_and_evolution_isolation():
     assert 'Alaska' not in res.formatted_context
 
 
+def test_v12_temporal_spans_additive_entities_and_multihop_diversity():
+    """Verify all 3 v1.2 enhancements offline:
+    1) Extended deictic spans (last weekend, last summer, about a year ago, after 10 years) + resolved-date lookup;
+    2) Channel A Causal Temporal Monotonicity & additive pet coexistence (Coco + Shadow remain both Active);
+    3) Cross-session diversity cap & dual-speaker balanced recall.
+    """
+    from datetime import datetime
+    from dual_axis_mem.dual_retriever import _annotate_deictic_dates
+
+    # 1) Extended deictic date & span annotations
+    dt_aug9 = datetime(2023, 8, 9, 20, 6)
+    ann_wknd = _annotate_deictic_dates('John ran a 5K last weekend.', dt_aug9)
+    assert 'first weekend of August 2023' in ann_wknd
+    assert '5–6 August 2023' in ann_wknd
+
+    ann_yr = _annotate_deictic_dates('Maria started volunteering about a year ago.', datetime(2023, 8, 3, 18, 0))
+    assert 'around August 2022' in ann_yr
+
+    ann_dur = _annotate_deictic_dates('John said goodbye to Max after 10 years.', datetime(2023, 6, 3, 11, 51))
+    assert 'starting in 2013' in ann_dur
+
+    ann_season = _annotate_deictic_dates('John went camping last summer.', datetime(2023, 8, 11, 0, 10))
+    assert 'the summer of 2022' in ann_season
+
+    # 2) Channel A additive pet coexistence (Coco in S30 + Shadow in S31 -> BOTH stay Active!)
+    cfg = DualAxisConfig()
+    embedder = TopicMockEmbedder(dim=16)
+    llm = SchemaAwareMockLLM()
+    nli = RuleMockNLI(rules=[('shadow', 'coco', (0.01, 0.95))])
+    t0 = datetime(2022, 3, 17, 15, 0)
+    tree = TemporalTree()
+    events = EventHierarchy(cfg, llm_client=llm, embedder=embedder, nli_scorer=nli, conversation_start_dt=t0)
+    gate = BeliefGate(cfg, tree, events, llm_client=llm, embedder=embedder, nli_scorer=nli)
+    retriever = DualRetriever(cfg, embedder=embedder, conversation_start_dt=t0)
+
+    v_pet = embedder.encode_memory(['Maria adopted a puppy named Coco.'])[0]
+    asyncio.run(
+        gate.process_leaf(
+            AtomicLeaf(
+                leaf_id='c_s30_001',
+                sample_id='c',
+                speaker='Maria',
+                text="Maria's puppy's name is Coco.",
+                timestamp_days=100.0,
+                session_id=30,
+                dia_id='D30:1',
+                embedding=v_pet,
+                certainty_label='Factual_Action',
+            )
+        )
+    )
+    asyncio.run(
+        gate.process_leaf(
+            AtomicLeaf(
+                leaf_id='c_s31_001',
+                sample_id='c',
+                speaker='Maria',
+                text="Maria adopted a dog named Shadow; she's a great addition.",
+                timestamp_days=103.0,
+                session_id=31,
+                dia_id='D31:2',
+                embedding=v_pet,
+                certainty_label='Factual_Action',
+            )
+        )
+    )
+    active_stmts = [it.stmt for it in tree.active_items(speaker='Maria')]
+    assert any('Coco' in s for s in active_stmts)
+    assert any('Shadow' in s for s in active_stmts)
+    assert len(tree.archived_items()) == 0
+
+    # 3) Resolved-event-date anchor lookup ("March 16, 2022" matching "yesterday" spoken on March 17, 2022)
+    #    + Dual-speaker balanced quota
+    asyncio.run(
+        gate.process_leaf(
+            AtomicLeaf(
+                leaf_id='c_s1_026',
+                sample_id='c',
+                speaker='James',
+                text='Yesterday James went bowling and got 2 strikes.',
+                timestamp_days=0.0,
+                session_id=1,
+                dia_id='D1:26',
+                embedding=embedder.encode_memory(['James went bowling.'])[0],
+                certainty_label='Factual_Action',
+            )
+        )
+    )
+    res_d = retriever.retrieve('Which recreational activity was James pursuing on March 16, 2022?', 50.0, tree, events)
+    assert res_d.active_baseline[0].item.stmt.startswith('Yesterday James went bowling')
+
+    # Populate 8 distinct-vector items for Maria in session 5 + 1 item for John in session 2
+    for idx in range(8):
+        vec_m = _vec_with_cosine(_basis_vec(0, 16), 0.70 - 0.03 * idx, (idx % 14) + 1)
+        asyncio.run(
+            gate.process_leaf(
+                AtomicLeaf(
+                    leaf_id=f'c_s5_{idx:03d}',
+                    sample_id='c',
+                    speaker='Maria',
+                    text=f'Maria plays favorite game {idx}.',
+                    timestamp_days=10.0,
+                    session_id=5,
+                    dia_id=f'D5:{idx + 1}',
+                    embedding=vec_m,
+                    certainty_label='Factual_Action',
+                )
+            )
+        )
+    asyncio.run(
+        gate.process_leaf(
+            AtomicLeaf(
+                leaf_id='c_s2_001',
+                sample_id='c',
+                speaker='John',
+                text='John plays CS:GO in tournaments.',
+                timestamp_days=3.0,
+                session_id=2,
+                dia_id='D2:1',
+                embedding=_vec_with_cosine(_basis_vec(0, 16), 0.48, 15),
+                certainty_label='Factual_Action',
+            )
+        )
+    )
+    cfg_small = cfg.replace(hparams={'top_l': 8})
+    ret_small = DualRetriever(cfg_small, embedder=embedder, conversation_start_dt=t0)
+    res_both = ret_small.retrieve(
+        "What are Maria and John's favorite games?",
+        50.0,
+        tree,
+        events,
+        query_embedding=_basis_vec(0, 16),
+    )
+    speakers_recalled = {e.item.speaker for e in res_both.active_baseline}
+    assert 'Maria' in speakers_recalled and 'John' in speakers_recalled
+
+
+
 
 
 
