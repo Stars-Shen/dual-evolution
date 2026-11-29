@@ -1756,6 +1756,51 @@ def test_v12_temporal_spans_additive_entities_and_multihop_diversity():
     assert 'Maria' in speakers_recalled and 'John' in speakers_recalled
 
 
+def test_ablation_suite_table_formatter_offline(tmp_path: Path):
+    """Verify run_ablations consolidated Markdown & LaTeX table generation offline."""
+    from dual_axis_mem.run_ablations import PRIMARY_ABLATIONS, write_consolidated_reports
+
+    assert len(PRIMARY_ABLATIONS) == 5
+    fake_main = {
+        'complete': True,
+        'overall': {'correct': 39, 'n': 48, 'score': 39 / 48},
+        'metrics': {
+            'Plasticity': {'score': 22 / 24},
+            'Stability': {'score': 12 / 18},
+            'Historical Fidelity': {'score': 5 / 6},
+            'SP-F1': 0.7719,
+            'Action-F1': 0.8043,
+        },
+        'paired_success': {'score': 12 / 18},
+        'by_evo_type': {
+            'causal_shift': {'score': 10 / 12},
+            'gradual_drift': {'score': 10 / 12},
+            'bounded_temporary': {'score': 9 / 12},
+            'emotional_noise': {'score': 5 / 6},
+            'implicit_ripple': {'score': 5 / 6},
+        },
+    }
+    fake_wo_ripple = {
+        **fake_main,
+        'overall': {'correct': 35, 'n': 48, 'score': 35 / 48},
+        'by_evo_type': {**fake_main['by_evo_type'], 'implicit_ripple': {'score': 1 / 6}},
+    }
+    main_dir = tmp_path / 'main_ref'
+    main_dir.mkdir()
+    (main_dir / 'scores.json').write_text(json.dumps(fake_main), encoding='utf-8')
+
+    md_txt, tex_txt = write_consolidated_reports(
+        tmp_path / 'abl_out',
+        {'wo_ripple_materialization': fake_wo_ripple},
+        main_dir=main_dir,
+    )
+    assert 'Dual-Axis v1.2 (Full)' in md_txt
+    assert 'w/o Channel-B Ripple' in md_txt
+    assert '-8.33%' in md_txt
+    assert r'\begin{table*}' in tex_txt and r'\bottomrule' in tex_txt
+
+
+
 
 
 

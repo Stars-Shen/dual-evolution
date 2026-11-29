@@ -57,3 +57,8 @@ results/dual-axis-v12-orig-locomo-luna-reader/*
 !results/dual-axis-v12-orig-locomo-luna-reader/summary.txt
 !results/dual-axis-v12-orig-locomo-luna-reader/scores.json
 !results/dual-axis-v12-orig-locomo-luna-reader/run_manifest.json
+!results/dual-axis-v12-ablations/
+results/dual-axis-v12-ablations/*
+!results/dual-axis-v12-ablations/ablation_summary.md
+!results/dual-axis-v12-ablations/ablation_summary.json
+!results/dual-axis-v12-ablations/ablation_table.tex
