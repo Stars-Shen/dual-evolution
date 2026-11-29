@@ -46,3 +46,14 @@ results/dual-axis-v12-orig-locomo-submod/*
 !results/dual-axis-v12-orig-locomo-submod/summary.txt
 !results/dual-axis-v12-orig-locomo-submod/scores.json
 !results/dual-axis-v12-orig-locomo-submod/run_manifest.json
+!results/dual-axis-v12-main-luna-reader/
+results/dual-axis-v12-main-luna-reader/*
+!results/dual-axis-v12-main-luna-reader/summary.txt
+!results/dual-axis-v12-main-luna-reader/scores.json
+!results/dual-axis-v12-main-luna-reader/run_manifest.json
+!results/dual-axis-v12-main-luna-reader/action_f1.json
+!results/dual-axis-v12-orig-locomo-luna-reader/
+results/dual-axis-v12-orig-locomo-luna-reader/*
+!results/dual-axis-v12-orig-locomo-luna-reader/summary.txt
+!results/dual-axis-v12-orig-locomo-luna-reader/scores.json
+!results/dual-axis-v12-orig-locomo-luna-reader/run_manifest.json

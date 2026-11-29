@@ -1,0 +1,18 @@
+{
+  "ablation": "main",
+  "reader_model": "openai/gpt-6-luna",
+  "reused_retrieved_from": "/home/wqshen/dual-evolution/results/dual-axis-v12-main-submod",
+  "config_hash": "07ab2dc4d89e5700",
+  "questions_answered": 48,
+  "reader_prompt_tokens": 119967,
+  "reader_completion_tokens": 2361,
+  "mean_qa_latency_ms": 3741.4590614159047,
+  "action_metrics": {
+    "tp": 37,
+    "fp": 13,
+    "fn": 5,
+    "precision": 0.74,
+    "recall": 0.8809523809523809,
+    "action_f1": 0.8043478260869565
+  }
+}
