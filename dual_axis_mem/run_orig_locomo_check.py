@@ -51,9 +51,9 @@ try:
     from .run_minidev_v3 import (
         JUDGE_ENDPOINT,
         JUDGE_MODEL,
-        JUDGE_PROXY,
         ReaderAnswerOutput,
         _digest,
+        _resolve_judge_proxy,
         _resolve_openrouter_api_key,
         _save_json,
     )
@@ -86,9 +86,9 @@ except ImportError:
     from run_minidev_v3 import (
         JUDGE_ENDPOINT,
         JUDGE_MODEL,
-        JUDGE_PROXY,
         ReaderAnswerOutput,
         _digest,
+        _resolve_judge_proxy,
         _resolve_openrouter_api_key,
         _save_json,
     )
@@ -430,8 +430,9 @@ class OriginalLoCoMoRunner:
         answered_so_far = 0
         qa_sem = asyncio.Semaphore(self.qa_concurrency)
 
-        async def _run_sample(sample: SanitizedSample) -> Dict[str, int]:
-            nonlocal answered_so_far
+        async def _prepare_sample(
+            sample: SanitizedSample,
+        ) -> Tuple[SanitizedSample, TemporalTree, EventHierarchy, BeliefGate, DualRetriever, Any]:
             t0_dt = parse_locomo_datetime(sample.sessions[0].session_date_time)
             tree = TemporalTree()
             events = EventHierarchy(
@@ -521,7 +522,17 @@ class OriginalLoCoMoRunner:
                         'clusters': [c.model_dump(mode='json') for c in events.clusters.values()],
                     },
                 )
+            return sample, tree, events, gate, retriever, final_sess
 
+        # Phase 1: Build/load all conversation snapshots BEFORE starting QA (zero event-loop contention)
+        prepared_samples = await asyncio.gather(*(_prepare_sample(s) for s in ds.samples))
+
+        # Phase 2: Evaluate all 622 QAs concurrently across conversations
+        async def _answer_sample(
+            state: Tuple[SanitizedSample, TemporalTree, EventHierarchy, BeliefGate, DualRetriever, Any],
+        ) -> Dict[str, int]:
+            nonlocal answered_so_far
+            sample, tree, events, gate, retriever, final_sess = state
             sample_qas = qas_by_sample.get(sample.sample_id, [])
 
             async def _eval_qa(qa: Mapping[str, Any]) -> Tuple[int, int]:
@@ -562,7 +573,7 @@ class OriginalLoCoMoRunner:
                 }
                 _save_json(ans_path, rec)
                 answered_so_far += 1
-                if answered_so_far % 25 == 0 or answered_so_far == total_qas:
+                if answered_so_far % 10 == 0 or answered_so_far == total_qas:
                     print(
                         f'  [ORIG-QA {answered_so_far:03d}/{total_qas:03d}] {qa["qid"]} '
                         f'(cat={qa["category"]}) -> {pred_ans[:75]}',
@@ -577,7 +588,7 @@ class OriginalLoCoMoRunner:
                 'completion_tokens': events.completion_tokens + gate.completion_tokens + sum(c for _, c in tok_pairs),
             }
 
-        per_sample = await asyncio.gather(*(_run_sample(s) for s in ds.samples))
+        per_sample = await asyncio.gather(*(_answer_sample(st) for st in prepared_samples))
         _save_json(self.output_dir / 'evaluation_orig.json', questions)
         manifest = {
             'ablation': self.ablation_name,
@@ -817,7 +828,7 @@ async def grade_orig_locomo_with_gpt6luna(
 
     async with httpx.AsyncClient(
         headers={'Authorization': f'Bearer {api_key}'},
-        proxy=JUDGE_PROXY,
+        proxy=_resolve_judge_proxy(),
         trust_env=False,
         timeout=httpx.Timeout(180.0),
     ) as client:
@@ -965,7 +976,7 @@ async def _cli_main() -> None:
                 include_cat5=not args.skip_cat5,
                 sample_ids=args.sample_ids,
                 reuse_snapshots=args.reuse_snapshots,
-                overwrite_answers=args.overwrite_answers or args.reuse_snapshots,
+                overwrite_answers=args.overwrite_answers,
             )
             print(json.dumps(manifest, indent=2), flush=True)
         finally:

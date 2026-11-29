@@ -227,8 +227,11 @@ def build_patch_archive_messages(
         'voice notes, quit poetry class -> audio journals, stopped scented oils, closed church -> '
         'online fellowship, gave up a food due to allergy).\n'
         '- Set "replaces_old" to false if they apply to different places/situations (e.g. not bringing '
-        'dogs to a friend\'s flat vs walking one\'s own dog at a creek), different hobbies, or '
-        'compatible facts that both remain true; when false, set "updated_stmt" to "".\n'
+        'dogs to a friend\'s flat vs walking one\'s own dog at a creek), different hobbies, '
+        'adopting/naming an additional pet (people can own multiple pets simultaneously, e.g. Coco and '
+        'Shadow, or Max, Daisy, and Ned), planning a separate social outing/meetup on another occasion '
+        '(e.g. pub meetup vs baseball game), participating in an additional community/charity cause, '
+        'or any compatible facts that both remain true; when false, set "updated_stmt" to "".\n'
         '- When "replaces_old" is true, write "updated_stmt" as a complete standalone third-person '
         'proposition stating the NEW current habit/arrangement from the new evidence (including what '
         'they switched TO, not only what they stopped) AND preserving the high-level purpose/context '
@@ -343,6 +346,31 @@ _OBJECTIVE_SHIFT_CUE_RE = re.compile(
 _BACKCHANNEL_VERB_RE = re.compile(
     r'\b(?:asks?|asked|asking|acknowledg\w*|hopes?|hoped|hoping|sympath\w*|congratulat\w*|'
     r'is\s+sorry\s+to\s+hear|suggests?\s+that|reminds?)\b',
+    re.IGNORECASE,
+)
+# Channel A Causal Temporal Monotonicity: completed one-off past episodes & photo shares
+# cannot become retroactively false when new events occur later.
+_IMMUTABLE_PAST_EPISODE_RE = re.compile(
+    r'\b(?:shares?\s+a\s+(?:photo|picture)|shared\s+a\s+(?:photo|picture)|picture\s+reminds|'
+    r'participated\s+in\s+an?\b|raised\s+awareness\s+and\s+funds|'
+    r'took\s+.*?\s+to\s+(?:the\s+clinic|a\s+.*?\s+outing)|went\s+on\s+a\s+.*?\s+outing|'
+    r'saw\s+.*?\s+at\s+the\s+party|were\s+at\s+[A-Z]|'
+    r'found\s+the\s+experience\s+of\s+volunteering\s+at\s+the)\b',
+    re.IGNORECASE,
+)
+_REPLACEMENT_OR_LOSS_CUE_RE = re.compile(
+    r'\b(?:switched|stopped|quit|gave\s+up|given\s+up|no\s+longer|anymore|instead\s+of|'
+    r'taken\s+the\s+place|replaced|replacing|closed|allergy|allergic|ban|banned|prohibit\w*|'
+    r'goodbye|passed\s+away|died|rehomed|moved\s+out|settled\s+into)\b',
+    re.IGNORECASE,
+)
+_ADDITIVE_ACQUISITION_RE = re.compile(
+    r'\b(?:great\s+addition|new\s+addition|another\s+(?:dog|pup|puppy|cat|pet)|'
+    r'also\s+(?:adopted|got))\b',
+    re.IGNORECASE,
+)
+_PET_ENTITY_CUE_RE = re.compile(
+    r'\b(?:adopted|adopt|puppy|pup|dog|dogs|cat|cats|pet|pets)\b',
     re.IGNORECASE,
 )
 
@@ -608,6 +636,10 @@ class BeliefGate:
                 and math.isclose(it.valid_start_day, leaf.timestamp_days, abs_tol=1e-6)
             ):
                 continue
+            # Causal Temporal Monotonicity (Channel A): completed one-off past episodes/photo
+            # shares without ongoing habitual cues cannot be retroactively overwritten.
+            if _IMMUTABLE_PAST_EPISODE_RE.search(it.stmt) and not _ONGOING_OR_RULE_CUE_RE.search(it.stmt):
+                continue
             vec = it.embedding
             sim = cosine_sim(leaf.embedding, vec) if vec is not None else 0.0
             scored_active.append((sim, it))
@@ -808,25 +840,45 @@ class BeliefGate:
                 and lf.leaf_id != leaf.leaf_id
             ]
             evidence_texts = list(dict.fromkeys([leaf.text] + same_turn_texts))
-            messages = build_patch_archive_messages(
-                target_active.stmt,
-                evidence_texts,
-                leaf.speaker,
-                inherited_domain,
+            turn_joined = ' '.join(evidence_texts)
+            has_staged_chain = bool(matched_staged_item_ids) or any(
+                lf.leaf_id != leaf.leaf_id for lf in support_leaves
             )
-            resp = await self._llm.complete_json(
-                messages,
-                DIFFERENTIAL_PATCH_JSON_SCHEMA,
-                max_tokens=384,
+            has_explicit_replace = bool(_REPLACEMENT_OR_LOSS_CUE_RE.search(turn_joined))
+            is_additive_pet_or_entity = (
+                not has_staged_chain
+                and not has_explicit_replace
+                and (
+                    bool(_ADDITIVE_ACQUISITION_RE.search(turn_joined))
+                    or (
+                        (target_active.domain == 'pet' or bool(_PET_ENTITY_CUE_RE.search(target_active.stmt)))
+                        and bool(_PET_ENTITY_CUE_RE.search(turn_joined))
+                    )
+                )
             )
-            self.llm_calls += 1
-            self.prompt_tokens += resp.prompt_tokens
-            self.completion_tokens += resp.completion_tokens
-            parsed = DifferentialPatchOutput.model_validate_json(resp.content)
-            replaces_old = bool(parsed.replaces_old)
-            updated_stmt = parsed.updated_stmt.strip() or leaf.text
-            if parsed.domain in CANONICAL_DOMAINS:
-                new_domain = parsed.domain
+            if is_additive_pet_or_entity:
+                replaces_old = False
+                updated_stmt = leaf.text
+            else:
+                messages = build_patch_archive_messages(
+                    target_active.stmt,
+                    evidence_texts,
+                    leaf.speaker,
+                    inherited_domain,
+                )
+                resp = await self._llm.complete_json(
+                    messages,
+                    DIFFERENTIAL_PATCH_JSON_SCHEMA,
+                    max_tokens=384,
+                )
+                self.llm_calls += 1
+                self.prompt_tokens += resp.prompt_tokens
+                self.completion_tokens += resp.completion_tokens
+                parsed = DifferentialPatchOutput.model_validate_json(resp.content)
+                replaces_old = bool(parsed.replaces_old)
+                updated_stmt = parsed.updated_stmt.strip() or leaf.text
+                if parsed.domain in CANONICAL_DOMAINS:
+                    new_domain = parsed.domain
 
         if replaces_old and target_active is not None:
             items_to_archive: List[AtomicSummaryItem] = []

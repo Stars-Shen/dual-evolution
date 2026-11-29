@@ -1,3 +1,3 @@
-"""Temporal x Event Dual-Axis Collaborative Memory Evolution (v1.1)."""
+"""Temporal x Event Dual-Axis Collaborative Memory Evolution (v1.2)."""
 
-__version__ = '1.1.0-freeze'
+__version__ = '1.2.0-freeze'

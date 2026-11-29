@@ -11,8 +11,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import socket
 import time
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from urllib.parse import urlparse
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
@@ -70,6 +72,21 @@ JUDGE_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 # Always use the verified local OpenRouter tunnel unless DAM_JUDGE_PROXY overrides it
 # (shell HTTPS_PROXY in ~/.bashrc points to a restricted proxy that returns 403 Forbidden).
 JUDGE_PROXY = os.environ.get('DAM_JUDGE_PROXY', 'http://127.0.0.1:41227')
+
+
+def _resolve_judge_proxy() -> Optional[str]:
+    """Use ``JUDGE_PROXY`` when its local tunnel port is reachable; otherwise fall back to direct HTTPS."""
+    raw = (JUDGE_PROXY or '').strip()
+    if not raw:
+        return None
+    parsed = urlparse(raw)
+    if parsed.hostname in ('127.0.0.1', 'localhost') and parsed.port:
+        try:
+            with socket.create_connection((parsed.hostname, parsed.port), timeout=1.0):
+                return raw
+        except OSError:
+            return None
+    return raw
 
 # Identical locked rubric policy to minidev_run/locked_rubric.py for apples-to-apples comparison.
 LOCKED_JUDGE_SYSTEM_PROMPT = """Evaluate the candidate at the specified conversation checkpoint.
@@ -764,7 +781,7 @@ async def grade_with_gpt6luna(
 
     async with httpx.AsyncClient(
         headers={'Authorization': f'Bearer {api_key}'},
-        proxy=JUDGE_PROXY,
+        proxy=_resolve_judge_proxy(),
         trust_env=False,
         timeout=httpx.Timeout(240.0),
     ) as client:

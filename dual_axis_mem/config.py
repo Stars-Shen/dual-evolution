@@ -243,6 +243,7 @@ class HyperParams:
     delta_scope: float = 0.25
     delta_hist: float = 0.25  # [spec: unspecified] mirrors delta_scope
     top_l: int = 36  # [spec: unspecified] Top-L baseline items injected into partitioned prompt
+    gamma_sess: float = 0.025  # Submodular intra-session marginal decay for unified single/multi-hop recall
     # Eq. 13 lazy local 2-Means split
     n_min: int = 6  # [spec: unspecified] minimum cluster size before split check
     # Calibrated on Qwen3-Embedding-0.6B Stage-1 cache (single-event Var(C_k) p95=0.197 vs

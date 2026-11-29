@@ -22,7 +22,7 @@ minidev_work/*.log
 .env
 .env.*
 
-# Heavy evaluation outputs (keep only lightweight summary reports)
+# Heavy evaluation outputs (keep only lightweight summary reports for frozen milestones)
 results/*
 !results/dual-axis-v11-main-r48/
 results/dual-axis-v11-main-r48/*
@@ -35,3 +35,14 @@ results/dual-axis-v11-orig-locomo/*
 !results/dual-axis-v11-orig-locomo/summary.txt
 !results/dual-axis-v11-orig-locomo/scores.json
 !results/dual-axis-v11-orig-locomo/run_manifest.json
+!results/dual-axis-v12-main-submod/
+results/dual-axis-v12-main-submod/*
+!results/dual-axis-v12-main-submod/summary.txt
+!results/dual-axis-v12-main-submod/scores.json
+!results/dual-axis-v12-main-submod/run_manifest.json
+!results/dual-axis-v12-main-submod/action_f1.json
+!results/dual-axis-v12-orig-locomo-submod/
+results/dual-axis-v12-orig-locomo-submod/*
+!results/dual-axis-v12-orig-locomo-submod/summary.txt
+!results/dual-axis-v12-orig-locomo-submod/scores.json
+!results/dual-axis-v12-orig-locomo-submod/run_manifest.json
