@@ -1,0 +1,22 @@
+=== Original LoCoMo Zero-Regression Report [main+openai/gpt-6-luna] ===
+Standard Cat 1–4 Judge Acc : 371/493 (75.25%)
+Standard Cat 1–4 Micro F1  : 37.33% (Macro F1: 31.55%)
+
+--- Breakdown by Official LoCoMo Category ---
+  Cat-1 Multi-Hop     :  39/ 72 (54.17%) | Stemmed F1=23.87%
+  Cat-2 Temporal      :  76/103 (73.79%) | Stemmed F1=45.52%
+  Cat-3 Open-Domain   :  15/ 31 (48.39%) | Stemmed F1=16.81%
+  Cat-4 Single-Hop    : 241/287 (83.97%) | Stemmed F1=39.98%
+
+--- Breakdown by Conversation (Cat 1–4 | All) ---
+  conv-41   : Cat 1–4 = 121/152 (79.61%) | All = 121/152 (79.61%)
+  conv-47   : Cat 1–4 = 110/150 (73.33%) | All = 110/150 (73.33%)
+  conv-48   : Cat 1–4 = 140/191 (73.30%) | All = 140/191 (73.30%)
+
+--- Side-by-Side Comparison on conv-41/47/48 (Official Cat 1–4, n=493) ---
+  Method                           |        Judge Acc | Stemmed F1 | Delta Acc
+  ----------------------------------------------------------------------------
+  Qwen3-8B Frozen Baseline         | 376/493 (76.27%) |     57.36% |    -1.01%
+  TiMem (GPT-6-Luna Hosted Ref)    | 386/493 (78.30%) |        N/A |    -3.04%
+  Nemori (GPT-6-Luna Hosted Ref)   | 355/493 (72.01%) |        N/A |    +3.25%
+  Dual-Axis v1.1 (main+openai/gpt-6-luna) | 371/493 (75.25%) |     37.33% |  baseline

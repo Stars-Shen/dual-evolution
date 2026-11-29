@@ -51,6 +51,7 @@ try:
     from .run_minidev_v3 import (
         JUDGE_ENDPOINT,
         JUDGE_MODEL,
+        OpenRouterLLMClient,
         ReaderAnswerOutput,
         _digest,
         _resolve_judge_proxy,
@@ -86,6 +87,7 @@ except ImportError:
     from run_minidev_v3 import (
         JUDGE_ENDPOINT,
         JUDGE_MODEL,
+        OpenRouterLLMClient,
         ReaderAnswerOutput,
         _digest,
         _resolve_judge_proxy,
@@ -308,6 +310,7 @@ class OriginalLoCoMoRunner:
         ablation_name: str = 'main',
         qa_concurrency: int = 16,
         llm_client: Optional[AsyncLLMClient] = None,
+        reader_llm_client: Optional[AsyncLLMClient] = None,
         embedder: Optional[EmbeddingEncoder] = None,
         nli_scorer: Optional[NLIScorer] = None,
         stage1_cache: Optional[Stage1CacheStore] = None,
@@ -319,6 +322,7 @@ class OriginalLoCoMoRunner:
         self.qa_concurrency = max(1, int(qa_concurrency))
         self._owns_llm = llm_client is None
         self._llm = llm_client
+        self._reader_llm = reader_llm_client
         self._embedder = embedder
         self._owns_nli = nli_scorer is None
         self._nli = nli_scorer
@@ -385,7 +389,7 @@ class OriginalLoCoMoRunner:
         *,
         query_date_str: str,
     ) -> Tuple[str, int, int, float]:
-        llm = self._get_llm()
+        llm = self._reader_llm if self._reader_llm is not None else self._get_llm()
         messages = build_reader_messages(question, retrieval, query_date_str=query_date_str)
         t0 = time.perf_counter()
         resp = await llm.complete_json(messages, READER_ANSWER_JSON_SCHEMA, max_tokens=512)
@@ -957,38 +961,58 @@ async def _cli_main() -> None:
         action='store_true',
         help='Re-generate answers/*.json even if previous answer files exist.',
     )
+    parser.add_argument(
+        '--reader-api-model',
+        type=str,
+        default=None,
+        help='Optional OpenRouter model for QA reader only (e.g. openai/gpt-6-luna); defaults to local Qwen3-8B.',
+    )
     args = parser.parse_args()
 
     cfg = get_config(args.ablation)
     if args.dataset is not None:
         cfg = cfg.replace(paths={'dataset': Path(args.dataset).resolve(), 'expected_dataset_sha256': None})
     out_dir = Path(args.output_dir)
+    report_label = f'{args.ablation}+{args.reader_api_model}' if args.reader_api_model else args.ablation
 
-    if not args.judge_only:
-        runner = OriginalLoCoMoRunner(
-            cfg,
-            out_dir,
-            ablation_name=args.ablation,
-            qa_concurrency=args.qa_concurrency,
+    reader_client: Optional[OpenRouterLLMClient] = None
+    if args.reader_api_model:
+        reader_client = OpenRouterLLMClient(
+            args.reader_api_model,
+            concurrency=args.qa_concurrency,
+            cache_dir=out_dir / 'reader_calls',
         )
-        try:
-            manifest = await runner.run(
-                include_cat5=not args.skip_cat5,
-                sample_ids=args.sample_ids,
-                reuse_snapshots=args.reuse_snapshots,
-                overwrite_answers=args.overwrite_answers,
+
+    try:
+        if not args.judge_only:
+            runner = OriginalLoCoMoRunner(
+                cfg,
+                out_dir,
+                ablation_name=report_label,
+                qa_concurrency=args.qa_concurrency,
+                reader_llm_client=reader_client,
             )
-            print(json.dumps(manifest, indent=2), flush=True)
-        finally:
-            await runner.aclose()
+            try:
+                manifest = await runner.run(
+                    include_cat5=not args.skip_cat5,
+                    sample_ids=args.sample_ids,
+                    reuse_snapshots=args.reuse_snapshots,
+                    overwrite_answers=args.overwrite_answers,
+                )
+                print(json.dumps(manifest, indent=2), flush=True)
+            finally:
+                await runner.aclose()
 
-    if args.judge or args.judge_only:
-        scores = await grade_orig_locomo_with_gpt6luna(
-            out_dir,
-            ablation=args.ablation,
-            concurrency=args.judge_concurrency,
-        )
-        print(format_orig_locomo_report(scores, ablation=args.ablation), flush=True)
+        if args.judge or args.judge_only:
+            scores = await grade_orig_locomo_with_gpt6luna(
+                out_dir,
+                ablation=report_label,
+                concurrency=args.judge_concurrency,
+            )
+            print(format_orig_locomo_report(scores, ablation=report_label), flush=True)
+    finally:
+        if reader_client is not None:
+            await reader_client.aclose()
 
 
 if __name__ == '__main__':

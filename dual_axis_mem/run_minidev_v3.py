@@ -33,6 +33,7 @@ try:
     from .stage1_preprocess import (
         AsyncLLMClient,
         EmbeddingEncoder,
+        LLMResponse,
         Qwen3EmbeddingEncoder,
         SanitizedDataset,
         Stage1CacheStore,
@@ -56,6 +57,7 @@ except ImportError:
     from stage1_preprocess import (
         AsyncLLMClient,
         EmbeddingEncoder,
+        LLMResponse,
         Qwen3EmbeddingEncoder,
         SanitizedDataset,
         Stage1CacheStore,
@@ -112,6 +114,108 @@ METRIC_SUBTYPES: Dict[str, Tuple[str, ...]] = {
 class ReaderAnswerOutput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     answer: str = Field(min_length=1)
+
+
+class OpenRouterLLMClient:
+    """Async OpenRouter JSON client (e.g. ``openai/gpt-6-luna``) for fair cloud-reader evaluation."""
+
+    def __init__(
+        self,
+        model_name: str = JUDGE_MODEL,
+        *,
+        concurrency: int = 16,
+        reasoning_effort: str = 'low',
+        cache_dir: Optional[Path] = None,
+    ) -> None:
+        _assert_live_models_allowed(f'OpenRouterLLMClient({model_name})')
+        self.model_name = model_name
+        self.reasoning_effort = reasoning_effort
+        self.cache_dir = Path(cache_dir) if cache_dir is not None else None
+        self._sem = asyncio.Semaphore(max(1, int(concurrency)))
+        self._client: Optional[httpx.AsyncClient] = None
+
+    async def _get_client(self) -> httpx.AsyncClient:
+        if self._client is None:
+            api_key = _resolve_openrouter_api_key()
+            self._client = httpx.AsyncClient(
+                headers={'Authorization': f'Bearer {api_key}'},
+                proxy=_resolve_judge_proxy(),
+                trust_env=False,
+                timeout=httpx.Timeout(240.0),
+            )
+        return self._client
+
+    async def complete_json(
+        self,
+        messages: List[Dict[str, str]],
+        json_schema: Dict[str, Any],
+        *,
+        max_tokens: int = 512,
+    ) -> LLMResponse:
+        _assert_live_models_allowed(f'OpenRouterLLMClient.complete_json({self.model_name})')
+        client = await self._get_client()
+        req_keys = list(json_schema.get('required', []))
+        request: Dict[str, Any] = {
+            'model': self.model_name,
+            'messages': messages,
+            'temperature': 0,
+            'reasoning': {'effort': self.reasoning_effort},
+            'response_format': {'type': 'json_object'},
+            'max_tokens': max(int(max_tokens), 2048),
+        }
+        req_key = _digest(request)
+        cache_file = (self.cache_dir / f'{req_key}.json') if self.cache_dir is not None else None
+
+        async with self._sem:
+            t0 = time.perf_counter()
+            if cache_file is not None and cache_file.is_file():
+                body = json.loads(cache_file.read_text(encoding='utf-8'))['response']
+            else:
+                last_err: Optional[Exception] = None
+                body = None
+                for attempt in range(5):
+                    try:
+                        resp = await client.post(JUDGE_ENDPOINT, json=request)
+                        resp.raise_for_status()
+                        cand = resp.json()
+                        if not cand.get('choices') or cand['choices'][0].get('finish_reason') != 'stop':
+                            raise RuntimeError(f'Incomplete OpenRouter response: {cand}')
+                        txt = str(cand['choices'][0]['message']['content']).strip()
+                        parsed = json.loads(txt)
+                        if not isinstance(parsed, dict) or any(k not in parsed for k in req_keys):
+                            raise ValueError(f'Missing required keys {req_keys} in {txt!r}')
+                        body = cand
+                        break
+                    except (httpx.HTTPError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
+                        last_err = exc
+                        if attempt == 4:
+                            raise RuntimeError(f'OpenRouterLLMClient failed: {last_err}') from last_err
+                        await asyncio.sleep(min(2 ** attempt, 12))
+                if cache_file is not None and body is not None:
+                    cleaned = json.loads(json.dumps(body))
+                    for ch in cleaned.get('choices', []):
+                        ch.get('message', {}).pop('reasoning', None)
+                        ch.get('message', {}).pop('reasoning_details', None)
+                    _save_json(cache_file, {'request': request, 'response': cleaned})
+
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            choice = body['choices'][0]
+            content = str(choice['message']['content']).strip()
+            usage = body.get('usage') or {}
+            return LLMResponse(
+                content=content,
+                finish_reason=str(choice.get('finish_reason', 'stop')),
+                model=str(body.get('model', self.model_name)),
+                endpoint=JUDGE_ENDPOINT,
+                prompt_tokens=int(usage.get('prompt_tokens', 0) or 0),
+                completion_tokens=int(usage.get('completion_tokens', 0) or 0),
+                latency_ms=elapsed_ms,
+            )
+
+    async def aclose(self) -> None:
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
 
 
 # --------------------------------------------------------------------------- #
@@ -313,6 +417,7 @@ class MiniDevStreamingRunner:
         *,
         ablation_name: str = 'main',
         llm_client: Optional[AsyncLLMClient] = None,
+        reader_llm_client: Optional[AsyncLLMClient] = None,
         embedder: Optional[EmbeddingEncoder] = None,
         nli_scorer: Optional[NLIScorer] = None,
         stage1_cache: Optional[Stage1CacheStore] = None,
@@ -323,6 +428,7 @@ class MiniDevStreamingRunner:
         self.ablation_name = ablation_name
         self._owns_llm = llm_client is None
         self._llm = llm_client
+        self._reader_llm = reader_llm_client
         self._embedder = embedder
         self._owns_nli = nli_scorer is None
         self._nli = nli_scorer
@@ -362,7 +468,7 @@ class MiniDevStreamingRunner:
         *,
         query_date_str: str = '',
     ) -> Tuple[str, int, int, float]:
-        llm = self._get_llm()
+        llm = self._reader_llm if self._reader_llm is not None else self._get_llm()
         messages = build_reader_messages(question, retrieval, query_date_str=query_date_str)
         t0 = time.perf_counter()
         resp = await llm.complete_json(
@@ -869,8 +975,90 @@ async def grade_with_gpt6luna(
     return scores
 
 
+async def reanswer_minidev_from_saved_contexts(
+    source_dir: Path,
+    out_dir: Path,
+    cfg: DualAxisConfig,
+    reader_client: AsyncLLMClient,
+    *,
+    ablation: str = 'main',
+    reader_model_label: str = '',
+) -> Dict[str, Any]:
+    """Re-answer all 48 Mini-Dev v3 QAs using frozen cutoff ``retrieved_context`` from ``source_dir``."""
+    source_dir = Path(source_dir)
+    out_dir = Path(out_dir)
+    ds = load_and_sanitize_dataset(
+        cfg.paths.dataset,
+        expected_sha256=cfg.paths.expected_dataset_sha256,
+        keep_sample_keys=cfg.stage1.keep_sample_keys,
+        include_image_captions=cfg.stage1.include_image_captions,
+    )
+    sess_dt_map: Dict[Tuple[str, str], str] = {
+        (s.sample_id, sess.session_key): sess.session_date_time
+        for s in ds.samples
+        for sess in s.sessions
+    }
+    questions = json.loads((source_dir / 'evaluation.json').read_text(encoding='utf-8'))
+    action_metrics = json.loads((source_dir / 'action_f1.json').read_text(encoding='utf-8'))
+    _save_json(out_dir / 'evaluation.json', questions)
+    _save_json(out_dir / 'action_f1.json', action_metrics)
+
+    done = 0
+
+    async def _one(qa: Mapping[str, Any]) -> Tuple[Dict[str, Any], int, int, float]:
+        nonlocal done
+        qid = str(qa['qid'])
+        prior = json.loads((source_dir / 'answers' / f'{qid}.json').read_text(encoding='utf-8'))
+        ret = RetrievalResult(
+            question=qa['question'],
+            query_day=float(prior['query_day']),
+            is_historical=bool(prior.get('is_historical_routed', False)),
+            scoped_overrides=(),
+            active_baseline=(),
+            archived_history=(),
+            formatted_context=str(prior['retrieved_context']),
+        )
+        q_dt = sess_dt_map.get((str(qa['sample_id']), str(qa['query_after_session'])), '')
+        msgs = build_reader_messages(qa['question'], ret, query_date_str=q_dt)
+        t0 = time.perf_counter()
+        resp = await reader_client.complete_json(msgs, READER_ANSWER_JSON_SCHEMA, max_tokens=512)
+        qa_ms = (time.perf_counter() - t0) * 1000.0
+        pred_ans = ReaderAnswerOutput.model_validate_json(resp.content).answer.strip()
+        rec = dict(prior)
+        rec['pred_answer'] = pred_ans
+        rec['qa_latency_ms'] = qa_ms
+        rec['reader_model'] = reader_model_label
+        _save_json(out_dir / 'answers' / f'{qid}.json', rec)
+        done += 1
+        print(f'  [API-QA {done:02d}/{len(questions):02d}] {qid} -> {pred_ans[:80]}', flush=True)
+        return rec, resp.prompt_tokens, resp.completion_tokens, qa_ms
+
+    batch = await asyncio.gather(*(_one(q) for q in questions))
+    diag_jsonl = out_dir / 'diagnostics.jsonl'
+    if diag_jsonl.exists():
+        diag_jsonl.unlink()
+    for rec, _, _, _ in batch:
+        _append_jsonl(diag_jsonl, rec)
+    p_tot = sum(p for _, p, _, _ in batch)
+    c_tot = sum(c for _, _, c, _ in batch)
+    mean_ms = sum(m for _, _, _, m in batch) / max(1, len(batch))
+    manifest = {
+        'ablation': ablation,
+        'reader_model': reader_model_label,
+        'reused_retrieved_from': str(source_dir),
+        'config_hash': cfg.config_hash(),
+        'questions_answered': len(batch),
+        'reader_prompt_tokens': p_tot,
+        'reader_completion_tokens': c_tot,
+        'mean_qa_latency_ms': mean_ms,
+        'action_metrics': {k: v for k, v in action_metrics.items() if k != 'per_case'},
+    }
+    _save_json(out_dir / 'run_manifest.json', manifest)
+    return manifest
+
+
 async def _cli_main() -> None:
-    parser = argparse.ArgumentParser(description='Run Dual-Axis v1.1 on Mini-Dev v3.')
+    parser = argparse.ArgumentParser(description='Run Dual-Axis v1.2 on Mini-Dev v3.')
     parser.add_argument('--ablation', choices=sorted(ABLATIONS), default='main')
     parser.add_argument('--theta-rev', type=float, default=None)
     parser.add_argument(
@@ -880,6 +1068,18 @@ async def _cli_main() -> None:
         help='Defaults to results/dual-axis-v11-<ablation>.',
     )
     parser.add_argument('--sample-ids', nargs='*', default=None)
+    parser.add_argument(
+        '--reader-api-model',
+        type=str,
+        default=None,
+        help='Optional OpenRouter model for QA reader only (e.g. openai/gpt-6-luna); defaults to local Qwen3-8B.',
+    )
+    parser.add_argument(
+        '--reuse-retrieved-from',
+        type=Path,
+        default=None,
+        help='Optional existing Mini-Dev run directory whose frozen cutoff retrieved_context will be re-read.',
+    )
     parser.add_argument('--judge', action='store_true', help='Run GPT6Luna rubric judge after QA.')
     args = parser.parse_args()
 
@@ -891,29 +1091,61 @@ async def _cli_main() -> None:
     tag = args.ablation if args.theta_rev is None else f'{args.ablation}-trev{args.theta_rev:.2f}'
     out_dir = args.output_dir or (cfg.paths.dataset.parent / 'results' / f'dual-axis-v11-{tag}')
 
-    runner = MiniDevStreamingRunner(cfg, out_dir, ablation_name=tag)
-    try:
-        summary = await runner.run(sample_ids=args.sample_ids)
-        print(
-            json.dumps(
-                {
-                    'output_dir': str(summary.output_dir),
-                    'ablation': summary.ablation,
-                    'questions_answered': summary.questions_answered,
-                    'action_f1': round(summary.action_metrics['action_f1'], 4),
-                    'total_llm_calls': summary.total_llm_calls,
-                    'total_tokens': summary.total_prompt_tokens + summary.total_completion_tokens,
-                    'mean_qa_latency_ms': round(summary.mean_qa_latency_ms, 2),
-                },
-                indent=2,
-            )
+    reader_client: Optional[OpenRouterLLMClient] = None
+    if args.reader_api_model:
+        reader_client = OpenRouterLLMClient(
+            args.reader_api_model,
+            concurrency=16,
+            cache_dir=out_dir / 'reader_calls',
         )
+
+    try:
+        if args.reuse_retrieved_from is not None:
+            if reader_client is None:
+                raise ValueError('--reuse-retrieved-from requires --reader-api-model')
+            manifest = await reanswer_minidev_from_saved_contexts(
+                args.reuse_retrieved_from,
+                out_dir,
+                cfg,
+                reader_client,
+                ablation=tag,
+                reader_model_label=args.reader_api_model,
+            )
+            print(json.dumps(manifest, indent=2), flush=True)
+        else:
+            runner = MiniDevStreamingRunner(
+                cfg,
+                out_dir,
+                ablation_name=tag,
+                reader_llm_client=reader_client,
+            )
+            try:
+                summary = await runner.run(sample_ids=args.sample_ids)
+                print(
+                    json.dumps(
+                        {
+                            'output_dir': str(summary.output_dir),
+                            'ablation': summary.ablation,
+                            'questions_answered': summary.questions_answered,
+                            'action_f1': round(summary.action_metrics['action_f1'], 4),
+                            'total_llm_calls': summary.total_llm_calls,
+                            'total_tokens': summary.total_prompt_tokens + summary.total_completion_tokens,
+                            'mean_qa_latency_ms': round(summary.mean_qa_latency_ms, 2),
+                        },
+                        indent=2,
+                    )
+                )
+            finally:
+                await runner.aclose()
+
         if args.judge:
             rubric_path = cfg.paths.dataset.with_suffix('.rubric.json')
             scores = await grade_with_gpt6luna(out_dir, cfg.paths.dataset, rubric_path)
-            print(format_metrics_table(scores, ablation=tag))
+            label = f'{tag} + {args.reader_api_model}' if args.reader_api_model else tag
+            print(format_metrics_table(scores, ablation=label))
     finally:
-        await runner.aclose()
+        if reader_client is not None:
+            await reader_client.aclose()
 
 
 if __name__ == '__main__':
