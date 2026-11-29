@@ -1794,7 +1794,7 @@ def test_ablation_suite_table_formatter_offline(tmp_path: Path):
         {'wo_ripple_materialization': fake_wo_ripple},
         main_dir=main_dir,
     )
-    assert 'Dual-Axis v1.3 (Full)' in md_txt
+    assert 'Dual-Axis v1.4 (Full)' in md_txt
     assert 'w/o Channel-B Ripple' in md_txt
     assert '-8.33%' in md_txt
     assert r'\begin{table*}' in tex_txt and r'\bottomrule' in tex_txt
@@ -1917,3 +1917,33 @@ def test_wo_belief_gate_genuine_direct_overwrite():
     assert len(tree_ungated.archived_items()) == 1
     assert len(tree_ungated.active_items()) == 1
     assert 'never wants another evening' in tree_ungated.active_items()[0].stmt
+
+
+def test_no_devset_hardcoding_in_source_and_prompts():
+    """Anti-leak audit: no dev-set (conv-41/47/48) speaker names, pet names, or scenario
+    vocabulary may appear in non-test source (prompts, stopword lists, regexes)."""
+    import re
+    from pathlib import Path
+
+    pkg = Path(__file__).resolve().parents[1]
+    forbidden = [
+        'john', 'maria', 'james', 'jolene', 'deborah', 'alice', 'bob', 'samantha',
+        'coco', 'shadow', 'daisy', 'rowing', 'voice notes', 'audio journal', 'audio-journal',
+        'scented', 'fellowship', 'creek', 'trail distance', 'no-dogs', 'band gig',
+        'two dogs', 'three dogs', 'mile from', 'pineapple', 'banana', 'sorbet',
+        'metal detector', 'skateboard', 'poetry', 'yoga',
+    ]
+    ds = pkg.parent / 'locomo3_minidev_v3.json'
+    if ds.is_file():
+        for conv in json.loads(ds.read_text(encoding='utf-8')):
+            c = conv['conversation']
+            for key in ('speaker_a', 'speaker_b'):
+                if c.get(key):
+                    forbidden.append(str(c[key]).lower())
+    offenders = []
+    for py in pkg.glob('*.py'):
+        text = py.read_text(encoding='utf-8').lower()
+        for tok in set(forbidden):
+            if re.search(rf'(?<![a-z]){re.escape(tok)}(?![a-z])', text):
+                offenders.append((py.name, tok))
+    assert not offenders, f'dev-set hardcoding found: {offenders}'

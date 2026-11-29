@@ -72,7 +72,7 @@ PRIMARY_ABLATIONS: Tuple[str, ...] = (
 ABLATION_LABELS: Dict[str, str] = {
     'timem': 'TiMem (Qwen3-8B)',
     'nemori': 'Nemori (Qwen3-8B)',
-    'main': 'Dual-Axis v1.3 (Full)',
+    'main': 'Dual-Axis v1.4 (Full)',
     'wo_event_axis': 'w/o Event Axis',
     'wo_belief_gate': 'w/o Belief Gate',
     'wo_staged_buffer': 'w/o Staged Buffer',
@@ -432,13 +432,13 @@ async def _cli_main() -> None:
     parser.add_argument(
         '--output-root',
         type=Path,
-        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v13-ablations',
+        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v14-ablations',
         help='Parent directory storing one subfolder per ablation + consolidated Markdown/LaTeX tables.',
     )
     parser.add_argument(
         '--main-dir',
         type=Path,
-        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v13-main',
+        default=WORKSPACE_ROOT / 'results' / 'dual-axis-v14-main',
         help='Frozen main run directory for table reference and judge_calls cache seeding.',
     )
     parser.add_argument(
