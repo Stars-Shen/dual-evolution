@@ -1,0 +1,44 @@
+{
+  "git_commit": "5015ec2603e7b20140cd23fe4683230c54384482",
+  "branch_at_launch": "feat/v1.4-no-overfit",
+  "snapshot_source_hashes": {
+    "dual_axis_mem/__init__.py": "01faaefa441ff0557bc12940bf0b0c2bd06d7a4e7b945c3dd228a9878af59180",
+    "dual_axis_mem/belief_gate.py": "d5b857152e7720fbca662d2280323b098fdfbbd86ea03a7936809e6b386100a7",
+    "dual_axis_mem/config.py": "973486b2c00f4ddbe9bc31ba102477a21a3ec53de3e0a821e80444f5dc9d0fd7",
+    "dual_axis_mem/dual_retriever.py": "e9a8644a631d4d6f0da10734e4df94755c14c4986df0182b5519824565b89769",
+    "dual_axis_mem/event_hierarchy.py": "58ff524895f21d6bdff45e5f6e8035773c30f8e25bd76fdc808c5a7f6e3281f1",
+    "dual_axis_mem/run_ablations.py": "7622f4f32c14f511c0059da09530ca194484c87aaa1c65c3f0542cd264f6811a",
+    "dual_axis_mem/run_minidev_v3.py": "dcac39dcb6e78b68174f489750b5195d04baf65ff3d38060f0884857a094af1c",
+    "dual_axis_mem/run_orig_locomo_check.py": "a052b678e91315e06d689b6c011340facb06c0c64ab39e0f4c6a5e8108339141",
+    "dual_axis_mem/schema.py": "7a1943317ad0ce551dfce484dbf08a9f9c0587553dc6faff3a7bd65102dec78c",
+    "dual_axis_mem/stage1_preprocess.py": "ccba126a30d2a3c25f1f61b45d2f1758c333b873b57b6095a624c647054f2a4f"
+  },
+  "input_sha256": {
+    "locomo3_minidev_v3.json": "c67c5728a78c34eba1be15fe2cfaf0b210e48fbbec4349919d08f9cf0a0fece0",
+    "locomo3_minidev_v3.rubric.json": "940159f64acb01528866fc62c0e90bf5d37445b9202291f15c5cfb10bb7d903c",
+    "locomo10.json": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+  },
+  "cache_dir": "/home/wqshen/dual-evolution/results/v14-5015ec2-fresh/cache",
+  "cache_state_at_launch": "empty",
+  "reader_and_writer": "Qwen3-8B",
+  "judge": "openai/gpt-6-luna",
+  "python_executable": "/home/wqshen/anaconda3/envs/state-evolution/bin/python",
+  "locomo_categories": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "expected_counts": {
+    "minidev_main": 48,
+    "minidev_ablations": 5,
+    "each_ablation": 48,
+    "locomo_questions": 1540
+  },
+  "jobs": [
+    "stage1_preprocess",
+    "run_minidev_v3 --judge",
+    "run_ablations",
+    "run_orig_locomo_check --dataset locomo10.json --skip-cat5 --judge"
+  ]
+}
