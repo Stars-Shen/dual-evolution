@@ -1,0 +1,103 @@
+{
+  "judged": 48,
+  "expected": 48,
+  "complete": true,
+  "overall": {
+    "correct": 41,
+    "n": 48,
+    "score": 0.8541666666666666
+  },
+  "metrics": {
+    "Plasticity": {
+      "correct": 21,
+      "n": 24,
+      "score": 0.875
+    },
+    "Stability": {
+      "correct": 14,
+      "n": 18,
+      "score": 0.7777777777777778
+    },
+    "Historical Fidelity": {
+      "correct": 6,
+      "n": 6,
+      "score": 1.0
+    },
+    "SP-F1": 0.823529411764706,
+    "Action-F1": 0.810126582278481
+  },
+  "paired_success": {
+    "correct": 15,
+    "n": 18,
+    "score": 0.8333333333333334
+  },
+  "by_evo_type": {
+    "bounded_temporary": {
+      "correct": 10,
+      "n": 12,
+      "score": 0.8333333333333334
+    },
+    "causal_shift": {
+      "correct": 12,
+      "n": 12,
+      "score": 1.0
+    },
+    "emotional_noise": {
+      "correct": 5,
+      "n": 6,
+      "score": 0.8333333333333334
+    },
+    "gradual_drift": {
+      "correct": 11,
+      "n": 12,
+      "score": 0.9166666666666666
+    },
+    "implicit_ripple": {
+      "correct": 3,
+      "n": 6,
+      "score": 0.5
+    }
+  },
+  "by_sub_type": {
+    "after_stage_1": {
+      "correct": 5,
+      "n": 6,
+      "score": 0.8333333333333334
+    },
+    "after_stage_3": {
+      "correct": 6,
+      "n": 6,
+      "score": 1.0
+    },
+    "baseline_preserved": {
+      "correct": 5,
+      "n": 6,
+      "score": 0.8333333333333334
+    },
+    "current_state": {
+      "correct": 6,
+      "n": 6,
+      "score": 1.0
+    },
+    "historical_state": {
+      "correct": 6,
+      "n": 6,
+      "score": 1.0
+    },
+    "implicit_consequence": {
+      "correct": 3,
+      "n": 6,
+      "score": 0.5
+    },
+    "in_scope": {
+      "correct": 6,
+      "n": 6,
+      "score": 1.0
+    },
+    "post_scope_reversion": {
+      "correct": 4,
+      "n": 6,
+      "score": 0.6666666666666666
+    }
+  }
+}

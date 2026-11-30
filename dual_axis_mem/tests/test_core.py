@@ -1109,7 +1109,7 @@ def test_r45_modality_invariant_speaker_guard_and_same_turn_inheritance():
        and same-(session_id, dia_id) temporary scope inheritance binds companion clauses to SCOPED
        instead of falsely running PATCH_ARCHIVE on permanent baselines.
     4) Photo-only descriptions without explicit time windows are never misclassified as Bounded_Temporary,
-       and same-turn ripple companion clauses append cleanly without false REVISE.
+       and high-confidence Active contradictions still reach Channel A after a same-turn ripple.
     """
     t0 = datetime(2023, 1, 23, 10, 0, 0)
     cfg = DualAxisConfig()
@@ -1227,7 +1227,8 @@ def test_r45_modality_invariant_speaker_guard_and_same_turn_inheritance():
     log_r1 = asyncio.run(gate.process_leaf(rip_c1))
     log_r2 = asyncio.run(gate.process_leaf(rip_c2_companion))
     assert 'ATTACH_CONSTRAINT' in log_r1.primitives
-    assert log_r2.route == 'KEEP/APPEND' and log_r2.archived_item_ids == []
+    assert log_r2.p_contra_max >= cfg.hparams.tau_nli
+    assert log_r2.route == 'REVISE' and log_r2.archived_item_ids
 
 
 def test_cluster_micro_classification_cache_and_prefetch_equivalence(tmp_path: Path):
@@ -1947,3 +1948,104 @@ def test_no_devset_hardcoding_in_source_and_prompts():
             if re.search(rf'(?<![a-z]){re.escape(tok)}(?![a-z])', text):
                 offenders.append((py.name, tok))
     assert not offenders, f'dev-set hardcoding found: {offenders}'
+
+
+def _budget_item(item_id, speaker, statement, vector):
+    return AtomicSummaryItem(item_id=item_id, speaker=speaker, stmt=statement,
+                             embedding=vector, status='Active', valid_start_day=0)
+
+
+def test_ripple_respects_subject_ownership_even_when_reporter_matches():
+    cfg = DualAxisConfig()
+    tree = TemporalTree()
+    gate = BeliefGate(cfg, tree, EventHierarchy(cfg))
+    vec = _basis_vec(0)
+    event = AtomicLeaf(leaf_id='source', speaker='Uma', text='Uma lost access to the studio.',
+                       timestamp_days=5, session_id=2, dia_id='D2:1', embedding=vec,
+                       certainty_label='Factual_Action')
+    cluster = EventCluster(cluster_id='c', domain='work', centroid=vec, start_day=5,
+                           boundary_type='Permanent_Shift', leaf_ids=['source'])
+    for item_id, speaker, text in [
+        ('own', 'Uma', 'Uma rehearses at the studio.'),
+        ('joint', 'Ivo', 'Ivo and Uma rehearse together at the studio.'),
+        ('other', 'Ivo', 'Ivo rehearses alone.'),
+        ('reported', 'Uma', 'Uma finds it reassuring that Ivo rehearses alone.'),
+        ('same-subject', 'Ivo', 'Uma rehearses alone.'),
+    ]:
+        tree.items[item_id] = _budget_item(item_id, speaker, text, vec)
+    gate._known_speakers.update(item.speaker for item in tree.items.values())
+    targets, _ = asyncio.run(gate._run_channel_b_ripple(event, cluster))
+    assert set(targets) == {'own', 'joint', 'same-subject'}
+    assert not tree.items['reported'].constraints and not tree.items['other'].constraints
+
+
+def test_ripple_companion_never_swallows_same_turn_independent_revision(monkeypatch):
+    from event_hierarchy import EventAttachResult
+
+    def run(ablation):
+        cfg = get_config(ablation)
+        tree = TemporalTree()
+        events = EventHierarchy(cfg)
+        gate = BeliefGate(cfg, tree, events, nli_scorer=RuleMockNLI(
+            rules=[('nightly', 'weekly', (0.01, 0.98)), ('access withdrawn', 'books the studio', (0.01, 0.98))]))
+        vec = _basis_vec(0)
+        tree.items['schedule'] = _budget_item('schedule', 'Uma', 'Uma calibrates weekly.', vec)
+        tree.items['studio'] = _budget_item('studio', 'Uma', 'Uma books the studio.', vec)
+        async def attach(leaf, **kwargs):
+            cluster = EventCluster(cluster_id=leaf.leaf_id, domain='general', summary='Access withdrawn.', centroid=vec,
+                                   start_day=5, boundary_type='Permanent_Shift', leaf_ids=[leaf.leaf_id])
+            return EventAttachResult(cluster, 1.0, True, False)
+        monkeypatch.setattr(events, 'ingest_leaf', attach)
+        base = AtomicLeaf(leaf_id='shift', speaker='Uma', text='Uma lost the studio lease.',
+                          timestamp_days=5, session_id=2, dia_id='D2:1', embedding=vec,
+                          certainty_label='Factual_Action')
+        first = asyncio.run(gate.process_leaf(base))
+        second = asyncio.run(gate.process_leaf(base.model_copy(
+            update={'leaf_id': 'schedule-change', 'text': 'Uma calibrates nightly.'})))
+        assert bool(first.patch_ids) == cfg.evolution.enable_ripple
+        return second.route, second.archived_item_ids
+    assert run('main') == run('wo_ripple_materialization') == ('REVISE', ['schedule'])
+
+
+def test_active_override_is_last_before_question_only_inside_window():
+    from dual_retriever import build_reader_messages
+
+    cfg = DualAxisConfig()
+    tree, events = TemporalTree(), EventHierarchy(cfg)
+    vec = _basis_vec(0)
+    item = _budget_item('base', 'Uma', 'Uma records readings digitally.', vec)
+    tree.items[item.item_id] = item
+    tree.scoped_items['scope'] = item.model_copy(update={'item_id': 'scope', 'scope_cluster_id': 'window',
+                                                         'stmt': 'Uma records readings on paper.'})
+    events.clusters['window'] = EventCluster(cluster_id='window', domain='general', start_day=2,
+                                             end_day=4, centroid=vec, boundary_type='Bounded_Temporary')
+    tree.items['old'] = item.model_copy(update={'item_id': 'old', 'status': 'Archived', 'valid_end_day': 1})
+    for day, active in [(3, True), (5, False)]:
+        question = 'How were readings recorded previously?'
+        result = DualRetriever(cfg).retrieve(question, day, tree, events, query_embedding=vec)
+        prompt = build_reader_messages(question, result)[1]['content']
+        assert ('[ACTIVE TEMPORARY OVERRIDE' in prompt) == active
+        if active:
+            assert prompt.index('[ACTIVE BASELINE]') < prompt.index('[ARCHIVED HISTORY') < prompt.index('[ACTIVE TEMPORARY OVERRIDE')
+            assert prompt.split('temporarily replaces.')[1].strip() == f'Question: {question}'
+
+
+def test_uniform_baseline_render_budget_preserves_named_detail():
+    assert get_config().hparams.baseline_render_limit == 36
+    cfg = get_config(hparams={'baseline_render_limit': 8})
+    tree, events = TemporalTree(), EventHierarchy(cfg)
+    vec = _basis_vec(0, 32)
+    for i in range(20):
+        text = 'Archive record for Zephyr.' if i == 19 else f'Instrument record {i}.'
+        tree.items[str(i)] = _budget_item(str(i), 'Uma', text, _vec_with_cosine(vec, 0.7 - 0.01*i, i+1))
+    for q, cap in [('Which record describes Zephyr?', 8), ('Which record described Zephyr previously?', 8)]:
+        ret = DualRetriever(cfg).retrieve(q, 3, tree, events, query_embedding=vec)
+        assert len(ret.active_baseline) == cap
+        assert ret.formatted_context.count('recorded ') == cap
+        assert 'Archive record for Zephyr.' in ret.formatted_context
+
+    # Distinct low-score candidates may fill unused slots at either checkpoint.
+    for key in list(tree.items)[3:]:
+        tree.items[key].embedding = _basis_vec(int(key)+1, 32)
+    ret = DualRetriever(cfg).retrieve('Which instrument?', 3, tree, events, query_embedding=vec)
+    assert len(ret.active_baseline) == 8

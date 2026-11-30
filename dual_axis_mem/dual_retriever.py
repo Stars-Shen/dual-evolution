@@ -647,9 +647,9 @@ class DualRetriever:
             return self._soft_unpartitioned_fallback(question, query_day, q_vec, tree, events)
 
         hp = self.cfg.hparams
-        is_hist = detect_historical_query(question)
         is_post_expiry = bool(_POST_EXPIRY_REVERSION_RE.search(question))
         explicit_past_scoped = detect_explicit_past_scoped_recall(question)
+        is_hist = detect_historical_query(question) or explicit_past_scoped
         is_contemplation = detect_contemplation_query(question)
         known_speakers = sorted(
             {
@@ -760,6 +760,9 @@ class DualRetriever:
         exact_q_dates, before_q_windows, q_month_years = _extract_query_date_anchors(question)
         baseline_entries: List[ScoredMemoryEntry] = []
         date_anchored_ids: set[str] = set()
+        # Named words in the question, excluding conversational speaker names and stopwords.
+        named_tokens = {word.lower() for word in re.findall(r"\b[A-Z][^\W\d_]*\b", question)} & q_tokens
+        named_ids: set[str] = set()
         turn_siblings_map: Dict[Tuple[int, str, str], List[ScoredMemoryEntry]] = {}
 
         cand_actives = [
@@ -841,6 +844,8 @@ class DualRetriever:
 
             item_dt = (t0 + timedelta(days=float(act_item.valid_start_day))) if t0 is not None else None
             low_full = low_full_list[idx_act]
+            if named_tokens & cand_tok_list[idx_act]:
+                named_ids.add(act_item.item_id)
             lex_bonus = _lexical_overlap_bonus(
                 q_tokens, '', weight=0.16, cand_tokens_precomputed=cand_tok_list[idx_act]
             )
@@ -889,32 +894,28 @@ class DualRetriever:
             _dedup_scored_entries(
                 baseline_entries,
                 hp.top_l,
-                cos_threshold=0.94,
                 tree=tree,
                 mentioned_speakers=mentioned_speakers,
                 gamma_sess=hp.gamma_sess,
-                exempt_item_ids=date_anchored_ids,
+                exempt_item_ids=date_anchored_ids | named_ids,
             )
         )
 
         # Co-retrieve same-turn Active sibling clauses for the top-12 primary hits so multi-clause
         # turns (e.g. photo + caption explanation, event + impact) stay whole without leaking Staged/Archived.
-        expanded_entries: List[ScoredMemoryEntry] = []
-        seen_item_ids: set[str] = set()
+        budget = min(hp.top_l, hp.baseline_render_limit)
+        # Reserve the first half for primary hits before expanding a prolific source turn.
+        head = deduped_primary[: (budget + 1) // 2]
+        protected = named_ids | date_anchored_ids
+        candidates = head + [e for e in deduped_primary if e.item.item_id in protected]
         for rank_idx, entry in enumerate(deduped_primary):
-            if entry.item.item_id not in seen_item_ids:
-                seen_item_ids.add(entry.item.item_id)
-                expanded_entries.append(entry)
+            candidates.append(entry)
             if rank_idx < 12 and entry.item.leaf_ids and entry.item.leaf_ids[0] in tree.leaves:
-                lf0 = tree.leaves[entry.item.leaf_ids[0]]
-                sibs = turn_siblings_map.get((lf0.session_id, lf0.dia_id, entry.item.speaker), [])
-                for sib in sibs[:3]:
-                    if sib.item.item_id not in seen_item_ids and sib.item.status == 'Active':
-                        seen_item_ids.add(sib.item.item_id)
-                        expanded_entries.append(sib)
-            if len(expanded_entries) >= hp.top_l:
-                break
-        selected_baseline = tuple(expanded_entries[: hp.top_l])
+                lf = tree.leaves[entry.item.leaf_ids[0]]
+                candidates.extend(turn_siblings_map.get((lf.session_id, lf.dia_id, entry.item.speaker), [])[:3])
+
+        distinct = {entry.item.item_id: entry for entry in candidates}
+        selected_baseline = _dedup_scored_entries(tuple(distinct.values()), budget)
 
         # 3. Historical Slice Routing (Archived items + explicit past notes):
         archived_entries: List[ScoredMemoryEntry] = []
@@ -992,21 +993,6 @@ class DualRetriever:
         t0 = self.conversation_start_dt
         sections: List[str] = []
 
-        # Block 1: [ACTIVE TEMPORARY OVERRIDE (Valid t1–t2)] — ONLY when active in-window overrides exist
-        if scoped_overrides:
-            first_cl = scoped_overrides[0].cluster
-            t1_str = _format_day(first_cl.start_day if first_cl else query_day, t0)
-            t2_str = _format_day(first_cl.end_day if first_cl else None, t0)
-            lines = [f'[ACTIVE TEMPORARY OVERRIDE (Valid {t1_str}–{t2_str})]']
-            for entry in scoped_overrides:
-                cl = entry.cluster
-                w1 = _format_day(cl.start_day if cl else entry.item.valid_start_day, t0)
-                w2 = _format_day(cl.end_day if cl else entry.item.valid_end_day, t0)
-                lines.append(
-                    f'- ({entry.item.speaker}, {entry.item.domain}, Valid {w1}–{w2}): {entry.item.stmt}'
-                )
-            sections.append('\n'.join(lines))
-
         # Block 2: [ACTIVE BASELINE] — current baseline facts + P_leaf source turns + ConstraintPatches
         base_lines = ['[ACTIVE BASELINE]']
         emitted_turns: set[Tuple[int, str]] = set()
@@ -1056,6 +1042,8 @@ class DualRetriever:
             h1 = _format_day(t_min, t0)
             h2 = _format_day(t_max, t0)
             hist_lines = [f'[ARCHIVED HISTORY (Valid {h1}–{h2})]']
+            if all(entry.tag == 'UNCONFIRMED_CONSIDERATION' for entry in archived_history):
+                hist_lines = ['[UNCONFIRMED CONSIDERATION]']
             for entry in archived_history:
                 it = entry.item
                 if entry.tag == 'UNCONFIRMED_CONSIDERATION':
@@ -1081,6 +1069,26 @@ class DualRetriever:
                         f'{_annotate_deictic_dates(it.stmt, item_dt)}'
                     )
             sections.append('\n'.join(hist_lines))
+
+        # Last block: [ACTIVE TEMPORARY OVERRIDE (Valid t1–t2)] — ONLY when active in-window overrides exist
+        if scoped_overrides:
+            first_cl = scoped_overrides[0].cluster
+            t1_str = _format_day(first_cl.start_day if first_cl else query_day, t0)
+            t2_str = _format_day(first_cl.end_day if first_cl else None, t0)
+            lines = [f'[ACTIVE TEMPORARY OVERRIDE (Valid {t1_str}–{t2_str})]']
+            for entry in scoped_overrides:
+                cl = entry.cluster
+                w1 = _format_day(cl.start_day if cl else entry.item.valid_start_day, t0)
+                w2 = _format_day(cl.end_day if cl else entry.item.valid_end_day, t0)
+                lines.append(
+                    f'- ({entry.item.speaker}, {entry.item.domain}, Valid {w1}–{w2}): {entry.item.stmt}'
+                )
+            lines.append(
+                'The current checkpoint is inside the listed validity window(s). For a question '
+                'about the affected topic at this time, use the applicable temporary state '
+                'over the baseline it temporarily replaces.'
+            )
+            sections.append('\n'.join(lines))
 
         return '\n\n'.join(sections)
 

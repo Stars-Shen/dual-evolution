@@ -272,11 +272,16 @@ def build_constraint_materialization_messages(
     cluster_summary: str,
     trigger_text: str,
     target_item: AtomicSummaryItem,
+    *,
+    event_speaker: str,
 ) -> List[Dict[str, str]]:
     sys_msg = (
         'Determine whether the major life event imposes a direct, concrete, undeniable '
         'physical/logistical/rule constraint, count update, or invalidation on the existing '
-        'baseline statement for the SAME person. '
+        'baseline statement. Identify the affected subject of each fact independently of who said it. '
+        'Another person reporting, observing or approving an activity does not own it. Require '
+        'the same affected subject, or explicit evidence of a shared activity or entity directly '
+        'affected by the event. Do not infer shared ownership, kinship or household changes. '
         'Set "applies_constraint" to true ONLY if the baseline is an ONGOING routine/habit, '
         'active rule/contract, location or distance reference tied to an old place, count or routine '
         'of owned things, or future plan that genuinely conflicts with or is updated by this event '
@@ -297,7 +302,7 @@ def build_constraint_materialization_messages(
         'When false, set "constraint_text" to "". Return compact single-line JSON.'
     )
     user_msg = (
-        f'Major event ({target_item.speaker}): {cluster_summary} ({trigger_text})\n'
+        f'Major event ({event_speaker}): {cluster_summary} ({trigger_text})\n'
         f'Existing baseline statement ({target_item.speaker}, {target_item.domain}): {target_item.stmt}'
     )
     return [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user_msg}]
@@ -469,7 +474,7 @@ class BeliefGate:
         self._turn_vent_keys: Set[Tuple[str, int, str, str]] = set()
         self._turn_scoped_cluster: Dict[Tuple[str, int, str, str], EventCluster] = {}
         self._turn_staged_item: Dict[Tuple[str, int, str, str], str] = {}
-        self._turn_ripple_keys: Set[Tuple[str, int, str, str]] = set()
+        self._turn_ripple_sources: Dict[Tuple[str, int, str, str], List[Tuple[str, Set[str]]]] = {}
         self.llm_calls = 0
         self.prompt_tokens = 0
         self.completion_tokens = 0
@@ -1023,6 +1028,25 @@ class BeliefGate:
         self.tree.scoped_items[sc_id] = scoped_item
         return sc_id
 
+    def _ripple_subject_matches(self, leaf: AtomicLeaf, item: AtomicSummaryItem) -> bool:
+        """Treat attribution as a first filter, and require evidence for joint ownership."""
+        owner = re.escape(leaf.speaker)
+        participants = self._known_speakers | {item.speaker}
+        for person in participants - {leaf.speaker}:
+            other = re.escape(person)
+            mentions_other = re.search(rf'\b{other}\b', item.stmt, re.I)
+            if not mentions_other:
+                if item.speaker != person or re.match(rf'^\s*{owner}\b', item.stmt, re.I):
+                    continue
+            # Explicit co-subjects, or an explicitly shared referent in both statements.
+            joint = rf'\b(?:{owner}\s+(?:and|&)\s+{other}|{other}\s+(?:and|&)\s+{owner})\b'
+            shared = r'\b(?:our|shared|joint)\s+([\w-]+)'
+            shared_event = set(re.findall(shared, leaf.text.casefold()))
+            shared_item = set(re.findall(shared, item.stmt.casefold()))
+            if not (re.search(joint, item.stmt, re.I) or shared_event & shared_item):
+                return False
+        return True
+
     async def _run_channel_b_ripple(
         self,
         leaf: AtomicLeaf,
@@ -1042,8 +1066,9 @@ class BeliefGate:
         # ongoing routines, rules/leases, distance references, counts, and future plans while
         # excluding same-cluster/same-turn items and completed one-off past anecdotes.
         cross_domain_items = [
-            it for it in self.tree.active_items(speaker=leaf.speaker)
-            if not (set(it.leaf_ids) & cluster_lids)
+            it for it in self.tree.active_items()
+            if self._ripple_subject_matches(leaf, it)
+            and not (set(it.leaf_ids) & cluster_lids)
             and not any(
                 lid in self.tree.leaves
                 and self.tree.leaves[lid].session_id == leaf.session_id
@@ -1165,7 +1190,9 @@ class BeliefGate:
                     0,
                     0,
                 )
-            mat_msgs = build_constraint_materialization_messages(summary_text, turn_event_text, item)
+            mat_msgs = build_constraint_materialization_messages(
+                summary_text, turn_event_text, item, event_speaker=leaf.speaker
+            )
             mat_resp = await self._llm.complete_json(
                 mat_msgs,
                 CONSTRAINT_MATERIALIZATION_JSON_SCHEMA,
@@ -1358,10 +1385,17 @@ class BeliefGate:
         # 4.4 Same-turn ripple companion deduplication: if an earlier clause in this exact
         # turn already executed RIPPLE_UPDATE, companion descriptive clauses without explicit
         # switch/cessation cues do not inherit Permanent_Shift anchoring to force REVISE.
+        detail_tokens = self._entity_tokens(leaf.text)
+        detail_names = {s.casefold() for s in re.findall(r'\b[A-Z][a-z]+\b', leaf.text)} & detail_tokens
         is_ripple_companion_detail = (
-            tkey in self._turn_ripple_keys
+            p_contra_max < self.cfg.hparams.tau_nli
+            and any(
+                (cluster is not None and cluster.cluster_id == source_id)
+                or bool(detail_names & source_tokens)
+                or len(detail_tokens & source_tokens) >= 2
+                for source_id, source_tokens in self._turn_ripple_sources.get(tkey, ())
+            )
             and not bool(_SWITCH_COMPLETION_RE.search(leaf.text))
-            and not entail_hit
         )
         if (
             self.cfg.evolution.enable_event_axis
@@ -1578,7 +1612,9 @@ class BeliefGate:
                 ripple_targets, patch_ids = await self._run_channel_b_ripple(leaf, cluster)
                 if patch_ids:
                     primitives.append('ATTACH_CONSTRAINT')
-                    self._turn_ripple_keys.add(tkey)
+                    self._turn_ripple_sources.setdefault(tkey, []).append(
+                        (cluster.cluster_id, self._entity_tokens(leaf.text))
+                    )
 
         log = EvolutionActionLog(
             log_id=self._next_log_id(),

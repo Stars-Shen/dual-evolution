@@ -242,7 +242,8 @@ class HyperParams:
     # Eq. 12 read-time rerank (Algorithm 2)
     delta_scope: float = 0.25
     delta_hist: float = 0.25  # [spec: unspecified] mirrors delta_scope
-    top_l: int = 36  # [spec: unspecified] Top-L baseline items injected into partitioned prompt
+    top_l: int = 36  # Recall depth before applying the partitioned Reader's baseline budget
+    baseline_render_limit: int = 36
     gamma_sess: float = 0.025  # Submodular intra-session marginal decay for unified single/multi-hop recall
     # Eq. 13 lazy local 2-Means split
     n_min: int = 6  # [spec: unspecified] minimum cluster size before split check
@@ -267,6 +268,8 @@ class HyperParams:
                      'tau_ripple', 'tau_ret', 'm_fact', 'theta_var', 'theta_cr'):
             if not 0.0 <= getattr(self, name) <= 1.0:
                 raise ValueError(f'{name} must lie in [0, 1]')
+        if self.baseline_render_limit < 1:
+            raise ValueError('baseline render budgets must be positive')
         if self.half_life_days <= 0 or self.kappa_t <= 0 or self.kappa_c <= 0:
             raise ValueError('half_life_days, kappa_t, kappa_c must be positive')
         if set(self.omega) != set(BOUNDARY_TYPES):

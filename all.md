@@ -1,6 +1,6 @@
 # 版本改动记录
 
-**v1.4 实验的基线是 `v1.3-freeze`（`11aefa0`）。** 如需从相同代码重做实验，可以直接从这个标签创建新分支。
+**v1.5 的基线为 `v1.4-freeze`，本次冻结的配置为 `v1.4.1-read36`（步骤 A）。**
 
 ## 已打标签的版本
 
@@ -8,6 +8,7 @@
 
 | 标签与提交 | 该版本的主要改动 | Mini-Dev v3 | 原版 LoCoMo 子集 |
 | --- | --- | --- | --- |
+| **v1.5-freeze** | 修正 Channel B 的主体归属，收窄同轮涟漪伴随子句的判定。活跃临时覆盖置于上下文末尾，各类查询统一使用 36 条基线上限，去重阈值为 0.94。 | [42/48 · 87.50%](results/v141-read36-cDiySDBs/mini_table.md) | [363/493 · 73.63%](results/v141-read36-cDiySDBs/official_table.md) |
 | **v1.4-freeze** · 实验代码 `5015ec2` | 清理开发集特化规则和示例，调整领域标签，新增防回归测试。使用新缓存重跑主实验、五项消融及全量 LoCoMo（1112/1540，72.21%）。[完整结果](v1.4-实验结果.md) | [40/48 · 83.33%](results/v14-5015ec2-fresh/minidev/scores.json) | [371/493 · 75.25%](results/v14-5015ec2-fresh/locomo10/scores.json) |
 | **v1.3-freeze** · `11aefa0` | 关闭已到期的临时事件窗，阻止后续陈述被并入旧事件；区分已持续的时长与未来有效期。修正关闭 Belief Gate 时的写入和读取逻辑，归档全本地 Qwen3-8B 主实验及[五项消融](results/dual-axis-v13-ablations/ablation_summary.md)。 | [42/48 · 87.50%](results/dual-axis-v13-main/summary.txt) | 本标签未归档该项成绩 |
 | **v1.2.1-cloud-reader** · `8af65b4` | 在 v1.2 上增加云端 Reader 选项。本行成绩使用 Qwen3-8B 写入、gpt-6-luna 回答。新增支持断点续跑的五项消融脚本，可导出 Markdown 和 LaTeX 表格。 | [40/48 · 83.33%](results/dual-axis-v12-main-luna-reader/summary.txt) | [371/493 · 75.25%](results/dual-axis-v12-orig-locomo-luna-reader/summary.txt) |
