@@ -223,21 +223,20 @@ def build_patch_archive_messages(
         'Compare the existing baseline memory item with the new confirmed evidence for the same speaker.\n'
         '- Set "replaces_old" to true ONLY if BOTH statements describe the EXACT SAME habit, routine, '
         'preference, or membership AND the latest evidence explicitly stops, quits, switches away from, '
-        'or replaces that specific old state (e.g. switched yoga -> rowing, switched notebook -> phone '
-        'voice notes, quit poetry class -> audio journals, stopped scented oils, closed church -> '
-        'online fellowship, gave up a food due to allergy).\n'
-        '- Set "replaces_old" to false if they apply to different places/situations (e.g. not bringing '
-        'dogs to a friend\'s flat vs walking one\'s own dog at a creek), different hobbies, '
-        'adopting/naming an additional pet (people can own multiple pets simultaneously, e.g. Coco and '
-        'Shadow, or Max, Daisy, and Ned), planning a separate social outing/meetup on another occasion '
-        '(e.g. pub meetup vs baseball game), participating in an additional community/charity cause, '
+        'or replaces that specific old state (e.g. switched from provider A to provider B, quit '
+        'activity X and took up activity Y, stopped using item Z, an organization or venue closed and '
+        'was replaced by another, gave up a food for a medical reason).\n'
+        '- Set "replaces_old" to false if they apply to different places/situations (e.g. a rule that '
+        'holds at one location vs an unrelated activity at another), different hobbies, '
+        'acquiring or naming an additional item/pet/member while the earlier one remains (people can '
+        'own several simultaneously), planning a separate outing/meetup on another occasion, '
+        'participating in an additional community/charity cause, '
         'or any compatible facts that both remain true; when false, set "updated_stmt" to "".\n'
         '- When "replaces_old" is true, write "updated_stmt" as a complete standalone third-person '
         'proposition stating the NEW current habit/arrangement from the new evidence (including what '
         'they switched TO, not only what they stopped) AND preserving the high-level purpose/context '
-        'slot from the old baseline if applicable (e.g. "for working through feelings", "after '
-        'volunteering", "for exercise classes", "for to-do lists"), while never asserting the '
-        'abandoned old option as still active.\n'
+        'slot from the old baseline if one is stated (e.g. its purpose, occasion, or object), '
+        'while never asserting the abandoned old option as still active.\n'
         f'Return strict JSON with keys "replaces_old", "updated_stmt", and "domain" (from {list(CANONICAL_DOMAINS)}).'
     )
     user_msg = (
@@ -258,10 +257,10 @@ def build_ripple_probe_messages(
     sys_msg = (
         f'Given a major permanent life shift for {speaker} in domain "{cluster_domain}", '
         f'generate {n_probes} concrete declarative constraint statements describing what '
-        'other-domain ongoing habits, daily routines, leases/rules, residential distance references, '
-        'future meetup/travel plans, time availability, pet routines/counts, or diet choices would '
-        'now be restricted, invalidated, or updated by this event. Preserve exact entity names '
-        '(pet names, locations, allergens) from the event and phrase each probe as an explicit '
+        'other-domain ongoing habits, daily routines, rules/contracts, location or distance references, '
+        'future meetup/travel plans, time availability, routines or counts of owned things, or diet '
+        'choices would now be restricted, invalidated, or updated by this event. Preserve exact entity '
+        'names (people, places, substances) from the event and phrase each probe as an explicit '
         'restriction/invalidation statement so NLI contradiction against incompatible old baselines '
         'is clear. Return strict JSON {"probes": [...]}.'
     )
@@ -279,21 +278,21 @@ def build_constraint_materialization_messages(
         'physical/logistical/rule constraint, count update, or invalidation on the existing '
         'baseline statement for the SAME person. '
         'Set "applies_constraint" to true ONLY if the baseline is an ONGOING routine/habit, '
-        'active rule/lease, residential distance reference from an old home, pet count/routine, '
-        'or future plan that genuinely conflicts with or is updated by this event '
-        '(e.g. death of the specific pet named in the routine, adopting a dog under an active '
-        'no-dogs lease or updating a prior dog count, moving out of the house whose trail distance '
-        'was stated, or starting a demanding internship/job that makes leisure/gaming time harder). '
-        'NEVER set "applies_constraint" to true on a completed one-off past outing, trip, picnic, '
+        'active rule/contract, location or distance reference tied to an old place, count or routine '
+        'of owned things, or future plan that genuinely conflicts with or is updated by this event '
+        '(e.g. loss of the specific entity named in the routine, acquiring something that conflicts '
+        'with an active rule or updates a prior count, moving away from a place whose distance was '
+        'stated, or starting a demanding job that makes leisure time harder). '
+        'NEVER set "applies_constraint" to true on a completed one-off past outing, trip, event, '
         'donation, photo share, or conversational greeting from an earlier date (a later event '
         'cannot retroactively constrain what already happened in the past), nor on vague project '
         'setbacks, emotional states, or speculative assumptions. '
         'When true, write a specific 1-sentence patch starting with "Constrained by [Event]: ..." '
         'stating the EXACT consequence on that baseline item (e.g. if the baseline states a '
-        'distance from a prior house and they moved to an apartment, state that the distance was '
-        'for the earlier house and the apartment distance is unstated; if a named pet died, state '
-        'that pet can no longer accompany them; if a new pet was adopted, state the updated total '
-        'pet count or lease conflict) — NEVER merely repeat the event sentence verbatim and NEVER '
+        'distance from a prior place and they moved elsewhere, state that the distance was '
+        'for the earlier place and the new distance is unstated; if a named entity is lost, state '
+        'that it can no longer be involved; if a count changed, state the updated total '
+        'or the rule conflict) — NEVER merely repeat the event sentence verbatim and NEVER '
         'invent unstated permissions or measurements. '
         'When false, set "constraint_text" to "". Return compact single-line JSON.'
     )
@@ -329,13 +328,13 @@ _COMPLETED_PAST_ANECDOTE_RE = re.compile(
 )
 _ONGOING_OR_RULE_CUE_RE = re.compile(
     r'\b(?:every|most\s+mornings|usually|regularly|always|daily|weekly|'
-    r'lease|prohibits?|not\s+to\s+bring|mile\s+from|two\s+dogs|three\s+dogs)\b',
+    r'lease|prohibits?|rules?|policy|(?:miles?|km|kilomet\w+|blocks?)\s+(?:away\s+)?from)\b',
     re.IGNORECASE,
 )
 _ENTITY_STOPWORDS = frozenset({
     'the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'has', 'had', 'was', 'were',
-    'are', 'been', 'will', 'his', 'her', 'their', 'she', 'him', 'they', 'them', 'john', 'maria',
-    'james', 'jolene', 'deborah', 'alice', 'bob', 'into', 'about', 'after', 'before', 'last',
+    'are', 'been', 'will', 'his', 'her', 'their', 'she', 'him', 'they', 'them',
+    'into', 'about', 'after', 'before', 'last',
     'week', 'ago', 'two', 'new', 'very', 'much', 'lots', 'some', 'more', 'most', 'also', 'just',
 })
 _OBJECTIVE_SHIFT_CUE_RE = re.compile(
@@ -365,12 +364,8 @@ _REPLACEMENT_OR_LOSS_CUE_RE = re.compile(
     re.IGNORECASE,
 )
 _ADDITIVE_ACQUISITION_RE = re.compile(
-    r'\b(?:great\s+addition|new\s+addition|another\s+(?:dog|pup|puppy|cat|pet)|'
-    r'also\s+(?:adopted|got))\b',
-    re.IGNORECASE,
-)
-_PET_ENTITY_CUE_RE = re.compile(
-    r'\b(?:adopted|adopt|puppy|pup|dog|dogs|cat|cats|pet|pets)\b',
+    r'\b(?:great\s+addition|new\s+addition|another\s+(?!time\b|day\b|week\b|one\b)\w+|'
+    r'also\s+(?:adopted|got|bought|joined))\b',
     re.IGNORECASE,
 )
 
@@ -483,6 +478,16 @@ class BeliefGate:
     def _turn_key(leaf: AtomicLeaf) -> Tuple[str, int, str, str]:
         return (leaf.sample_id or 'default', leaf.session_id, leaf.dia_id, leaf.speaker)
 
+    def _entity_tokens(self, text: str) -> Set[str]:
+        """Content tokens minus generic function words and the runtime-injected speaker names."""
+        spk_tokens = {
+            tok for sp in self._known_speakers for tok in re.findall(r'[a-z]{3,}', sp.lower())
+        }
+        return {
+            tok for tok in re.findall(r'[a-z]{3,}', text.lower())
+            if tok not in _ENTITY_STOPWORDS and tok not in spk_tokens
+        }
+
     def register_turn_leaves(self, leaves: Sequence[AtomicLeaf]) -> List[AtomicLeaf]:
         """Pre-register a batch/session of leaves to enable bidirectional same-dia_id frame
         inheritance, returning leaves with explicit bounded-window clauses ordered first
@@ -542,7 +547,7 @@ class BeliefGate:
         others = {s for s in self._known_speakers if s and s != leaf.speaker}
         for other in others:
             esc = re.escape(other)
-            # Grammatical subject is the other participant (e.g. speaker='John', text="Maria is struggling...")
+            # Grammatical subject is the other participant (e.g. speaker='A', text="B is struggling...")
             if re.match(rf'^{esc}(?:\b|\'s)', text, re.IGNORECASE):
                 return True
             # Listener empathy / backchannel / question directed at the other participant's state
@@ -854,10 +859,6 @@ class BeliefGate:
                 and not has_explicit_replace
                 and (
                     bool(_ADDITIVE_ACQUISITION_RE.search(turn_joined))
-                    or (
-                        (target_active.domain == 'pet' or bool(_PET_ENTITY_CUE_RE.search(target_active.stmt)))
-                        and bool(_PET_ENTITY_CUE_RE.search(turn_joined))
-                    )
                 )
             )
             if is_additive_pet_or_entity:
@@ -889,13 +890,10 @@ class BeliefGate:
             if target_active.status == 'Active' and target_active.speaker == leaf.speaker:
                 items_to_archive.append(target_active)
             # Also sweep redundant earlier mentions of the exact same superseded habit
-            # (e.g. multiple prior yoga-class or notebook to-do baseline items) while requiring
+            # (e.g. multiple prior mentions of the same superseded habit) while requiring
             # shared content tokens at moderate cosine so distinct hobbies never collateral-archive.
             if target_active.embedding is not None:
-                target_tokens = {
-                    tok for tok in re.findall(r'[a-z]{3,}', target_active.stmt.lower())
-                    if tok not in _ENTITY_STOPWORDS
-                }
+                target_tokens = self._entity_tokens(target_active.stmt)
                 for extra_it in contradicted_actives:
                     if (
                         extra_it.item_id == target_active.item_id
@@ -905,10 +903,7 @@ class BeliefGate:
                         continue
                     if extra_it.embedding is not None:
                         extra_cos = cosine_sim(extra_it.embedding, target_active.embedding)
-                        extra_tokens = {
-                            tok for tok in re.findall(r'[a-z]{3,}', extra_it.stmt.lower())
-                            if tok not in _ENTITY_STOPWORDS
-                        }
+                        extra_tokens = self._entity_tokens(extra_it.stmt)
                         if extra_cos >= 0.78 or (extra_cos >= 0.66 and bool(target_tokens & extra_tokens)):
                             items_to_archive.append(extra_it)
 
@@ -1103,10 +1098,7 @@ class BeliefGate:
 
         # Pre-filter & symmetric NLI + shared-entity implicit-consequence scoring:
         tau_rip = self.cfg.hparams.tau_ripple
-        event_tokens = {
-            tok for tok in re.findall(r'[a-z]{3,}', f'{summary_text} {turn_event_text}'.lower())
-            if tok not in _ENTITY_STOPWORDS
-        }
+        event_tokens = self._entity_tokens(f'{summary_text} {turn_event_text}')
         candidate_pairs: List[Tuple[int, int, float]] = []  # (item_idx, probe_idx, cos_val)
         nli_fwd: List[Tuple[str, str]] = []
         nli_rev: List[Tuple[str, str]] = []
@@ -1131,10 +1123,7 @@ class BeliefGate:
 
         best_by_item: Dict[int, Tuple[float, int]] = {}
         for (i_idx, p_idx, c_val), p_contra in zip(candidate_pairs, scored_contra):
-            item_tokens = {
-                tok for tok in re.findall(r'[a-z]{3,}', cross_domain_items[i_idx].stmt.lower())
-                if tok not in _ENTITY_STOPWORDS
-            }
+            item_tokens = self._entity_tokens(cross_domain_items[i_idx].stmt)
             shares_entity = bool(event_tokens & item_tokens)
             # Symmetric Eq. (11) with implicit-consequence floor when a probe aligns strongly
             # (c_val >= 0.52) with an entity-linked ongoing baseline where literal NLI is neutral.

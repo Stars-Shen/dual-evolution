@@ -60,7 +60,7 @@ _EXPLICIT_PAST_DURING_RE = re.compile(
 _CONTEMPLATION_QUERY_RE = re.compile(
     r'\b(?:considering|considered|contemplating|contemplated|thinking\s+of\s+switching|'
     r'alternative\s+is\s+\w+\s+considering|'
-    r'have\s+\w+\s+and\s+\w+\s+planned|plan(?:ned|s)?\s+to\s+(?:honor|adopt|meet)|'
+    r'have\s+\w+\s+and\s+\w+\s+planned|plan(?:ned|s)?\s+to\s+\w+|'
     r'do\s+both\s+\w+\s+and\s+\w+\s+have)\b',
     re.IGNORECASE,
 )
@@ -68,7 +68,7 @@ _CONTEMPLATION_QUERY_RE = re.compile(
 # Narrow past-promotion / explicit before-date historical fallback (avoiding generic "what/why did"
 # single-hop questions so [ARCHIVED HISTORY] never floods ordinary Cat-4 prompts).
 _PAST_EPISODIC_QUERY_RE = re.compile(
-    r'(?:\bget\s+promoted\s+to\b|'
+    r'(?:\b(?:get|got|getting)\s+(?:promoted|hired|fired|laid\s+off|married|engaged)\b|'
     r'^\s*what\s+is\s+the\s+name\s+of\b.*?\b(?:got|did|adopted|met|bought)\b|'
     r'\bbefore\s+(?:\d{1,2}\s+[A-Za-z]+|[A-Za-z]+\s+\d{1,2}),?\s*\d{4}\b)',
     re.IGNORECASE,
@@ -89,8 +89,8 @@ _STOPWORDS = frozenset({
     'will', 'have', 'has', 'had', 'been', 'being', 'was', 'were', 'are', 'now', 'still',
     'into', 'about', 'after', 'before', 'during', 'over', 'ended', 'stated', 'period',
     'point', 'time', 'part', 'usual', 'normally', 'earlier', 'right', 'immediately',
-    'his', 'her', 'their', 'she', 'him', 'they', 'them', 'john', 'maria', 'james',
-    'jolene', 'deborah', 'make', 'made', 'take', 'took', 'get', 'back', 'out',
+    'his', 'her', 'their', 'she', 'him', 'they', 'them',
+    'make', 'made', 'take', 'took', 'get', 'back', 'out',
 })
 
 _WEEKDAYS = {
@@ -270,11 +270,18 @@ def _annotate_deictic_dates(stmt: str, item_dt: Optional[datetime]) -> str:
     return out
 
 
-def _content_tokens(text: str) -> set[str]:
+def _speaker_stopwords(speakers: Sequence[str]) -> frozenset[str]:
+    """Runtime-injected stopwords: every name token of the current conversation's speakers."""
+    return frozenset(
+        tok for sp in speakers for tok in re.findall(r'[a-z]{3,}', str(sp).lower())
+    )
+
+
+def _content_tokens(text: str, extra_stop: frozenset[str] = frozenset()) -> set[str]:
     # Retain content words (>=3 letters) and 4-digit years (avoiding bare 1-2 digit day collisions)
     return {
         tok for tok in re.findall(r'[a-z]{3,}|\d{4}', text.lower())
-        if tok not in _STOPWORDS
+        if tok not in _STOPWORDS and tok not in extra_stop
     }
 
 
@@ -644,8 +651,6 @@ class DualRetriever:
         is_post_expiry = bool(_POST_EXPIRY_REVERSION_RE.search(question))
         explicit_past_scoped = detect_explicit_past_scoped_recall(question)
         is_contemplation = detect_contemplation_query(question)
-        q_tokens = _content_tokens(question)
-
         known_speakers = sorted(
             {
                 it.speaker
@@ -653,6 +658,9 @@ class DualRetriever:
                 if it.speaker
             }
         )
+        # Speaker names are injected at runtime from the current conversation (never hardcoded).
+        spk_stop = _speaker_stopwords(known_speakers)
+        q_tokens = _content_tokens(question, spk_stop)
         mentioned_speakers = (
             [sp for sp in known_speakers if re.search(rf'\b{re.escape(sp)}\b', question, re.IGNORECASE)]
             if speaker_filter is None
@@ -736,7 +744,7 @@ class DualRetriever:
         if expired_reversion_cues:
             expired_reversion_cues.sort(key=lambda pair: pair[0], reverse=True)
             top_expired_item = expired_reversion_cues[0][1]
-            reversion_anchor_tokens = _content_tokens(top_expired_item.stmt)
+            reversion_anchor_tokens = _content_tokens(top_expired_item.stmt, spk_stop)
             reversion_anchor_vec = top_expired_item.embedding
 
         # 2. Unpromoted Staged Noise Isolation:
@@ -802,8 +810,8 @@ class DualRetriever:
                     + ' '.join(p.constraint_text for p in act_item.constraints)
                 )
                 low_full_list.append(full_text.lower())
-                cand_tok_list.append(_content_tokens(full_text))
-                stmt_tok_list.append(_content_tokens(act_item.stmt))
+                cand_tok_list.append(_content_tokens(full_text, spk_stop))
+                stmt_tok_list.append(_content_tokens(act_item.stmt, spk_stop))
             self._active_index_cache = (
                 cache_sig,
                 (with_emb_idx, emb_mat, low_full_list, cand_tok_list, stmt_tok_list),

@@ -1,0 +1,19 @@
+{
+  "ablation": "main",
+  "config_hash": "26252126a064c816",
+  "strip_stats": {
+    "total_sessions": 272,
+    "clean_sessions": 272,
+    "stripped_sessions": 0,
+    "stripped_turns": 0
+  },
+  "stage1_stats": {
+    "total_sessions": 272,
+    "cache_hits": 60,
+    "cache_misses": 212,
+    "total_leaves": 11985
+  },
+  "questions_answered": 1540,
+  "total_prompt_tokens": 5309300,
+  "total_completion_tokens": 158111
+}

@@ -200,7 +200,7 @@ class SchemaAwareMockLLM:
             elif any(k in low for k in ('goodbye to max', 'died', 'diagnosed', 'allergy', 'moved', 'adopted')):
                 b_type = 'Permanent_Shift'
                 if 'max' in low or 'puppy' in low or 'adopted' in low:
-                    domain = 'pet'
+                    domain = 'household'
                 elif 'allergy' in low or 'sorbet' in low:
                     domain = 'diet'
                 else:
@@ -485,7 +485,7 @@ def test_channel_b_zero_literal_conflict_materializes_constraint_patch():
     assert len(tree.active_items()) == 1
     assert tree.active_items()[0].domain == 'hobby'
 
-    # Major Permanent_Shift in 'pet' domain with ZERO literal NLI conflict against 'hobby' item
+    # Major Permanent_Shift in 'household' domain with ZERO literal NLI conflict against 'hobby' item
     shift_stmt = 'John and Maria had to say goodbye to Max after 10 years.'
     shift_leaf = AtomicLeaf(
         leaf_id='conv-41_s17_001', sample_id='conv-41', speaker='John',
@@ -1345,7 +1345,7 @@ def test_r46_domain_agnostic_channel_b_eligibility_and_scheduled_bounded_commitm
     )
     gate = BeliefGate(cfg, tree, events, llm_client=llm, embedder=embedder, nli_scorer=nli)
 
-    # Seed (a) a completed past one-off anecdote and (b) a same-domain ('pet') ongoing habit
+    # Seed (a) a completed past one-off anecdote and (b) a same-domain ('household') ongoing habit
     v_dog = embedder.encode_memory(['John takes Max, his dog, down to the creek every morning.'])[0]
     asyncio.run(gate.process_leaf(AtomicLeaf(
         leaf_id='p_past', sample_id='c', speaker='John',
@@ -1359,12 +1359,12 @@ def test_r46_domain_agnostic_channel_b_eligibility_and_scheduled_bounded_commitm
         timestamp_days=10.0, session_id=2, dia_id='D2:1',
         embedding=v_dog, certainty_label='Factual_Action',
     )))
-    # Force habit item domain='pet' so it shares domain with the Permanent_Shift event!
+    # Force habit item domain='household' so it shares domain with the Permanent_Shift event!
     habit_item = [it for it in tree.active_items() if 'creek' in it.stmt][0]
     past_item = [it for it in tree.active_items() if 'picnic' in it.stmt][0]
-    habit_item.domain = 'pet'
+    habit_item.domain = 'household'
 
-    # Trigger Permanent_Shift in 'pet' domain WITHOUT using 'died' or 'goodbye' wordlist
+    # Trigger Permanent_Shift in 'household' domain WITHOUT using 'died' or 'goodbye' wordlist
     shift_leaf = AtomicLeaf(
         leaf_id='p_shift', sample_id='c', speaker='John',
         text='John moved across the country and rehomed his dog Max permanently.',
@@ -1794,7 +1794,7 @@ def test_ablation_suite_table_formatter_offline(tmp_path: Path):
         {'wo_ripple_materialization': fake_wo_ripple},
         main_dir=main_dir,
     )
-    assert 'Dual-Axis v1.3 (Full)' in md_txt
+    assert 'Dual-Axis v1.4 (Full)' in md_txt
     assert 'w/o Channel-B Ripple' in md_txt
     assert '-8.33%' in md_txt
     assert r'\begin{table*}' in tex_txt and r'\bottomrule' in tex_txt
@@ -1917,3 +1917,33 @@ def test_wo_belief_gate_genuine_direct_overwrite():
     assert len(tree_ungated.archived_items()) == 1
     assert len(tree_ungated.active_items()) == 1
     assert 'never wants another evening' in tree_ungated.active_items()[0].stmt
+
+
+def test_no_devset_hardcoding_in_source_and_prompts():
+    """Anti-leak audit: no dev-set (conv-41/47/48) speaker names, pet names, or scenario
+    vocabulary may appear in non-test source (prompts, stopword lists, regexes)."""
+    import re
+    from pathlib import Path
+
+    pkg = Path(__file__).resolve().parents[1]
+    forbidden = [
+        'john', 'maria', 'james', 'jolene', 'deborah', 'alice', 'bob', 'samantha',
+        'coco', 'shadow', 'daisy', 'rowing', 'voice notes', 'audio journal', 'audio-journal',
+        'scented', 'fellowship', 'creek', 'trail distance', 'no-dogs', 'band gig',
+        'two dogs', 'three dogs', 'mile from', 'pineapple', 'banana', 'sorbet',
+        'metal detector', 'skateboard', 'poetry', 'yoga',
+    ]
+    ds = pkg.parent / 'locomo3_minidev_v3.json'
+    if ds.is_file():
+        for conv in json.loads(ds.read_text(encoding='utf-8')):
+            c = conv['conversation']
+            for key in ('speaker_a', 'speaker_b'):
+                if c.get(key):
+                    forbidden.append(str(c[key]).lower())
+    offenders = []
+    for py in pkg.glob('*.py'):
+        text = py.read_text(encoding='utf-8').lower()
+        for tok in set(forbidden):
+            if re.search(rf'(?<![a-z]){re.escape(tok)}(?![a-z])', text):
+                offenders.append((py.name, tok))
+    assert not offenders, f'dev-set hardcoding found: {offenders}'

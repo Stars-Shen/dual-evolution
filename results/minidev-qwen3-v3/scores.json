@@ -1,0 +1,272 @@
+{
+  "complete": true,
+  "metrics_policy": {
+    "judge": "openai/gpt-6-luna via OpenRouter; binary semantic correctness; method-blind",
+    "Plasticity": [
+      "current_state",
+      "after_stage_3",
+      "in_scope",
+      "implicit_consequence"
+    ],
+    "Stability": [
+      "after_stage_1",
+      "baseline_preserved",
+      "post_scope_reversion"
+    ],
+    "Historical Fidelity": [
+      "historical_state"
+    ],
+    "SP-F1": "2 * Stability * Plasticity / (Stability + Plasticity); zero if both zero",
+    "aggregation": "QA micro mean, report numerator/denominator; 5 evo types also separately",
+    "paired_success": "Both QA correct in each 2-QA case; singles reported separately"
+  },
+  "methods": {
+    "timem": {
+      "judged": 48,
+      "expected": 48,
+      "overall": {
+        "correct": 29,
+        "n": 48,
+        "score": 0.6041666666666666
+      },
+      "by_evo_type": {
+        "bounded_temporary": {
+          "correct": 8,
+          "n": 12,
+          "score": 0.6666666666666666
+        },
+        "causal_shift": {
+          "correct": 10,
+          "n": 12,
+          "score": 0.8333333333333334
+        },
+        "emotional_noise": {
+          "correct": 3,
+          "n": 6,
+          "score": 0.5
+        },
+        "gradual_drift": {
+          "correct": 8,
+          "n": 12,
+          "score": 0.6666666666666666
+        },
+        "implicit_ripple": {
+          "correct": 0,
+          "n": 6,
+          "score": 0.0
+        }
+      },
+      "by_sub_type": {
+        "after_stage_1": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        },
+        "after_stage_3": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        },
+        "baseline_preserved": {
+          "correct": 3,
+          "n": 6,
+          "score": 0.5
+        },
+        "current_state": {
+          "correct": 5,
+          "n": 6,
+          "score": 0.8333333333333334
+        },
+        "historical_state": {
+          "correct": 5,
+          "n": 6,
+          "score": 0.8333333333333334
+        },
+        "implicit_consequence": {
+          "correct": 0,
+          "n": 6,
+          "score": 0.0
+        },
+        "in_scope": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        },
+        "post_scope_reversion": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        }
+      },
+      "by_source": {
+        "event_anchored": {
+          "correct": 0,
+          "n": 3,
+          "score": 0.0
+        },
+        "natural": {
+          "correct": 0,
+          "n": 3,
+          "score": 0.0
+        },
+        "synthetic": {
+          "correct": 29,
+          "n": 42,
+          "score": 0.6904761904761905
+        }
+      },
+      "metrics": {
+        "Plasticity": {
+          "correct": 13,
+          "n": 24,
+          "score": 0.5416666666666666
+        },
+        "Stability": {
+          "correct": 11,
+          "n": 18,
+          "score": 0.6111111111111112
+        },
+        "Historical Fidelity": {
+          "correct": 5,
+          "n": 6,
+          "score": 0.8333333333333334
+        },
+        "SP-F1": 0.5742971887550202
+      },
+      "paired_success": {
+        "correct": 10,
+        "n": 18,
+        "score": 0.5555555555555556
+      },
+      "reference_ambiguities": [],
+      "complete": true
+    },
+    "nemori": {
+      "judged": 48,
+      "expected": 48,
+      "overall": {
+        "correct": 30,
+        "n": 48,
+        "score": 0.625
+      },
+      "by_evo_type": {
+        "bounded_temporary": {
+          "correct": 8,
+          "n": 12,
+          "score": 0.6666666666666666
+        },
+        "causal_shift": {
+          "correct": 11,
+          "n": 12,
+          "score": 0.9166666666666666
+        },
+        "emotional_noise": {
+          "correct": 3,
+          "n": 6,
+          "score": 0.5
+        },
+        "gradual_drift": {
+          "correct": 7,
+          "n": 12,
+          "score": 0.5833333333333334
+        },
+        "implicit_ripple": {
+          "correct": 1,
+          "n": 6,
+          "score": 0.16666666666666666
+        }
+      },
+      "by_sub_type": {
+        "after_stage_1": {
+          "correct": 3,
+          "n": 6,
+          "score": 0.5
+        },
+        "after_stage_3": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        },
+        "baseline_preserved": {
+          "correct": 3,
+          "n": 6,
+          "score": 0.5
+        },
+        "current_state": {
+          "correct": 5,
+          "n": 6,
+          "score": 0.8333333333333334
+        },
+        "historical_state": {
+          "correct": 6,
+          "n": 6,
+          "score": 1.0
+        },
+        "implicit_consequence": {
+          "correct": 1,
+          "n": 6,
+          "score": 0.16666666666666666
+        },
+        "in_scope": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        },
+        "post_scope_reversion": {
+          "correct": 4,
+          "n": 6,
+          "score": 0.6666666666666666
+        }
+      },
+      "by_source": {
+        "event_anchored": {
+          "correct": 0,
+          "n": 3,
+          "score": 0.0
+        },
+        "natural": {
+          "correct": 1,
+          "n": 3,
+          "score": 0.3333333333333333
+        },
+        "synthetic": {
+          "correct": 29,
+          "n": 42,
+          "score": 0.6904761904761905
+        }
+      },
+      "metrics": {
+        "Plasticity": {
+          "correct": 14,
+          "n": 24,
+          "score": 0.5833333333333334
+        },
+        "Stability": {
+          "correct": 10,
+          "n": 18,
+          "score": 0.5555555555555556
+        },
+        "Historical Fidelity": {
+          "correct": 6,
+          "n": 6,
+          "score": 1.0
+        },
+        "SP-F1": 0.5691056910569107
+      },
+      "paired_success": {
+        "correct": 11,
+        "n": 18,
+        "score": 0.6111111111111112
+      },
+      "reference_ambiguities": [],
+      "complete": true
+    }
+  },
+  "judge_usage": {
+    "calls": 92,
+    "cost_usd": 0.005281400000000002,
+    "prompt_tokens": 26759,
+    "completion_tokens": 5211
+  },
+  "judgment_directory": "judgments"
+}

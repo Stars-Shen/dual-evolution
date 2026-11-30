@@ -55,7 +55,7 @@ CANONICAL_DOMAINS: Tuple[str, ...] = (
     'diet',
     'work',
     'residence',
-    'pet',
+    'household',
     'travel',
     'health',
     'social',
@@ -595,7 +595,7 @@ def parse_explicit_window_days(
                         pass
 
     # 2) Relative English duration ("for one week", "for ten days", "10-day", "week-long")
-    # Exclude retrospective present/past-perfect elapsed durations ("has been playing drums for a month"),
+    # Exclude retrospective present/past-perfect elapsed durations ("has been doing X for a month"),
     # which denote [t - delta, t] history rather than a future temporary override [t, t + delta].
     is_retrospective_elapsed = (
         bool(_RETROSPECTIVE_PERFECT_FOR_RE.search(joined))
@@ -720,9 +720,9 @@ _TRANSITION_ARRIVAL_RE = re.compile(
     r'closed|closing|shut\s+down|stopped|stopping|quit|quitting|dropped|abandoned|'
     r'gave\s+up|given\s+up|no\s+longer|anymore|instead\s+of|from\s+now\s+on|'
     r'switched|switching|replaced|replacing|transition\w*|changed\s+to|'
-    r'settled\s+into|joined|audition\w*|signed\s+on|hired|promot\w*|resign\w*|laid\s+off|retired|'
+    r'settled\s+into|joined|signed\s+on|hired|promot\w*|resign\w*|laid\s+off|retired|'
     r'moved?\b|moving|rented|relocat\w*|lease|policy|restriction|'
-    r'adopted|adopt\w*|puppy|pup\b|kitten|goodbye|died|passed\s+away|put\s+down|'
+    r'adopted|adopt\w*|goodbye|died|passed\s+away|put\s+down|'
     r'intern(?:ing|ship)|retreat|travel\w*|trip|vacation|visiting|'
     r'repair\w*|broken|fixing|renov\w*|temporary|temporarily)\b'
     r'|(?:辞职|搬家|确诊|过敏|禁止|关闭|停用|放弃|改用|换成|不再|领养|去世|维修|出差|休假|暂时)',
@@ -810,9 +810,9 @@ def build_cluster_classification_messages(
         'multi-day trip/retreat). One-off static past anecdotes, single completed outings, or '
         'photo-sharing descriptions MUST be classified as "Ongoing_Routine", NEVER "Bounded_Temporary".\n'
         '  * "Permanent_Shift": concrete lasting life transition, medical/allergy diagnosis, '
-        'building rule ban, venue/church closure, permanent switch/abandonment of an old habit '
-        '("stopped X", "gave up X", "instead of X from now on", "signed on for an ongoing band gig"), '
-        'moving apartments/cities, pet adoption or pet death, or starting a demanding job/internship. '
+        'building rule ban, closure of a long-used venue or organization, permanent switch/abandonment of an old habit '
+        '("stopped X", "gave up X", "instead of X from now on", "committed to an ongoing recurring engagement"), '
+        'moving apartments/cities, household change such as gaining or losing a family member or pet, or starting a demanding job/internship. '
         'Do NOT label vague project setbacks, emotional remarks, or third-party stories as Permanent_Shift.\n'
         '  * "Ongoing_Routine": open-ended everyday habit, hobby, preference, static anecdote, '
         'photo description, or gradual interest.\n'

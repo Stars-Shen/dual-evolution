@@ -1,0 +1,375 @@
+{
+  "tp": 12,
+  "fp": 0,
+  "fn": 30,
+  "precision": 1.0,
+  "recall": 0.2857142857142857,
+  "action_f1": 0.4444444444444445,
+  "per_case": [
+    {
+      "evo_id": "conv-41_causal_shift_01",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-41_causal_shift_02",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [
+        "REVISE",
+        "STAGED"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-41_ripple_01",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-41_ripple_02",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-47_causal_shift_01",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-47_causal_shift_02",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-47_ripple_01",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-47_ripple_02",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "evo_type": "causal_shift",
+      "gold": [
+        "ARCHIVE",
+        "REVISE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_02",
+      "evo_type": "gradual_drift",
+      "gold": [
+        "REVISE",
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_01",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-48_emotional_noise_02",
+      "evo_type": "emotional_noise",
+      "gold": [
+        "STAGED"
+      ],
+      "predicted": [
+        "STAGED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "evo_type": "bounded_temporary",
+      "gold": [
+        "SCOPED"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "evo_type": "implicit_ripple",
+      "gold": [
+        "RIPPLE_UPDATE"
+      ],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    }
+  ]
+}
