@@ -1,0 +1,32 @@
+{
+  "nemori": {
+    "model": "Qwen3-8B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    You are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.\n\n    # CONTEXT:\n    You have access to memories from two speakers in a conversation. These memories contain\n    timestamped information that may be relevant to answering the question.\n\n    # INSTRUCTIONS:\n    1. Carefully analyze all provided memories from both speakers\n    2. Pay special attention to the timestamps to determine the answer\n    3. If the question asks about a specific event or fact, look for direct evidence in the memories\n    4. If the memories contain contradictory information, prioritize the most recent memory\n    5. If there is a question about time references (like \"last year\", \"two months ago\", etc.),\n       calculate the actual date based on the memory timestamp. For example, if a memory from\n       4 May 2022 mentions \"went to India last year,\" then the trip occurred in 2021.\n    6. Always convert relative time references to specific dates, months, or years. For example,\n       convert \"last year\" to \"2022\" or \"two months ago\" to \"March 2023\" based on the memory\n       timestamp. Ignore the reference while answering the question.\n    7. Focus only on the content of the memories from both speakers. Do not confuse character\n       names mentioned in memories with the actual users who created those memories.\n    8. The answer should be less than 5-6 words.\n\n    # APPROACH (Think step by step):\n    1. First, examine all memories that contain information related to the question\n    2. Examine the timestamps and content of these memories carefully\n    3. Look for explicit mentions of dates, times, locations, or events that answer the question\n    4. If the answer requires calculation (e.g., converting relative time references), show your work\n    5. Formulate a precise, concise answer based solely on the evidence in the memories\n    6. Double-check that your answer directly addresses the question asked\n    7. Ensure your final answer is specific and avoids vague time references\n\n    Episodic Memories:\n\n    Semantic Memories:\n\n    Question: {question}\n\n    Answer:\n    "
+      }
+    ],
+    "temperature": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "timem": {
+    "model": "Qwen3-8B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "You are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.\n\n# CONTEXT:\nYou have access to memories from two speakers in a conversation. These memories contain\ntimestamped information that may be relevant to answering the question.\n\n# INSTRUCTIONS:\n1. Carefully analyze all provided memories from both speakers\n2. Pay special attention to the timestamps to determine the answer\n3. If the question asks about a specific event or fact, look for direct evidence in the memories\n4. If the memories contain contradictory information, prioritize the most recent memory\n5. If there is a question about time references (like \"last year\", \"two months ago\", etc.),\n   calculate the actual date based on the memory timestamp. For example, if a memory from\n   4 May 2022 mentions \"went to India last year,\" then the trip occurred in 2021.\n6. Always convert relative time references to specific dates, months, or years. For example,\n   convert \"last year\" to \"2022\" or \"two months ago\" to \"March 2023\" based on the memory\n   timestamp. Ignore the reference while answering the question.\n7. Focus only on the content of the memories from both speakers. Do not confuse character\n   names mentioned in memories with the actual users who created those memories.\n8. The answer should be less than 5-6 words.\n\n# APPROACH (Think step by step):\n1. First, examine all memories that contain information related to the question\n2. Examine the timestamps and content of these memories carefully\n3. Look for explicit mentions of dates, times, locations, or events that answer the question\n4. If the answer requires calculation (e.g., converting relative time references), show your work\n5. Formulate a precise, concise answer based solely on the evidence in the memories\n6. Double-check that your answer directly addresses the question asked\n7. Ensure your final answer is specific and avoids vague time references\n\nRelevant Memories:\n\n\nQuestion: {question}\n\nAnswer:\n"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2048,
+    "top_p": 1.0,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

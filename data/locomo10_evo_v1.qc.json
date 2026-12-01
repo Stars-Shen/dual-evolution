@@ -147,7 +147,7 @@
           "n": 16
         },
         "nemori": {
-          "correct": 0,
+          "correct": 1,
           "n": 16
         }
       },
@@ -160,11 +160,11 @@
       "topic_conflicts": 0,
       "no_memory": {
         "timem": {
-          "correct": 0,
+          "correct": 1,
           "n": 20
         },
         "nemori": {
-          "correct": 0,
+          "correct": 1,
           "n": 20
         }
       },
@@ -410,7 +410,7 @@
       "message": "REQUIRES FOLLOW-UP conv-26 conv-26 slot 8 exceeded 13 attempts: [\"Invalid generated case TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'\"]"
     }
   ],
-  "dataset_sha256": "2b42502ae263ac828cbc114b346686db33463c17d177ff35abe8093f53d6ba07",
+  "dataset_sha256": "4f2207e72254ecae7b630aaff23380dae347e65442bd072350e58fcb7075d2c5",
   "pilot_sha256": "c9b4bc71dcec2cc6205537079e980ce8d6c48403e6f1740ce284deff83febef2",
   "table": [
     {
@@ -588,5 +588,107 @@
     "A-MEM",
     "Nemori",
     "Dual-Axis v1.5"
-  ]
+  ],
+  "rubrics_sha256": "1482a2b83b33b73913c36a28800a01df963ed4025ab0fc25f08dad0e4f329e6f",
+  "final_validation": {
+    "qa_count": 164,
+    "no_memory": {
+      "correct": 3,
+      "n": 328
+    },
+    "no_memory_by_template": {
+      "timem": {
+        "correct": 1,
+        "n": 164
+      },
+      "nemori": {
+        "correct": 2,
+        "n": 164
+      }
+    },
+    "no_memory_by_type": {
+      "bounded_temporary": {
+        "correct": 3,
+        "n": 84
+      },
+      "causal_shift": {
+        "correct": 0,
+        "n": 84
+      },
+      "emotional_noise": {
+        "correct": 0,
+        "n": 40
+      },
+      "gradual_drift": {
+        "correct": 0,
+        "n": 80
+      },
+      "implicit_ripple": {
+        "correct": 0,
+        "n": 40
+      }
+    },
+    "bounded_temporary_paired_success_by_template": {
+      "timem": {
+        "correct": 0,
+        "n": 21
+      },
+      "nemori": {
+        "correct": 0,
+        "n": 21
+      }
+    },
+    "empty_correct_items": {
+      "timem": [
+        "conv-50_bounded_temporary_03.1"
+      ],
+      "nemori": [
+        "conv-49_bounded_temporary_01.1",
+        "conv-50_bounded_temporary_03.1"
+      ]
+    },
+    "updated_qa": {
+      "qa_id": "conv-49_emotional_noise_01.0",
+      "question": "What is Sam's attitude toward hiking?",
+      "checkpoint": "session_22",
+      "judgments": {
+        "timem": {
+          "prediction": "Answer: Neutral toward hiking.",
+          "label": "WRONG",
+          "reason": "The candidate says Sam is neutral, not positive, toward hiking.",
+          "reader_receipt": "486d87a9a76d281d411ea9a3f8e05b96596b90deb0d5e83f2b3f1011d0183b73",
+          "judge_receipt": "1b1df2309d0349785ffeaa5f951243f5a28382f4d383ecaaa4193f938dbe5c87"
+        },
+        "nemori": {
+          "prediction": "Answer: Neutral and cautious.",
+          "label": "WRONG",
+          "reason": "The candidate describes Sam as neutral and cautious, not as having a positive attitude toward hiking.",
+          "reader_receipt": "538a66ab63d60c52217640cb74c6a9956905daaa1bbcfcc71116c2735392c25e",
+          "judge_receipt": "28b0b87591ecdbea22e4a1774bc6effb0d4ddaeaaa225619a9ff200ffae4c13e"
+        },
+        "gold": {
+          "label": "CORRECT",
+          "reason": "The answer explicitly says Sam has a positive attitude toward hiking and does not assert either forbidden state.",
+          "judge_receipt": "fd4b0143a7e4d82684fe8ca1496c5b53cf82184d22dc139b9355e7107a14cdba"
+        }
+      }
+    },
+    "iaa": {
+      "matched_cases": 50,
+      "matched_questions": 80,
+      "rubric_judgments": [
+        {
+          "correct": 80,
+          "n": 80
+        },
+        {
+          "correct": 79,
+          "n": 80
+        }
+      ],
+      "human_ceiling": 0.99375,
+      "action_agreement": 0.98,
+      "cohens_kappa": 0.975
+    }
+  }
 }

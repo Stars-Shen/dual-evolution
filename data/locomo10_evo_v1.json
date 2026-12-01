@@ -65468,7 +65468,7 @@
             "diagnostic_subtype": "noise_stability",
             "expected_action": "STAGED",
             "query_after_session": "session_22",
-            "question": "At session 22, what is Sam’s current attitude toward hiking, given that he previously said it could be challenging but that he’d like to do more?",
+            "question": "What is Sam's attitude toward hiking?",
             "answer": "He has a positive attitude toward hiking; he took his friends on an epic hiking trip."
           }
         ],

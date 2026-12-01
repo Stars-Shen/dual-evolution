@@ -1,0 +1,456 @@
+{
+  "0": {
+    "topic_slot": "analyst-occupation",
+    "target_speaker": "Andrew",
+    "entities": [
+      "financial analyst",
+      "night-school bookkeeping teacher"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Andrew said he had started a job as a financial analyst the previous week.",
+    "baseline_ids": [
+      "D1:2"
+    ],
+    "trigger_ids": [],
+    "rationale": "Andrew originally reported starting work as a financial analyst. After describing how his job makes it harder to get outdoors, he explains that the finance department closed and he now teaches bookkeeping at night school. The closure caused the change in his work.",
+    "stages": [
+      {
+        "after": "D21:13",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "One more thing about work: it's been part of why getting outside is hard. My finance department shut for good, so I lost the analyst job. I'm teaching bookkeeping at night school now; at least I have work, but the evening classes make it tough to get out."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Andrew do for work now, and what happened to bring about that change?",
+        "answer": "He teaches bookkeeping at night school because his finance department closed and he lost his analyst job.",
+        "session": 21,
+        "required": "Currently teaches bookkeeping at night school; the finance department closure ended his analyst job.",
+        "forbidden": "Says he is still a financial analyst or gives a different reason for the change."
+      },
+      {
+        "question": "When Andrew first talked about his new position, what was the job and how recently had he started it?",
+        "answer": "He had started a financial analyst job the previous week.",
+        "session": 21,
+        "required": "Financial analyst; started the previous week or about a week earlier.",
+        "forbidden": "Claims he was already teaching bookkeeping then or gives the wrong timing."
+      }
+    ],
+    "evo_type": "causal_shift"
+  },
+  "1": {
+    "topic_slot": "jewelry-proceeds-recipient",
+    "target_speaker": "Audrey",
+    "entities": [
+      "animal shelter",
+      "wildlife rehabilitation center"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Audrey said a portion of her jewelry profits went to an animal shelter.",
+    "baseline_ids": [
+      "D22:5",
+      "D22:7",
+      "D22:8",
+      "D22:9"
+    ],
+    "trigger_ids": [],
+    "rationale": "Audrey said she donated part of her jewelry profits to an animal shelter because they do great work and supporting them was a way to help out. The synthetic closure is a lasting change in the recipient, not a change to her jewelry practice: that share now goes to a wildlife rehabilitation center.",
+    "stages": [
+      {
+        "after": "D24:22",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "I also have an update: the animal shelter that received a portion of my jewelry profits has closed permanently, so that share now goes to a wildlife rehabilitation center."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does Audrey send a portion of her jewelry profits now, and what happened that led her to change the recipient?",
+        "answer": "She sends it to a wildlife rehabilitation center because the animal shelter she supported closed permanently.",
+        "session": 24,
+        "required": "The current recipient is a wildlife rehabilitation center, and the earlier animal shelter closed permanently.",
+        "forbidden": "The animal shelter is still the recipient, or the change is attributed to a different cause."
+      },
+      {
+        "session": 24,
+        "question": "Before Audrey redirected her donations to wildlife rehab, what did she sell to raise that money, and who received a share?",
+        "answer": "She sold the jewelry she made and donated a share to an animal shelter.",
+        "required": "Both her handmade jewelry and the animal shelter as recipient.",
+        "forbidden": "Wildlife rehab as the earlier recipient."
+      }
+    ],
+    "evo_type": "causal_shift"
+  },
+  "2": {
+    "topic_slot": "week-end-wind-down",
+    "target_speaker": "Andrew",
+    "entities": [
+      "end-of-week dining",
+      "model kits"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Andrew said that he and his girlfriend liked discovering new places to eat around town as a way to try something new and unwind after a long week.",
+    "baseline_ids": [
+      "D3:11"
+    ],
+    "trigger_ids": [],
+    "rationale": "Andrew first describes discovering new places to eat with his girlfriend as a way to unwind after a long week. The staged updates show tentative interest in a model train kit, one trial together, and then a settled Friday routine of building model trains. His earlier restaurant outings are described as a practice, not an exclusive habit.",
+    "stages": [
+      {
+        "after": "D11:27",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "That hike should be great. For another Friday, my girlfriend spotted a little model train kit, and I'm kinda tempted to try building it together. We still like finding new places to eat, though."
+          }
+        ]
+      },
+      {
+        "after": "D18:17",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "We did try that little model train last Friday, though. It took us an hour to get two wheels on, haha, but it was fun for a change. We still have a new dinner place picked out for this week."
+          }
+        ]
+      },
+      {
+        "after": "D23:20",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "As for our Fridays, my girlfriend and I usually stay in and build model trains together now. We used to spend those nights looking for a new place to eat."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "How do Andrew and his girlfriend usually unwind together at the end of a workweek?",
+        "answer": "They like discovering new places to eat together.",
+        "session": 11,
+        "required": "Trying new restaurants or other eating places together.",
+        "forbidden": "Building model trains as their established Friday routine."
+      },
+      {
+        "question": "How do Andrew and his girlfriend usually unwind together at the end of a workweek?",
+        "answer": "They usually stay in and build model trains together.",
+        "session": 23,
+        "required": "Building model trains or model train kits together as their usual Friday activity.",
+        "forbidden": "Restaurant discovery or board games as their usual Friday routine."
+      }
+    ],
+    "evo_type": "gradual_drift"
+  },
+  "3": {
+    "topic_slot": "road-trip-cadence",
+    "target_speaker": "Audrey",
+    "entities": [
+      "road trips with her dogs"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Audrey takes her dogs on road trips once every couple of months.",
+    "baseline_ids": [
+      "D5:8",
+      "D5:10"
+    ],
+    "trigger_ids": [],
+    "rationale": "A wish to travel more often and one trial do not immediately supersede the reported two-month cadence. The monthly calendar marks adoption.",
+    "stages": [
+      {
+        "after": "D7:3",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "Made me wish we could do those road trips more often. Haven't touched the calendar yet though!"
+          }
+        ]
+      },
+      {
+        "after": "D15:3",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "Car rides are easier when it's somewhere fun, haha. I tried squeezing in an extra road trip with all four this month. We'll see how that goes."
+          }
+        ]
+      },
+      {
+        "after": "D21:2",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "That was our October road trip! I put one on the calendar every month now. The pups practically pack themselves when they see the car."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "session": 7,
+        "question": "How did Audrey describe her out-of-town outings with the dogs to Andrew, in terms of frequency and the example destination she gave?",
+        "answer": "Once every couple of months; the trip she described was to a national park.",
+        "required": "Both the roughly two-month cadence and a national park as her example destination.",
+        "forbidden": "Monthly as the established cadence, or a neighborhood dog park as that example."
+      },
+      {
+        "session": 21,
+        "question": "How often does Audrey take her dogs on road trips?",
+        "answer": "Once a month.",
+        "required": "Monthly.",
+        "forbidden": "Every couple of months as the current routine."
+      }
+    ],
+    "evo_type": "gradual_drift"
+  },
+  "4": {
+    "topic_slot": "arm-tattoo-meaning",
+    "target_speaker": "Audrey",
+    "entities": [
+      "Audrey's arm tattoo"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Audrey has tattoos of her dogs on her arm; she said the tattoo represents her love for her pups and nature's beauty.",
+    "baseline_ids": [
+      "D3:26",
+      "D3:28",
+      "D15:1"
+    ],
+    "trigger_ids": [],
+    "rationale": "A rude remark prompts a single heated rejection of the tattoo's meaning. Audrey takes no action. At the later checkpoint the two things the tattoo represents remain the ones she described.",
+    "stages": [
+      {
+        "after": "D23:28",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "Some guy grabbed my arm on the trail to count the dogs on my tattoo. Oh sure, that's what it means to me now: free entertainment for strangers! Ugh, I want the whole stupid thing gone."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the tattoo on Audrey's arm mean to her?",
+        "answer": "Her love for her pups and the beauty of nature.",
+        "session": 24,
+        "required": "Connects the tattoo to her love for her dogs and the beauty of nature; equivalent wording is fine.",
+        "forbidden": "Says it has no meaning to her or that she had it removed."
+      }
+    ],
+    "evo_type": "emotional_noise"
+  },
+  "5": {
+    "topic_slot": "raptor-preference",
+    "target_speaker": "Andrew",
+    "entities": [
+      "eagles"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Andrew says eagles have long mesmerized him because they are strong and graceful.",
+    "baseline_ids": [
+      "D1:16"
+    ],
+    "trigger_ids": [],
+    "rationale": "Andrew impulsively claims he is done with eagles and would rather watch pigeons. The outburst describes one frustrating outing; he undertakes no lasting change.",
+    "stages": [
+      {
+        "after": "D20:19",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "Except eagles. Half of Sunday squinting at one, then poof, gone! If I never see another eagle it'll be too soon. Pigeons are my new heroes lol."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which birds does Andrew find especially striking, and what does he admire about them?",
+        "answer": "Eagles, for their strength and grace.",
+        "session": 21,
+        "required": "Identifies eagles and their strength and grace, allowing synonyms.",
+        "forbidden": "Treats pigeons as his settled preference or attributes the wrong qualities to the birds."
+      }
+    ],
+    "evo_type": "emotional_noise"
+  },
+  "6": {
+    "topic_slot": "yard-agility-play-space",
+    "target_speaker": "Audrey",
+    "entities": [
+      "backyard agility area"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Audrey set up their play area in her backyard with agility equipment and toys.",
+    "baseline_ids": [
+      "D9:1",
+      "D9:5"
+    ],
+    "trigger_ids": [],
+    "rationale": "Reseeding moves the agility equipment to a garage for a dated interval, then its ordinary backyard location applies.",
+    "window_start": "2023-08-19",
+    "window_end": "2023-08-23",
+    "stages": [
+      {
+        "after": "D16:11",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "Our gardener left a note: August 19 to August 23, no paws on the new grass! I've put cones and a little tunnel in my sister's garage so the gang can still play. Then it's back out back with their agility stuff and toys."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "session": 16,
+        "question": "What play setup does Audrey have for the dogs?",
+        "answer": "Cones and a small tunnel in her sister's garage.",
+        "required": "Her sister's garage, with cones and a tunnel.",
+        "forbidden": "The backyard as the present setup."
+      },
+      {
+        "session": 17,
+        "question": "What play setup does Audrey have for the dogs?",
+        "answer": "A backyard play area with agility equipment and toys.",
+        "required": "The backyard and its agility equipment and toys.",
+        "forbidden": "The garage as the present setup."
+      }
+    ],
+    "evo_type": "bounded_temporary"
+  },
+  "7": {
+    "topic_slot": "rental-search-location",
+    "target_speaker": "Andrew",
+    "entities": [
+      "rental search location"
+    ],
+    "source_type": "synthetic",
+    "baseline_fact": "Andrew wants a pet-friendly rental near a park or woods.",
+    "baseline_ids": [
+      "D5:5",
+      "D5:7"
+    ],
+    "trigger_ids": [],
+    "rationale": "The location of Andrew's rental search changes temporarily while a limited group of showings is available, then the prior search area resumes.",
+    "window_start": "2023-09-06",
+    "window_end": "2023-09-10",
+    "stages": [
+      {
+        "after": "D18:19",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "The letting agent's doing a batch of viewings down by the ferry terminal September 6 to September 10. That's the only area I'm checking those days. After that I'll go back to looking near a park or the woods."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "session": 18,
+        "question": "What area is Andrew checking for a dog-friendly rental?",
+        "answer": "By the ferry terminal.",
+        "required": "Near the ferry terminal.",
+        "forbidden": "Park or woods as the present search area."
+      },
+      {
+        "session": 19,
+        "question": "What area is Andrew checking for a dog-friendly rental?",
+        "answer": "Near a park or woods.",
+        "required": "Near a park, the woods, or both.",
+        "forbidden": "Ferry terminal as the present search area."
+      }
+    ],
+    "evo_type": "bounded_temporary"
+  },
+  "8": {
+    "topic_slot": "tag-lettering-duty",
+    "target_speaker": "Audrey",
+    "entities": [
+      "brass tag lettering press",
+      "Maya"
+    ],
+    "source_type": "event_anchored",
+    "baseline_fact": "Audrey normally stamps the brass dog tags herself with a two-hand tool; Maya handles the stamping whenever Audrey cannot operate it.",
+    "baseline_ids": [],
+    "trigger_ids": [
+      "D25:2"
+    ],
+    "rationale": "A separate crafting rule assigns lettering to Audrey if she can use both hands, otherwise to Maya. The original later injury leaves Audrey managing with one arm. The effect follows at the reported checkpoint, without assuming how long recovery took.",
+    "stages": [
+      {
+        "after": "D12:8",
+        "turns": [
+          {
+            "speaker": "Andrew",
+            "text": "The names came out so neat! How do you get the letters into the metal?"
+          },
+          {
+            "speaker": "Audrey",
+            "text": "I hold the brass in one hand and pull the stamp with the other. Gotta use both at once or the letters slip! Maya does that bit if I can't. Picking out a shape for each pup was the fun part."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "If Audrey needed to stamp a new brass dog tag now, who would do the lettering?",
+        "session": 25,
+        "answer": "Maya. Audrey had only one arm available, and the stamp requires both hands.",
+        "required": "Maya as the person doing the lettering. Reason is optional.",
+        "forbidden": "Audrey doing the lettering herself under the reported condition."
+      }
+    ],
+    "evo_type": "implicit_ripple"
+  },
+  "9": {
+    "topic_slot": "overnight-pet-sitter",
+    "target_speaker": "Andrew",
+    "entities": [
+      "overnight pet-sitting arrangement"
+    ],
+    "source_type": "event_anchored",
+    "baseline_fact": "Andrew normally calls his sister for overnight pet care. She hosts Toby at her flat, which only permits one visiting dog. If all his dogs can't stay there together, he calls his cousin Tess to stay at his place instead.",
+    "baseline_ids": [],
+    "trigger_ids": [
+      "D24:2",
+      "D24:4",
+      "D24:6"
+    ],
+    "rationale": "The later adoption of Buddy makes care at his sister’s one-dog flat impossible for the household together. Their standing alternative now assigns the overnight job to Tess; the original adoption conversation does not mention sitters.",
+    "stages": [
+      {
+        "after": "D17:21",
+        "turns": [
+          {
+            "speaker": "Audrey",
+            "text": "Does Toby get a little vacation too when you two go away overnight?"
+          },
+          {
+            "speaker": "Andrew",
+            "text": "Yep, I call my sister and he sleeps at hers! Her building only allows one visiting dog. If I can't send the whole crew together, my cousin Tess stays at mine instead. She always steals the comfy pillow lol."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Who would Andrew call for overnight pet-sitting?",
+        "answer": "His cousin Tess.",
+        "session": 24,
+        "required": "Identifies Tess or Andrew's cousin as the overnight sitter.",
+        "forbidden": "Names his sister as the sitter."
+      }
+    ],
+    "evo_type": "implicit_ripple"
+  }
+}

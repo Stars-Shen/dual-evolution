@@ -73,3 +73,10 @@ results/dual-axis-v13-ablations/*
 !results/dual-axis-v13-ablations/ablation_summary.md
 !results/dual-axis-v13-ablations/ablation_summary.json
 !results/dual-axis-v13-ablations/ablation_table.tex
+
+# Evolution benchmark construction: private request receipts, pilot outputs and scratch data
+/benchmark_builder/cache/
+/benchmark_builder/pilot/
+/benchmark_builder/logs/
+/benchmark_builder/tmp/
+/benchmark_builder/human_eval/naturalness_blind_50_key.json
