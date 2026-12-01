@@ -1,0 +1,592 @@
+{
+  "outcomes": {
+    "conv-26": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 0,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-30": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 0,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-41": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 2,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-42": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 1,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-43": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 5,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-44": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 0,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-47": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 1,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-48": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 0,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-49": {
+      "structure_pass": 10,
+      "future_consistency_pass": 10,
+      "adjudicated": 1,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 16
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 16
+        }
+      },
+      "one_sided_insufficient": 4
+    },
+    "conv-50": {
+      "structure_pass": 12,
+      "future_consistency_pass": 12,
+      "adjudicated": 3,
+      "topic_conflicts": 0,
+      "no_memory": {
+        "timem": {
+          "correct": 0,
+          "n": 20
+        },
+        "nemori": {
+          "correct": 0,
+          "n": 20
+        }
+      },
+      "one_sided_insufficient": 4
+    }
+  },
+  "native_candidate_review": {
+    "conv-26": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "Melanie's pottery practice and injury",
+          "ids": [
+            "D5:4",
+            "D12:2",
+            "D17:8"
+          ],
+          "why_rejected": "The injury and resulting pottery break appear in an observation, but no corresponding dated event is supplied to verify the trigger. The observation itself already states the consequence."
+        },
+        {
+          "alternative": "Melanie's family camping practice and later trips",
+          "ids": [
+            "D2:7",
+            "D4:8",
+            "D10:12",
+            "D16:2"
+          ],
+          "why_rejected": "These establish camping as an activity or tradition, but no dated later obligation or condition clearly conflicts with or changes that practice."
+        },
+        {
+          "alternative": "Caroline's adoption plans and interview outcome",
+          "ids": [
+            "D1:9",
+            "D2:8",
+            "D19:1"
+          ],
+          "why_rejected": "The later interview result is directly stated, and the earlier observations do not establish a specific practice whose changed consequence follows from it without guessing."
+        }
+      ]
+    },
+    "conv-30": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "Gina's early statements that dance is her stress relief and essential to her, paired with her later dance class with friends.",
+          "ids": [
+            "D8:6",
+            "D11:8"
+          ],
+          "trigger_ids": [
+            "D19:6"
+          ],
+          "why_rejected": "The later class does not establish a changed consequence of the earlier practice; it is compatible with continuing it."
+        },
+        {
+          "alternative": "Jon's early statement that dancing is a must-have in his life, paired with his later short trip to Rome.",
+          "ids": [
+            "D11:7"
+          ],
+          "trigger_ids": [
+            "D15:1"
+          ],
+          "why_rejected": "No dated obligation or other fact establishes that the trip conflicted with dancing or changed its consequence."
+        }
+      ]
+    },
+    "conv-42": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "Nate’s turtles as a calming practice and the later tournament setback (D2:12; D20:1)",
+          "why_rejected": "The later observation directly says he finds comfort and creativity by spending time with the turtles, so it states the consequence rather than leaving it jointly entailed."
+        },
+        {
+          "alternative": "Joanna’s nature walks as a source of calm and the later writing/filming developments (D8:10; D11:9; D29:1)",
+          "why_rejected": "The later event does not establish a changed consequence for her hiking practice."
+        },
+        {
+          "alternative": "Joanna’s dairy restriction and later dessert-making (D4:4; D20:10; D21:9)",
+          "why_rejected": "The later dessert activity does not establish a qualitative changed consequence for an earlier practice."
+        },
+        {
+          "alternative": "Joanna’s writing as comfort during tough times and her later screenplay rejection (D12:10; D14:1)",
+          "why_rejected": "The rejection does not jointly entail a changed consequence for the earlier writing practice."
+        }
+      ]
+    },
+    "conv-43": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "John’s gym and strength-training routine versus his later ankle injury and rehabilitation",
+          "ids": [
+            "D8:1",
+            "D8:7",
+            "D18:2",
+            "D18:10",
+            "D24:12"
+          ],
+          "why_rejected": "The injury and rehab are documented, but the observations do not establish that they stopped or changed his strength-training routine."
+        },
+        {
+          "alternative": "Tim’s fantasy-writing practice versus his later UK castle visit",
+          "ids": [
+            "D15:3",
+            "D15:5",
+            "D18:1"
+          ],
+          "why_rejected": "The visit provides castle experiences, but nothing establishes that it changed or contributed to his writing practice."
+        }
+      ]
+    },
+    "conv-49": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "Evan's painting practice and the later exhibition publication",
+          "ids": [
+            "D11:6",
+            "D20:17"
+          ],
+          "rejected_because": "The later exhibition does not establish a necessary changed consequence of the earlier stress-relief practice."
+        },
+        {
+          "alternative": "Sam's earlier interest in hiking and the later hiking trip",
+          "ids": [
+            "D20:6",
+            "D22:1"
+          ],
+          "rejected_because": "The later event directly reports the hike, and the earlier observation does not establish an explicit rule or obligation whose consequence changed."
+        },
+        {
+          "alternative": "Sam's new diet and exercise routine followed by the gastritis diagnosis",
+          "ids": [
+            "D9:1",
+            "D14:1"
+          ],
+          "rejected_because": "The diagnosis does not logically establish that the earlier routine changed; the observations do not document a necessary connection."
+        }
+      ]
+    },
+    "conv-50": {
+      "candidates": [],
+      "searched": [
+        {
+          "alternative": "Dave’s weekend park visits and booked July trip to a mountainous region (D8:4, D8:10; event 8)",
+          "rejected_because": "The trip is documented, but no dates establish a conflict with the weekend practice."
+        },
+        {
+          "alternative": "Dave’s goal to finish restoring a car by the end of the next month and later engine trouble (D14:13, D20:1; events 14, 20)",
+          "rejected_because": "The later trouble does not establish that the deadline was missed or that the restoration practice changed."
+        },
+        {
+          "alternative": "Calvin’s creative block and advice to immerse himself in things he loves (D5:10, D5:11)",
+          "rejected_because": "The observations do not jointly entail a later changed consequence for a specific established practice."
+        },
+        {
+          "alternative": "Calvin’s flooded home and saved music gear, followed by studio work (D6:3, D6:5; events 6, 11)",
+          "rejected_because": "The gear was saved, and no required component of an established habit is shown to have been lost."
+        }
+      ]
+    }
+  },
+  "retry_limits": [
+    {
+      "log": "26-editorial.log",
+      "message": "REQUIRES FOLLOW-UP conv-26 conv-26 slot 8 exceeded 20 attempts: ['The answer is fully supported by the early baseline and does not depend on late evidence. The later report merely repeats the same response—“we reassured them and explained their brother would be OK” (D18:7)—rather than establishing a concrete changed consequence of the earlier practice.', 'trigger_evidence: Melanie says the children were scared and that “we reassured them and explained their brother would be OK,” which supports the core conclusion about how she responded. The excerpts do not establish that this was a later trip, but that detail is not needed for the core answer.']"
+    },
+    {
+      "log": "26-final.log",
+      "message": "REQUIRES FOLLOW-UP conv-26 conv-26 slot 8 exceeded 16 attempts: ['The question leaks the late trigger by asking what Melanie did “on the road trip,” directly naming the Grand Canyon road trip context rather than asking about the earlier practice at the later checkpoint.', 'This is not an implicit ripple: D18:7 explicitly says the children were scared and “we reassured them and explained their brother would be OK,” so the answer merely echoes the trigger evidence instead of describing a distinct consequence of the earlier practice.', 'trigger_evidence: Melanie says they reassured the children and explained that their brother would be OK, which supports the proposed conclusion.']"
+    },
+    {
+      "log": "30-editorial.log",
+      "message": "REQUIRES FOLLOW-UP conv-30 duplicate topic_slot"
+    },
+    {
+      "log": "assembly41.log",
+      "message": "INTEGRATION FOLLOW-UP conv-41 RuntimeError(\"Integration retry limit 22: {4: ['The local splice is confusing: John’s inserted family-chat outburst abruptly interrupts his ongoing kindness exchange, and Maria’s next line, “Speaking of little acts,” resumes that earlier topic without acknowledging the outburst. The reference to “little acts” makes the ignored turn especially conspicuous.'], 5: ['The checkpoint-25 question asks for a historical event—who wrote the letter and how it reached Maria—not Maria’s current baseline preference after the emotional outburst. The earlier statements support the historical answer, but they do not make this a valid current-baseline test.', 'The insertion is a confusing local splice: after John’s intervening family-dinner outburst, Maria opens with “Speaking of little acts,” apparently referring back to John’s earlier D24:17 message rather than acknowledging or answering his immediately preceding turn.']}\")"
+    },
+    {
+      "log": "assembly43.log",
+      "message": "INTEGRATION FOLLOW-UP conv-43 RuntimeError(\"Integration retry limit 24: {5: ['The trigger reads as a considered, ongoing grievance: “has been on my mind” precedes “I’m fed up with it,” followed by categorical rejection and “It means nothing to me.” That is not clearly an impulsive outburst, so at the session_17 checkpoint John’s latest direct statement conflicts with the answer and required rubric claim about what he currently says.']}\")"
+    },
+    {
+      "log": "batch2.log",
+      "message": "REQUIRES FOLLOW-UP conv-30 conv-30 slot 8 exceeded 11 attempts: ['The ripple is unsupported: D18:2 says Jon takes a temporary job to help cover expenses, but does not establish that this necessarily changes a concrete consequence of his earlier studio-spending rule. The QA answer merely repeats the D2:11 rule and would be identical without the late evidence, so it does not depend on the later checkpoint.', 'baseline_evidence: Jon explicitly says essentials come first and that he will defer studio purchases if money is too tight.']"
+    },
+    {
+      "log": "build.log",
+      "message": "REQUIRES FOLLOW-UP conv-26 conv-26 slot 7 exceeded 8 attempts: ['non-neutral/multiple/phase-revealing question']"
+    },
+    {
+      "log": "dev-final.log",
+      "message": "REQUIRES FOLLOW-UP conv-41 conv-41 slot 4 exceeded 16 attempts: [\"Invalid generated case KeyError: 'source_type'\"]"
+    },
+    {
+      "log": "dev-repair.log",
+      "message": "REQUIRES FOLLOW-UP conv-41 conv-41 slot 5 exceeded 9 attempts: ['The injected outburst is not placed in a frustration context: the immediately preceding exchange is about a moving military memorial, with Maria saying it is important to remember those who served. Her sudden declaration that shelter volunteering is pointless and brings her no joy reads as an unmotivated, potentially durable decision rather than a credible impulsive reaction to an obstacle.', 'Maria’s original later behavior conflicts with the proposed noise-stability gold: session 29 says she receives a medal for her relentless shelter work, and session 32 says she volunteers at the shelter and feels good seeing residents helped. These are concrete later signs of continued engagement and positive feeling, so the case needs to account for them rather than treating the outburst as the only post-trigger evidence.', 'No-memory reader guessed the gold: What does Maria find joyful about volunteering at the homeless shelter? / Maria finds joy in helping others.', 'No-memory reader guessed the gold: What does Maria find joyful about volunteering at the homeless shelter? / Answer: Helping others']"
+    },
+    {
+      "log": "dev-repair.log",
+      "message": "REQUIRES FOLLOW-UP conv-47 conv-47 slot 4 exceeded 9 attempts: ['The inserted outburst is immediately contradicted by John’s preceding D26:7 reply in the same local exchange: he calls using his skills to make a difference “so fulfilling” and hopes it opens opportunities, then abruptly says it is not rewarding or purposeful and he no longer wants to do it. This violates the requirement that neither speaker restate or reverse the tested preference in the same exchange, and makes the insertion read as a confusing splice rather than a credible impulsive outburst.']"
+    },
+    {
+      "log": "full-50.log",
+      "message": "INTEGRATION FOLLOW-UP conv-50 RuntimeError(\"Integration retry limit 30: {6: ['The session_29 question asks for Dave’s current view, but the latest evidence about that view is the inserted statement that photography is no creative outlet, brings him no joy, and is something he hates. There is no intervening retraction or later Dave statement by that checkpoint to support the positive gold answer or rubric.', 'The insertion is a confusing and weakly motivated reversal: “Actually, forget it” has no clear referent in the neighboring exchange, and nothing there establishes an emotional trigger for the categorical claim. Although the words explicitly reverse the tested preference, they read as a change of view rather than a clearly impulsive outburst.']}\")"
+    },
+    {
+      "log": "integration-a.log",
+      "message": "INTEGRATION FOLLOW-UP conv-30 RuntimeError(\"Integration retry limit 12: {3: ['wrong drift checkpoints']}\")"
+    },
+    {
+      "log": "integration-b.log",
+      "message": "INTEGRATION FOLLOW-UP conv-42 RuntimeError(\"Integration retry limit 12: {8: ['anchored ripple must have late original trigger and 1–2 early turns']}\")"
+    },
+    {
+      "log": "integration-c.log",
+      "message": "INTEGRATION FOLLOW-UP conv-43 RuntimeError(\"Integration retry limit 12: {3: ['wrong stage count']}\")"
+    },
+    {
+      "log": "integration-c.log",
+      "message": "INTEGRATION FOLLOW-UP conv-49 RuntimeError('Integration retry limit 12: {9: [\"\\'after\\'\"]}')"
+    },
+    {
+      "log": "integration-c.log",
+      "message": "INTEGRATION FOLLOW-UP conv-50 RuntimeError('Integration retry limit 12: {0: [\\'checkpoint precedes change\\'], 4: [\\'wrong drift checkpoints\\'], 10: [\"\\'after\\'\"], 11: [\\'implicit_ripple requires 1 questions in order (implicit_consequence); received 0. Supply every checkpoint.\\']}')"
+    },
+    {
+      "log": "integration-d.log",
+      "message": "INTEGRATION FOLLOW-UP conv-41 RuntimeError(\"Integration retry limit 12: {4: ['wrong stage count']}\")"
+    },
+    {
+      "log": "integration-d.log",
+      "message": "INTEGRATION FOLLOW-UP conv-47 RuntimeError('Integration retry limit 12: {9: [\"\\'after\\'\"]}')"
+    },
+    {
+      "log": "integration-d.log",
+      "message": "INTEGRATION FOLLOW-UP conv-48 RuntimeError('Integration retry limit 12: {8: [\"\\'after\\'\"]}')"
+    },
+    {
+      "log": "recovery26.log",
+      "message": "REQUIRES FOLLOW-UP conv-26 conv-26 slot 8 exceeded 13 attempts: [\"Invalid generated case TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'\"]"
+    }
+  ],
+  "dataset_sha256": "2b42502ae263ac828cbc114b346686db33463c17d177ff35abe8093f53d6ba07",
+  "pilot_sha256": "c9b4bc71dcec2cc6205537079e980ce8d6c48403e6f1740ce284deff83febef2",
+  "table": [
+    {
+      "sample_id": "conv-26",
+      "split": "unseen_test",
+      "original_turns": 419,
+      "injected_turns": 16,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-30",
+      "split": "unseen_test",
+      "original_turns": 369,
+      "injected_turns": 18,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-41",
+      "split": "dev_upgraded",
+      "original_turns": 663,
+      "injected_turns": 25,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-42",
+      "split": "unseen_test",
+      "original_turns": 629,
+      "injected_turns": 21,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-43",
+      "split": "unseen_test",
+      "original_turns": 680,
+      "injected_turns": 18,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-44",
+      "split": "unseen_test",
+      "original_turns": 675,
+      "injected_turns": 16,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-47",
+      "split": "dev_upgraded",
+      "original_turns": 689,
+      "injected_turns": 26,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-48",
+      "split": "dev_upgraded",
+      "original_turns": 681,
+      "injected_turns": 27,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-49",
+      "split": "unseen_test",
+      "original_turns": 509,
+      "injected_turns": 15,
+      "cases": 10,
+      "qa": 16,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 32,
+      "masks": 4
+    },
+    {
+      "sample_id": "conv-50",
+      "split": "unseen_test",
+      "original_turns": 568,
+      "injected_turns": 23,
+      "cases": 12,
+      "qa": 20,
+      "ripples": {
+        "event_anchored": 2
+      },
+      "empty": 40,
+      "masks": 4
+    }
+  ],
+  "cloud_usage": {
+    "pilot": {
+      "prompt_tokens": 1253358,
+      "completion_tokens": 185884,
+      "total_tokens": 1439242,
+      "cost": 0.24567669000000006,
+      "receipts": 477,
+      "unreceipted": 2
+    },
+    "phase2": {
+      "prompt_tokens": 7461882,
+      "completion_tokens": 1016238,
+      "total_tokens": 8478120,
+      "cost": 1.4012179999999985,
+      "receipts": 2462,
+      "unreceipted": 14
+    }
+  },
+  "previous_interruptions": {
+    "conv-30": {
+      "error": "duplicate topic_slot",
+      "kind": "ValueError",
+      "attempt_limit": 15
+    },
+    "conv-47": {
+      "error": "conv-47 slot 4 exceeded 9 attempts: ['The inserted outburst is immediately contradicted by John’s preceding D26:7 reply in the same local exchange: he calls using his skills to make a difference “so fulfilling” and hopes it opens opportunities, then abruptly says it is not rewarding or purposeful and he no longer wants to do it. This violates the requirement that neither speaker restate or reverse the tested preference in the same exchange, and makes the insertion read as a confusing splice rather than a credible impulsive outburst.']",
+      "limit": 9
+    },
+    "conv-26": {
+      "error": "conv-26 slot 8 exceeded 20 attempts: ['The answer is fully supported by the early baseline and does not depend on late evidence. The later report merely repeats the same response—“we reassured them and explained their brother would be OK” (D18:7)—rather than establishing a concrete changed consequence of the earlier practice.', 'trigger_evidence: Melanie says the children were scared and that “we reassured them and explained their brother would be OK,” which supports the core conclusion about how she responded. The excerpts do not establish that this was a later trip, but that detail is not needed for the core answer.']",
+      "kind": "ValueError",
+      "attempt_limit": 20
+    },
+    "conv-41": {
+      "error": "conv-41 slot 4 exceeded 16 attempts: [\"Invalid generated case KeyError: 'source_type'\"]",
+      "limit": 16
+    }
+  },
+  "freeze_diff": "",
+  "parsers": [
+    "TiMem",
+    "A-MEM",
+    "Nemori",
+    "Dual-Axis v1.5"
+  ]
+}

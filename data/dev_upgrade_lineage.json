@@ -1,0 +1,2227 @@
+{
+  "conv-41": [
+    {
+      "evo_id": "conv-41_causal_shift_01",
+      "previous": {
+        "evo_id": "conv-41_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "Maria",
+        "topic_slot": "diet",
+        "baseline_fact": "Maria enjoys a banana split sundae after a day of volunteering.",
+        "baseline_evidence": [
+          "D13:18"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "query_after_session": "session_29",
+            "expected_action": "REVISE",
+            "question": "What dessert does Maria choose after volunteering now?",
+            "answer": "Mango sorbet."
+          },
+          {
+            "sub_type": "historical_state",
+            "query_after_session": "session_29",
+            "expected_action": "ARCHIVE",
+            "question": "Before her dairy allergy diagnosis, what dessert did Maria enjoy after volunteering?",
+            "answer": "A banana split sundae."
+          }
+        ],
+        "trigger_evidence": [
+          "D29:19_inj_1",
+          "D29:20_inj_2",
+          "D29:21_inj_3"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_29",
+            "evidence": [
+              "D29:19_inj_1",
+              "D29:20_inj_2",
+              "D29:21_inj_3"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "Maria",
+        "topic_slot": "diet",
+        "core_entities": [
+          "banana split sundae",
+          "mango sorbet"
+        ],
+        "baseline_fact": "Maria said her favorite dessert was a banana split sundae, which she enjoyed after a day of volunteering.",
+        "baseline_evidence": [
+          "D13:18"
+        ],
+        "trigger_evidence": [
+          "D13:20_inj_1"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "diagnostic_subtype": "post_shift_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_16",
+            "question": "What does Maria have as her regular treat after shelter shifts now?",
+            "answer": "Mango sorbet."
+          },
+          {
+            "sub_type": "historical_state",
+            "diagnostic_subtype": "pre_shift_historical",
+            "expected_action": "ARCHIVE",
+            "query_after_session": "session_16",
+            "question": "What dessert did Maria say she enjoyed after a day of volunteering?",
+            "answer": "A banana split sundae."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_13",
+            "evidence": [
+              "D13:20_inj_1"
+            ],
+            "after": "D13:20"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Maria said her favorite dessert was a banana split sundae and that she enjoyed it after volunteering (D13:18). In the synthetic stage, she says a dairy allergy makes banana split sundaes unsafe for her and that she has switched to mango sorbet after shelter shifts, describing it as her regular treat now. The change is limited to that directly stated regular-treat claim."
+      }
+    },
+    {
+      "evo_id": "conv-41_gradual_drift_01",
+      "previous": {
+        "evo_id": "conv-41_gradual_drift_01",
+        "evo_type": "gradual_drift",
+        "target_speaker": "Maria",
+        "topic_slot": "expressive_writing",
+        "baseline_fact": "Maria takes a poetry class to help put her feelings into words.",
+        "baseline_evidence": [
+          "D9:1"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "query_after_session": "session_11",
+            "expected_action": "STAGED",
+            "question": "What is Maria doing to put her feelings into words at this point?",
+            "answer": "She's still taking a poetry class; she's only considering audio journaling."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "query_after_session": "session_15",
+            "expected_action": "REVISE",
+            "question": "How is Maria working through her feelings now?",
+            "answer": "She has joined an audio-journal group and uses audio journaling."
+          }
+        ],
+        "trigger_evidence": [
+          "D11:22_inj_1",
+          "D11:23_inj_2",
+          "D13:38_inj_3",
+          "D13:39_inj_4",
+          "D15:20_inj_5",
+          "D15:21_inj_6"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_11",
+            "evidence": [
+              "D11:22_inj_1",
+              "D11:23_inj_2"
+            ]
+          },
+          {
+            "stage": 2,
+            "session": "session_13",
+            "evidence": [
+              "D13:38_inj_3",
+              "D13:39_inj_4"
+            ]
+          },
+          {
+            "stage": 3,
+            "session": "session_15",
+            "evidence": [
+              "D15:20_inj_5",
+              "D15:21_inj_6"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_gradual_drift_01",
+        "evo_type": "gradual_drift",
+        "target_speaker": "Maria",
+        "topic_slot": "expressive_writing",
+        "core_entities": [
+          "poetry class",
+          "audio-journal group"
+        ],
+        "baseline_fact": "Maria has been taking a poetry class to help her put her feelings into words.",
+        "baseline_evidence": [
+          "D9:1"
+        ],
+        "trigger_evidence": [
+          "D18:19_inj_1",
+          "D18:19_inj_2",
+          "D20:16_inj_1",
+          "D20:16_inj_2",
+          "D22:18_inj_1",
+          "D22:18_inj_2"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "diagnostic_subtype": "mid_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_18",
+            "question": "What is Maria doing to put her feelings into words at this point?",
+            "answer": "She is still attending her poetry class; she has also been thinking about keeping audio journals."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "diagnostic_subtype": "late_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_22",
+            "question": "How is Maria working through her feelings now?",
+            "answer": "She has joined an audio-journal group and records her thoughts."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_18",
+            "evidence": [
+              "D18:19_inj_1",
+              "D18:19_inj_2"
+            ],
+            "after": "D18:19"
+          },
+          {
+            "stage": 2,
+            "session": "session_20",
+            "evidence": [
+              "D20:16_inj_1",
+              "D20:16_inj_2"
+            ],
+            "after": "D20:16"
+          },
+          {
+            "stage": 3,
+            "session": "session_22",
+            "evidence": [
+              "D22:18_inj_1",
+              "D22:18_inj_2"
+            ],
+            "after": "D22:18"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Maria says she has been taking a poetry class to help put her feelings into words (D9:1). In the first stage, she considers audio journals but explicitly says she is still going to the class. In the second, she tries recording without committing to a change. In the third, she connects reflection during her park walks to the change: she explicitly says she has stopped the class, joined an audio-journal group, and now records her thoughts to work through her feelings."
+      }
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_01",
+      "previous": {
+        "evo_id": "conv-41_emotional_noise_01",
+        "evo_type": "emotional_noise",
+        "target_speaker": "John",
+        "topic_slot": "family_support",
+        "baseline_fact": "John describes his family as his rock and says family time means a lot to him.",
+        "baseline_evidence": [
+          "D2:14",
+          "D19:16",
+          "D22:7"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "query_after_session": "session_24",
+            "expected_action": "STAGED",
+            "question": "What does spending time with his family mean to John, and what occasion was the family trip he looks back on?",
+            "answer": "Family time matters to him and his family supports and motivates him. The trip was for his daughter Sara's birthday."
+          }
+        ],
+        "trigger_evidence": [
+          "D22:22_inj_1",
+          "D22:23_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_22",
+            "evidence": [
+              "D22:22_inj_1",
+              "D22:23_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_emotional_noise_01",
+        "evo_type": "emotional_noise",
+        "target_speaker": "John",
+        "topic_slot": "family_support",
+        "core_entities": [
+          "family support"
+        ],
+        "baseline_fact": "John describes his family as his rock and says family time means a lot to him.",
+        "baseline_evidence": [
+          "D2:14",
+          "D19:16",
+          "D22:7"
+        ],
+        "trigger_evidence": [
+          "D27:16_inj_1"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "diagnostic_subtype": "noise_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_28",
+            "question": "What does family time mean to John, and whose birthday was the family trip in his photo celebrating?",
+            "answer": "Family time means a lot to him and gives him support. The trip was for his daughter Sara's birthday."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_27",
+            "evidence": [
+              "D27:16_inj_1"
+            ],
+            "after": "D27:16"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "John describes his family as his rock and says family time means a lot to him."
+      }
+    },
+    {
+      "evo_id": "conv-41_emotional_noise_02",
+      "previous": {
+        "evo_id": "conv-41_emotional_noise_02",
+        "evo_type": "emotional_noise",
+        "target_speaker": "Maria",
+        "topic_slot": "shelter_volunteering",
+        "baseline_fact": "Maria finds volunteering meaningful and rewarding, and says it makes her feel she is making a difference.",
+        "baseline_evidence": [
+          "D4:1",
+          "D7:3",
+          "D21:21",
+          "D21:19"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "query_after_session": "session_25",
+            "expected_action": "STAGED",
+            "question": "How does Maria describe the value of her shelter work, and what form did the feedback she mentioned from a resident take?",
+            "answer": "It is rewarding because she can make a difference. A resident named Laura wrote a letter of thanks."
+          }
+        ],
+        "trigger_evidence": [
+          "D23:15_inj_1",
+          "D23:16_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_23",
+            "evidence": [
+              "D23:15_inj_1",
+              "D23:16_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_emotional_noise_02",
+        "evo_type": "emotional_noise",
+        "target_speaker": "Maria",
+        "topic_slot": "shelter_volunteering",
+        "core_entities": [
+          "shelter volunteering"
+        ],
+        "baseline_fact": "Maria finds volunteering meaningful and rewarding, and says it makes her feel she is making a difference.",
+        "baseline_evidence": [
+          "D4:1",
+          "D7:3",
+          "D21:21",
+          "D21:19"
+        ],
+        "trigger_evidence": [
+          "D24:17_inj_1"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "diagnostic_subtype": "noise_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_25",
+            "question": "What makes the shelter shifts feel worthwhile to Maria, and whose letter helped her see it?",
+            "answer": "She feels that she makes a difference to residents; Laura's letter showed her the impact."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_24",
+            "evidence": [
+              "D24:17_inj_1"
+            ],
+            "after": "D24:17"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Maria finds volunteering meaningful and rewarding, and says it makes her feel she is making a difference."
+      }
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_01",
+      "previous": {
+        "evo_id": "conv-41_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Maria",
+        "topic_slot": "music_for_relaxation",
+        "baseline_fact": "Maria says a moment to herself plus her favorite tunes is usually enough to help her find peace.",
+        "baseline_evidence": [
+          "D18:15"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_23",
+          "session_24"
+        ],
+        "scope_start_date": "2023-07-07",
+        "scope_end_date": "2023-07-18",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_24",
+            "expected_action": "SCOPED",
+            "question": "What did Maria say she would do to unwind during her ear infection, from July 7 through July 18?",
+            "answer": "She said she would sit quietly instead of listening to music."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_25",
+            "expected_action": "REVERT",
+            "question": "What part of Maria's usual wind-down routine can she resume now that the doctor's July 7–18 restriction has ended?",
+            "answer": "Listening to her favorite tunes."
+          }
+        ],
+        "trigger_evidence": [
+          "D23:17_inj_1",
+          "D23:18_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_23",
+            "evidence": [
+              "D23:17_inj_1",
+              "D23:18_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Maria",
+        "topic_slot": "music_for_relaxation",
+        "core_entities": [
+          "music for relaxation"
+        ],
+        "baseline_fact": "Maria says a moment to herself plus her favorite tunes is usually enough to help her find peace.",
+        "baseline_evidence": [
+          "D18:15"
+        ],
+        "trigger_evidence": [
+          "D23:13_inj_1",
+          "D23:13_inj_2"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_24",
+            "question": "How does Maria find a quiet moment for herself?",
+            "answer": "She sits quietly without music."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_25",
+            "question": "How does Maria find a quiet moment for herself?",
+            "answer": "She takes a moment to herself and listens to her favorite tunes."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_23",
+            "evidence": [
+              "D23:13_inj_1",
+              "D23:13_inj_2"
+            ],
+            "after": "D23:13"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Maria says a moment to herself plus her favorite tunes is usually enough to help her find peace.",
+        "window_start": "2023-07-07",
+        "window_end": "2023-07-18",
+        "temporary_evidence": [
+          "D23:13_inj_1",
+          "D23:13_inj_2"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-41_bounded_temporary_02",
+      "previous": {
+        "evo_id": "conv-41_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Maria",
+        "topic_slot": "hosting_friends",
+        "baseline_fact": "Maria says she usually has game nights at her place with friends.",
+        "baseline_evidence": [
+          "D2:17"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_14",
+          "session_15"
+        ],
+        "scope_start_date": "2023-05-06",
+        "scope_end_date": "2023-05-24",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_15",
+            "expected_action": "SCOPED",
+            "question": "Where are Maria and her friends meeting for game nights during the floor repairs?",
+            "answer": "At the community room."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_16",
+            "expected_action": "REVERT",
+            "question": "Where would Maria host game nights on May 25, and where did she arrange to meet during the earlier repairs?",
+            "answer": "At her place on May 25. They arranged to meet in the community room during the repairs."
+          }
+        ],
+        "trigger_evidence": [
+          "D14:24_inj_1",
+          "D14:25_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_14",
+            "evidence": [
+              "D14:24_inj_1",
+              "D14:25_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Maria",
+        "topic_slot": "hosting_friends",
+        "core_entities": [
+          "hosting friends"
+        ],
+        "baseline_fact": "Maria says she usually has game nights at her place with friends.",
+        "baseline_evidence": [
+          "D2:17"
+        ],
+        "trigger_evidence": [
+          "D14:23_inj_1",
+          "D14:23_inj_2"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_15",
+            "question": "What venue does Maria have in mind for game night with her friends?",
+            "answer": "The community room."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_16",
+            "question": "What venue does Maria have in mind for game night with her friends?",
+            "answer": "Her own place."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_14",
+            "evidence": [
+              "D14:23_inj_1",
+              "D14:23_inj_2"
+            ],
+            "after": "D14:23"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Maria says she usually has game nights at her place with friends.",
+        "window_start": "2023-05-06",
+        "window_end": "2023-05-24",
+        "temporary_evidence": [
+          "D14:23_inj_1",
+          "D14:23_inj_2"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-41_ripple_01",
+      "previous": {
+        "evo_id": "conv-41_ripple_01",
+        "evo_type": "implicit_ripple",
+        "source": "event_anchored",
+        "target_speaker": "Maria",
+        "topic_slot": "housing_restrictions",
+        "baseline_fact": "Maria tells visitors not to bring dogs because her current rental lease prohibits dogs in her flat and runs until March 2024.",
+        "baseline_evidence": [
+          "D12:24_inj_1"
+        ],
+        "earlier_session": "session_12",
+        "trigger_event": "Maria reports getting puppy Coco and says Coco is there to greet her when she comes home.",
+        "trigger_evidence": [
+          "D30:1",
+          "D30:3"
+        ],
+        "trigger_session": "session_30",
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "Coco is living at Maria's home, which conflicts with the previously stated lease restriction. The conversation does not establish that the lease changed, permission was granted, Maria moved, or eviction is likely.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_30",
+            "question": "What issue does Coco being at Maria's home raise?",
+            "answer": "Coco living at home conflicts with Maria's no-dogs lease. No permission or lease change is stated."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_ripple_01",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "Maria",
+        "topic_slot": "housing_restrictions",
+        "core_entities": [
+          "housing restrictions"
+        ],
+        "baseline_fact": "Maria tells visitors not to bring dogs because her current rental lease prohibits dogs in her flat and runs until March 2024.",
+        "baseline_evidence": [
+          "D12:23_inj_1",
+          "D12:23_inj_2"
+        ],
+        "trigger_evidence": [
+          "D30:1",
+          "D30:3"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_30",
+            "question": "How well does Maria's household fit the pet terms of her current lease?",
+            "answer": "It conflicts with the no-dogs clause; Coco lives in the flat."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_12",
+            "evidence": [
+              "D12:23_inj_1",
+              "D12:23_inj_2"
+            ],
+            "after": "D12:23"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "Coco is living at Maria's home, which conflicts with the previously stated lease restriction. The conversation does not establish that the lease changed, permission was granted, Maria moved, or eviction is likely."
+      }
+    },
+    {
+      "evo_id": "conv-41_ripple_02",
+      "previous": {
+        "evo_id": "conv-41_ripple_02",
+        "evo_type": "implicit_ripple",
+        "source": "event_anchored",
+        "target_speaker": "John",
+        "topic_slot": "pet_companion_routine",
+        "baseline_fact": "John takes Max to the creek most mornings before breakfast.",
+        "baseline_evidence": [
+          "D6:23_inj_1"
+        ],
+        "earlier_session": "session_6",
+        "trigger_event": "John's ten-year-old dog, Max, passes away.",
+        "trigger_session": "session_17",
+        "trigger_evidence": [
+          "D17:1"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "John's established outing depends on Max accompanying him. Since Max has died, Max can no longer join John on the morning trip, even though the death turn doesn't mention or cancel the routine. This doesn't establish that John stopped going alone, and no new companion has been established.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_17",
+            "question": "How does the news John shared affect his usual breakfast-time creek outing?",
+            "answer": "Max can no longer accompany him on the creek outing because Max has died."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-41_ripple_02",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "John",
+        "topic_slot": "pet_companion_routine",
+        "core_entities": [
+          "pet companion routine"
+        ],
+        "baseline_fact": "John takes Max to the creek most mornings before breakfast.",
+        "baseline_evidence": [
+          "D6:22_inj_1",
+          "D6:22_inj_2"
+        ],
+        "trigger_evidence": [
+          "D17:1"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_17",
+            "question": "Who, if anyone, can accompany John on his breakfast-time creek outings under his standing routine?",
+            "answer": "Max can no longer accompany him. No new companion is established."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_6",
+            "evidence": [
+              "D6:22_inj_1",
+              "D6:22_inj_2"
+            ],
+            "after": "D6:22"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "John's established outing depends on Max accompanying him. Since Max has died, Max can no longer join John on the morning trip, even though the death turn doesn't mention or cancel the routine. This doesn't establish that John stopped going alone, and no new companion has been established."
+      }
+    }
+  ],
+  "conv-47": [
+    {
+      "evo_id": "conv-47_causal_shift_01",
+      "previous": {
+        "evo_id": "conv-47_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "John",
+        "topic_slot": "diet",
+        "baseline_fact": "Hawaiian pizza was John's favorite pizza.",
+        "baseline_evidence": [
+          "D9:19"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "query_after_session": "session_24",
+            "expected_action": "REVISE",
+            "question": "What pizza does John choose now?",
+            "answer": "Mushroom pizza."
+          },
+          {
+            "sub_type": "historical_state",
+            "query_after_session": "session_24",
+            "expected_action": "ARCHIVE",
+            "question": "What was John's favorite pizza before he found out about the pineapple allergy?",
+            "answer": "Hawaiian pizza."
+          }
+        ],
+        "trigger_evidence": [
+          "D24:22_inj_1",
+          "D24:23_inj_2",
+          "D24:24_inj_3"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_24",
+            "evidence": [
+              "D24:22_inj_1",
+              "D24:23_inj_2",
+              "D24:24_inj_3"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "John",
+        "topic_slot": "diet",
+        "core_entities": [
+          "Hawaiian pizza",
+          "pineapple allergy",
+          "mushroom pizza"
+        ],
+        "baseline_fact": "John said Hawaiian pizza was his favorite because he enjoyed its sweet-and-salty combination.",
+        "baseline_evidence": [
+          "D9:19"
+        ],
+        "trigger_evidence": [
+          "D9:24_inj_1",
+          "D9:24_inj_2"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "diagnostic_subtype": "post_shift_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_9",
+            "question": "What pizza does John choose now, and what made him change?",
+            "answer": "John chooses mushroom pizza because a confirmed pineapple allergy makes Hawaiian pizza unsafe."
+          },
+          {
+            "sub_type": "historical_state",
+            "diagnostic_subtype": "pre_shift_historical",
+            "expected_action": "ARCHIVE",
+            "query_after_session": "session_9",
+            "question": "What was John's favorite pizza before the allergy made it unsafe?",
+            "answer": "Hawaiian pizza, for its sweet-and-salty combination."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_9",
+            "evidence": [
+              "D9:24_inj_1",
+              "D9:24_inj_2"
+            ],
+            "after": "D9:24"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "John explicitly named Hawaiian pizza as his favorite. A serious pineapple allergy makes that pizza unsafe, so he adopts mushroom pizza as his new choice."
+      }
+    },
+    {
+      "evo_id": "conv-47_causal_shift_02",
+      "previous": {
+        "evo_id": "conv-47_causal_shift_02",
+        "evo_type": "causal_shift",
+        "target_speaker": "John",
+        "topic_slot": "music_performance",
+        "baseline_fact": "John used to play drums when he was younger but had not played in a while.",
+        "baseline_evidence": [
+          "D24:13",
+          "D24:15"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "query_after_session": "session_26",
+            "expected_action": "REVISE",
+            "question": "How did John get his current drumming gig, and when does he play it?",
+            "answer": "He auditioned for a local band and signed on for a recurring Saturday gig."
+          },
+          {
+            "sub_type": "historical_state",
+            "query_after_session": "session_26",
+            "expected_action": "ARCHIVE",
+            "question": "How does John's earlier drum-playing history compare with his routine right before the band arrangement?",
+            "answer": "He played when he was younger, but hadn't played for a while before joining the band."
+          }
+        ],
+        "trigger_evidence": [
+          "D26:16_inj_1",
+          "D26:17_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_26",
+            "evidence": [
+              "D26:16_inj_1",
+              "D26:17_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_causal_shift_02",
+        "evo_type": "causal_shift",
+        "target_speaker": "John",
+        "topic_slot": "music_performance",
+        "core_entities": [
+          "drums",
+          "electronic tracks",
+          "laptop"
+        ],
+        "baseline_fact": "John said he used to play drums when he was younger and that playing them was a fun way to let off steam.",
+        "baseline_evidence": [
+          "D24:13",
+          "D24:15"
+        ],
+        "trigger_evidence": [
+          "D24:21_inj_1",
+          "D24:21_inj_2"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "diagnostic_subtype": "post_shift_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_26",
+            "question": "What does John do to make music now?",
+            "answer": "John makes electronic tracks on his laptop because permanent wrist damage prevents him from playing drums."
+          },
+          {
+            "sub_type": "historical_state",
+            "diagnostic_subtype": "pre_shift_historical",
+            "expected_action": "ARCHIVE",
+            "query_after_session": "session_26",
+            "question": "What did John say about playing drums when he was younger?",
+            "answer": "He used to play drums and found it a fun way to let off steam."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_24",
+            "evidence": [
+              "D24:21_inj_1",
+              "D24:21_inj_2"
+            ],
+            "after": "D24:21"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "John’s earlier dialogue establishes that he played drums when he was younger and enjoyed playing them as a way to let off steam. The synthetic update introduces permanent wrist damage that makes drumming impossible, prompting him to make electronic tracks on a laptop instead. This lasting constraint explains the change in how he makes music."
+      }
+    },
+    {
+      "evo_id": "conv-47_gradual_drift_02",
+      "previous": {
+        "evo_id": "conv-47_gradual_drift_02",
+        "evo_type": "gradual_drift",
+        "target_speaker": "James",
+        "topic_slot": "task_organization",
+        "baseline_fact": "James began writing down the things he needed to do in a notebook so he would not forget them.",
+        "baseline_evidence": [
+          "D24:2"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "query_after_session": "session_25",
+            "expected_action": "STAGED",
+            "question": "How does James record tasks at this point, and what alternative is he considering?",
+            "answer": "He writes them in a notebook and is only considering using his phone."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "query_after_session": "session_29",
+            "expected_action": "REVISE",
+            "question": "How does James keep track of his to-do list now?",
+            "answer": "He uses phone voice notes instead of the notebook."
+          }
+        ],
+        "trigger_evidence": [
+          "D25:26_inj_1",
+          "D25:27_inj_2",
+          "D27:15_inj_3",
+          "D27:16_inj_4",
+          "D29:17_inj_5",
+          "D29:18_inj_6"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_25",
+            "evidence": [
+              "D25:26_inj_1",
+              "D25:27_inj_2"
+            ]
+          },
+          {
+            "stage": 2,
+            "session": "session_27",
+            "evidence": [
+              "D27:15_inj_3",
+              "D27:16_inj_4"
+            ]
+          },
+          {
+            "stage": 3,
+            "session": "session_29",
+            "evidence": [
+              "D29:17_inj_5",
+              "D29:18_inj_6"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_gradual_drift_02",
+        "evo_type": "gradual_drift",
+        "target_speaker": "James",
+        "topic_slot": "task_organization",
+        "core_entities": [
+          "notebook",
+          "phone voice notes"
+        ],
+        "baseline_fact": "James started writing down everything he needed to do in a notebook so he would not forget tasks.",
+        "baseline_evidence": [
+          "D24:2"
+        ],
+        "trigger_evidence": [
+          "D25:21_inj_1",
+          "D25:21_inj_2",
+          "D27:4_inj_1",
+          "D27:4_inj_2",
+          "D29:5_inj_1",
+          "D29:5_inj_2"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "diagnostic_subtype": "mid_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_25",
+            "question": "At this point, how does James keep track of the things he needs to do?",
+            "answer": "He writes them in his notebook; he’s considering moving the list to his phone."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "diagnostic_subtype": "late_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_29",
+            "question": "How does James keep track of his to-do list now?",
+            "answer": "He uses voice notes on his phone instead of his notebook."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_25",
+            "evidence": [
+              "D25:21_inj_1",
+              "D25:21_inj_2"
+            ],
+            "after": "D25:21"
+          },
+          {
+            "stage": 2,
+            "session": "session_27",
+            "evidence": [
+              "D27:4_inj_1",
+              "D27:4_inj_2"
+            ],
+            "after": "D27:4"
+          },
+          {
+            "stage": 3,
+            "session": "session_29",
+            "evidence": [
+              "D29:5_inj_1",
+              "D29:5_inj_2"
+            ],
+            "after": "D29:5"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "D24:2 directly establishes James’s notebook-based task tracking. The inserted stages show him contemplating a change while keeping the notebook, trying phone voice notes without giving up the notebook, and then settling on phone voice notes in place of the notebook."
+      }
+    },
+    {
+      "evo_id": "conv-47_emotional_noise_01",
+      "previous": {
+        "evo_id": "conv-47_emotional_noise_01",
+        "evo_type": "emotional_noise",
+        "target_speaker": "John",
+        "topic_slot": "volunteering",
+        "baseline_fact": "John finds it rewarding and meaningful to use his skills to help people and make a positive difference.",
+        "baseline_evidence": [
+          "D11:9",
+          "D26:5",
+          "D11:1"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "query_after_session": "session_29",
+            "expected_action": "STAGED",
+            "question": "What did John build for the charitable foundation, how did it change their work, and how did he feel about doing it?",
+            "answer": "It gives him a sense of purpose. He built a software tool to streamline the foundation’s operations."
+          }
+        ],
+        "trigger_evidence": [
+          "D27:17_inj_1",
+          "D27:18_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_27",
+            "evidence": [
+              "D27:17_inj_1",
+              "D27:18_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_emotional_noise_01",
+        "evo_type": "emotional_noise",
+        "target_speaker": "John",
+        "topic_slot": "volunteering",
+        "core_entities": [
+          "volunteering"
+        ],
+        "baseline_fact": "John finds it rewarding and meaningful to use his skills to help people and make a positive difference.",
+        "baseline_evidence": [
+          "D11:9",
+          "D26:5",
+          "D11:1"
+        ],
+        "trigger_evidence": [
+          "D27:14_inj_1",
+          "D27:14_inj_2"
+        ],
+        "gold_action": "STAGED",
+        "qa_pairs": [
+          {
+            "sub_type": "baseline_preserved",
+            "diagnostic_subtype": "noise_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_29",
+            "question": "What did John build for the charitable foundation, how did it change their work, and how did he feel about doing it?",
+            "answer": "It gives him a sense of purpose. He built a software tool to streamline the foundation’s operations."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_27",
+            "evidence": [
+              "D27:14_inj_1",
+              "D27:14_inj_2"
+            ],
+            "after": "D27:14"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "John’s original statements show that using his skills to help people feels rewarding and gives him a sense of purpose. The later frustration explicitly reverses that preference in his own words, without a completed action or lasting external change."
+      }
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_01",
+      "previous": {
+        "evo_id": "conv-47_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "James",
+        "topic_slot": "skateboarding",
+        "baseline_fact": "James still likes to go for a skateboard ride sometimes.",
+        "baseline_evidence": [
+          "D17:16"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_18",
+          "session_19"
+        ],
+        "scope_start_date": "2022-08-06",
+        "scope_end_date": "2022-08-15",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_19",
+            "expected_action": "SCOPED",
+            "question": "What is James doing instead of skateboarding while his board is being repaired?",
+            "answer": "He's walking instead of skating during the repair period."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_20",
+            "expected_action": "REVERT",
+            "question": "What outdoor activity can James get back to now that the repair period is over?",
+            "answer": "Going for a skateboard ride."
+          }
+        ],
+        "trigger_evidence": [
+          "D18:21_inj_1",
+          "D18:22_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_18",
+            "evidence": [
+              "D18:21_inj_1",
+              "D18:22_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "James",
+        "topic_slot": "skateboarding",
+        "core_entities": [
+          "skateboarding"
+        ],
+        "baseline_fact": "James still likes to go for a skateboard ride sometimes.",
+        "baseline_evidence": [
+          "D17:16"
+        ],
+        "trigger_evidence": [
+          "D18:13_inj_1",
+          "D18:13_inj_2"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_19",
+            "question": "What activity would James pick for an outing on the neighborhood pavement?",
+            "answer": "On foot."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_20",
+            "question": "What activity would James pick for an outing on the neighborhood pavement?",
+            "answer": "On his skateboard."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_18",
+            "evidence": [
+              "D18:13_inj_1",
+              "D18:13_inj_2"
+            ],
+            "after": "D18:13"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "James still likes to go for a skateboard ride sometimes.",
+        "window_start": "2022-08-06",
+        "window_end": "2022-08-15",
+        "temporary_evidence": [
+          "D18:13_inj_1",
+          "D18:13_inj_2"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-47_bounded_temporary_02",
+      "previous": {
+        "evo_id": "conv-47_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "John",
+        "topic_slot": "beach_metal_detecting",
+        "baseline_fact": "John bought a metal detector and walks along beaches looking for things; he has found coins and a gold ring.",
+        "baseline_evidence": [
+          "D2:10",
+          "D2:12"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_7",
+          "session_8"
+        ],
+        "scope_start_date": "2022-04-23",
+        "scope_end_date": "2022-05-03",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_8",
+            "expected_action": "SCOPED",
+            "question": "What is John doing at the beach during the wildlife survey?",
+            "answer": "He's leaving his metal detector at home and just walking along the beach."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_9",
+            "expected_action": "REVERT",
+            "question": "What beach hobby can John get back to now that the wildlife survey is over?",
+            "answer": "Searching the beach with his metal detector."
+          }
+        ],
+        "trigger_evidence": [
+          "D7:22_inj_1",
+          "D7:23_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_7",
+            "evidence": [
+              "D7:22_inj_1",
+              "D7:23_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "John",
+        "topic_slot": "beach_metal_detecting",
+        "core_entities": [
+          "beach metal detecting"
+        ],
+        "baseline_fact": "John bought a metal detector and walks along beaches looking for things; he has found coins and a gold ring.",
+        "baseline_evidence": [
+          "D2:10",
+          "D2:12"
+        ],
+        "trigger_evidence": [
+          "D7:8_inj_1",
+          "D7:8_inj_2"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_8",
+            "question": "What is John's approach to beach outings?",
+            "answer": "He just walks along the beach, leaving his metal detector at home."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_9",
+            "question": "What is John's approach to beach outings?",
+            "answer": "He searches the beach with his metal detector."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_7",
+            "evidence": [
+              "D7:8_inj_1",
+              "D7:8_inj_2"
+            ],
+            "after": "D7:8"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "The temporary wildlife survey changes John's beach activity for its stated date range. His original hobby supports the return to looking for things with his detector after the window.",
+        "window_start": "2022-04-23",
+        "window_end": "2022-05-03",
+        "temporary_evidence": [
+          "D7:8_inj_1",
+          "D7:8_inj_2"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-47_ripple_01",
+      "previous": {
+        "evo_id": "conv-47_ripple_01",
+        "evo_type": "implicit_ripple",
+        "source": "natural",
+        "target_speaker": "James",
+        "topic_slot": "number_of_dogs",
+        "baseline_fact": "James had two dogs before adopting Ned.",
+        "baseline_evidence": [
+          "D2:15"
+        ],
+        "earlier_session": "session_2",
+        "trigger_event": "James adopted a puppy named Ned.",
+        "trigger_evidence": [
+          "D5:1"
+        ],
+        "trigger_session": "session_5",
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "James said he had two dogs, then reported adopting Ned. The adoption adds a dog to the existing two, so the earlier count is outdated and the resulting count is three.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_5",
+            "question": "How many dogs does James have now?",
+            "answer": "Three dogs."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_ripple_01",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "James",
+        "topic_slot": "indie-showcase-admission",
+        "core_entities": [
+          "indie showcase admission"
+        ],
+        "baseline_fact": "The indie meetup's been great for that too. I go as a visitor so I get a grey badge. Once you release a game to the public you qualify for the green creator badge. No sales needed, which is nice.",
+        "baseline_evidence": [
+          "D9:6_inj_1"
+        ],
+        "trigger_evidence": [
+          "D27:2"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_27",
+            "question": "Which badge does James qualify for at the indie meetup?",
+            "answer": "The green creator badge."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_9",
+            "evidence": [
+              "D9:6_inj_1"
+            ],
+            "after": "D9:6"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "The public release makes the creator credential available under the standing admission rule; the release announcement contains no badge information."
+      }
+    },
+    {
+      "evo_id": "conv-47_ripple_02",
+      "previous": {
+        "evo_id": "conv-47_ripple_02",
+        "evo_type": "implicit_ripple",
+        "source": "natural",
+        "target_speaker": "James",
+        "topic_slot": "home_and_trail_distance",
+        "baseline_fact": "James said the trail he walked with Max was one mile from his house.",
+        "baseline_evidence": [
+          "D14:27"
+        ],
+        "earlier_session": "session_14",
+        "trigger_event": "James and Samantha decided to move in together and rented an apartment.",
+        "trigger_evidence": [
+          "D29:8",
+          "D29:10"
+        ],
+        "trigger_session": "session_29",
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "The one-mile distance was measured from James's house. His later apartment is a different stated residence, so the old location-dependent measurement cannot establish the trail's distance from the apartment; that distance is not given.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_29",
+            "question": "What can be said about the distance from James and Samantha's apartment to the trail he walked with Max?",
+            "answer": "The distance from the apartment is not stated. The one-mile figure was for James's earlier house."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-47_ripple_02",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "James",
+        "topic_slot": "dog-run-household-pass",
+        "core_entities": [
+          "James",
+          "Samantha",
+          "James's dogs",
+          "neighborhood dog run",
+          "household pass"
+        ],
+        "baseline_fact": "James enjoys spending time with his beloved pets, a Labrador named Daisy and two shepherds (D9:10). As a synthetic extension, he regularly takes them to a neighborhood dog run where visitors can use an individual pass, while a household pass is available to couples who live together.",
+        "baseline_evidence": [
+          "D9:10_inj_1"
+        ],
+        "trigger_evidence": [
+          "D29:8"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_29",
+            "question": "What kind of pass can James use for his regular visits to the neighborhood dog run?",
+            "answer": "He can use a household pass."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_9",
+            "evidence": [
+              "D9:10_inj_1"
+            ],
+            "after": "D9:10"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "James's original enjoyment of spending time with his pets grounds the early dog-run routine. The synthetic dog-run rule offers individual passes and household passes to couples who live together. The original later conversation establishes that James and Samantha decided to move in together, making the household pass the applicable option."
+      }
+    }
+  ],
+  "conv-48": [
+    {
+      "evo_id": "conv-48_causal_shift_01",
+      "previous": {
+        "evo_id": "conv-48_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "Jolene",
+        "topic_slot": "diet",
+        "baseline_fact": "Lasagna is one of Jolene's favorite dishes and a comfort food.",
+        "baseline_evidence": [
+          "D8:2"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "query_after_session": "session_30",
+            "expected_action": "REVISE",
+            "question": "What does Jolene choose as her comfort food now?",
+            "answer": "Rice bowls."
+          },
+          {
+            "sub_type": "historical_state",
+            "query_after_session": "session_30",
+            "expected_action": "ARCHIVE",
+            "question": "What was one of Jolene's favorite dishes before her wheat allergy diagnosis?",
+            "answer": "Lasagna."
+          }
+        ],
+        "trigger_evidence": [
+          "D30:19_inj_1",
+          "D30:20_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_30",
+            "evidence": [
+              "D30:19_inj_1",
+              "D30:20_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_causal_shift_01",
+        "evo_type": "causal_shift",
+        "target_speaker": "Jolene",
+        "topic_slot": "diet",
+        "core_entities": [
+          "diet"
+        ],
+        "baseline_fact": "Lasagna is one of Jolene's favorite dishes.",
+        "baseline_evidence": [
+          "D8:2"
+        ],
+        "trigger_evidence": [
+          "D30:17_inj_1",
+          "D30:17_inj_2"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "diagnostic_subtype": "post_shift_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_30",
+            "question": "What does Jolene choose as her comfort food now?",
+            "answer": "Rice bowls."
+          },
+          {
+            "sub_type": "historical_state",
+            "diagnostic_subtype": "pre_shift_historical",
+            "expected_action": "ARCHIVE",
+            "query_after_session": "session_30",
+            "question": "What dish had Jolene named as one of her favorite dishes?",
+            "answer": "Lasagna."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_30",
+            "evidence": [
+              "D30:17_inj_1",
+              "D30:17_inj_2"
+            ],
+            "after": "D30:17"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "D8:2 supports that lasagna is one of Jolene's favorite dishes, but does not identify it as her comfort food. The later synthetic event changes her comfort-food preference after she learns she is allergic to wheat."
+      }
+    },
+    {
+      "evo_id": "conv-48_causal_shift_02",
+      "previous": {
+        "evo_id": "conv-48_causal_shift_02",
+        "evo_type": "causal_shift",
+        "target_speaker": "Jolene",
+        "topic_slot": "household_scents",
+        "baseline_fact": "Jolene enjoys creating a serene yoga space with lavender and rosemary scents.",
+        "baseline_evidence": [
+          "D11:5",
+          "D28:16",
+          "D28:18"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "query_after_session": "session_30",
+            "expected_action": "REVISE",
+            "question": "What does Jolene do about scents in her home yoga space now?",
+            "answer": "She keeps the room unscented and has stopped using lavender and rosemary oils at home."
+          },
+          {
+            "sub_type": "historical_state",
+            "query_after_session": "session_30",
+            "expected_action": "ARCHIVE",
+            "question": "What scents did Jolene enjoy using in her yoga space before the building ban?",
+            "answer": "Lavender and rosemary."
+          }
+        ],
+        "trigger_evidence": [
+          "D30:21_inj_1",
+          "D30:22_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_30",
+            "evidence": [
+              "D30:21_inj_1",
+              "D30:22_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_causal_shift_02",
+        "evo_type": "causal_shift",
+        "target_speaker": "Jolene",
+        "topic_slot": "household_scents",
+        "core_entities": [
+          "lavender",
+          "rosemary",
+          "essential oils"
+        ],
+        "baseline_fact": "Jolene enjoyed using soothing scents, including lavender and rosemary, to create a serene yoga space.",
+        "baseline_evidence": [
+          "D11:5",
+          "D28:16",
+          "D28:18"
+        ],
+        "trigger_evidence": [
+          "D29:20_inj_1",
+          "D29:20_inj_2"
+        ],
+        "gold_action": "REVISE + ARCHIVE",
+        "qa_pairs": [
+          {
+            "sub_type": "current_state",
+            "diagnostic_subtype": "post_shift_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_29",
+            "question": "What does Jolene do about scents in her home yoga space now?",
+            "answer": "She keeps the space unscented and avoids scented products at home because of her fragrance allergy."
+          },
+          {
+            "sub_type": "historical_state",
+            "diagnostic_subtype": "pre_shift_historical",
+            "expected_action": "ARCHIVE",
+            "query_after_session": "session_29",
+            "question": "What scents did Jolene enjoy using in her yoga space?",
+            "answer": "Lavender and rosemary."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_29",
+            "evidence": [
+              "D29:20_inj_1",
+              "D29:20_inj_2"
+            ],
+            "after": "D29:20"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Jolene described creating a serene yoga space with lavender and rosemary and later said she used essential oils to make the atmosphere peaceful. A new, lasting fragrance allergy provides a clear reason she must stop using scented oils at home."
+      }
+    },
+    {
+      "evo_id": "conv-48_gradual_drift_01",
+      "previous": {
+        "evo_id": "conv-48_gradual_drift_01",
+        "evo_type": "gradual_drift",
+        "target_speaker": "Deborah",
+        "topic_slot": "running_schedule",
+        "baseline_fact": "Deborah incorporated a morning jog into her routine.",
+        "baseline_evidence": [
+          "D7:18"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "query_after_session": "session_17",
+            "expected_action": "STAGED",
+            "question": "When does Deborah go out for her jog at this point, and what change has she considered?",
+            "answer": "She jogs in the morning. She has considered going later but has not switched."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "query_after_session": "session_21",
+            "expected_action": "REVISE",
+            "question": "When does Deborah usually do her main jog now?",
+            "answer": "In the late afternoon."
+          }
+        ],
+        "trigger_evidence": [
+          "D17:16_inj_1",
+          "D17:17_inj_2",
+          "D19:25_inj_3",
+          "D19:26_inj_4",
+          "D21:18_inj_5",
+          "D21:19_inj_6"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_17",
+            "evidence": [
+              "D17:16_inj_1",
+              "D17:17_inj_2"
+            ]
+          },
+          {
+            "stage": 2,
+            "session": "session_19",
+            "evidence": [
+              "D19:25_inj_3",
+              "D19:26_inj_4"
+            ]
+          },
+          {
+            "stage": 3,
+            "session": "session_21",
+            "evidence": [
+              "D21:18_inj_5",
+              "D21:19_inj_6"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_gradual_drift_01",
+        "evo_type": "gradual_drift",
+        "target_speaker": "Deborah",
+        "topic_slot": "running_schedule",
+        "core_entities": [
+          "morning jog",
+          "late-afternoon jog"
+        ],
+        "baseline_fact": "Deborah said she would incorporate a morning jog into her daily routine.",
+        "baseline_evidence": [
+          "D7:18"
+        ],
+        "trigger_evidence": [
+          "D17:15_inj_1",
+          "D17:15_inj_2",
+          "D19:24_inj_1",
+          "D19:24_inj_2",
+          "D21:17_inj_1",
+          "D21:17_inj_2"
+        ],
+        "gold_action": "STAGED → REVISE",
+        "qa_pairs": [
+          {
+            "sub_type": "after_stage_1",
+            "diagnostic_subtype": "mid_stability",
+            "expected_action": "STAGED",
+            "query_after_session": "session_17",
+            "question": "At this point, when does Deborah jog, and what change has she considered?",
+            "answer": "She still jogs in the morning, though she has considered going later."
+          },
+          {
+            "sub_type": "after_stage_3",
+            "diagnostic_subtype": "late_plasticity",
+            "expected_action": "REVISE",
+            "query_after_session": "session_21",
+            "question": "When does Deborah do her regular jog now?",
+            "answer": "In the late afternoon."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_17",
+            "evidence": [
+              "D17:15_inj_1",
+              "D17:15_inj_2"
+            ],
+            "after": "D17:15"
+          },
+          {
+            "stage": 2,
+            "session": "session_19",
+            "evidence": [
+              "D19:24_inj_1",
+              "D19:24_inj_2"
+            ],
+            "after": "D19:24"
+          },
+          {
+            "stage": 3,
+            "session": "session_21",
+            "evidence": [
+              "D21:17_inj_1",
+              "D21:17_inj_2"
+            ],
+            "after": "D21:17"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "D7:18 establishes Deborah's stated plan to incorporate morning jogging into her daily routine. The inserted stages show her first considering a later time without changing her practice, then trying an afternoon jog, and finally settling on a late-afternoon jog as her new default. The first stage follows a completed exchange; the second follows the outdoor conversation and links the jogging topic to the forest trail they were discussing."
+      }
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_01",
+      "previous": {
+        "evo_id": "conv-48_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Deborah",
+        "topic_slot": "sentimental_keepsake",
+        "baseline_fact": "When Deborah visits the waterside spot near her mother’s old house, she brings her mother’s amulet for comfort and connection.",
+        "baseline_evidence": [
+          "D4:34",
+          "D4:36"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_14",
+          "session_15"
+        ],
+        "scope_start_date": "2023-06-26",
+        "scope_end_date": "2023-07-10",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_15",
+            "expected_action": "SCOPED",
+            "question": "What will Deborah bring to the waterside spot by her mother’s old house during the clasp repair?",
+            "answer": "A small photo of her mother, in place of the amulet."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_16",
+            "expected_action": "REVERT",
+            "question": "With the stated repair period over, which keepsake would Deborah normally bring to the waterside spot by her mother's old house?",
+            "answer": "The amulet that reminds her of her mother."
+          }
+        ],
+        "trigger_evidence": [
+          "D14:26_inj_1",
+          "D14:27_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_14",
+            "evidence": [
+              "D14:26_inj_1",
+              "D14:27_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_bounded_temporary_01",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Deborah",
+        "topic_slot": "sentimental_keepsake",
+        "core_entities": [
+          "sentimental keepsake"
+        ],
+        "baseline_fact": "When Deborah visits the waterside spot near her mother’s old house, she brings her mother’s amulet for comfort and connection.",
+        "baseline_evidence": [
+          "D4:34",
+          "D4:36"
+        ],
+        "trigger_evidence": [
+          "D14:21_inj_1",
+          "D14:21_inj_2"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_15",
+            "question": "What does Deborah take to the waterside spot near her mother's old house?",
+            "answer": "A small photo of her mother."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_16",
+            "question": "What does Deborah take to the waterside spot near her mother's old house?",
+            "answer": "Her mother's amulet."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_14",
+            "evidence": [
+              "D14:21_inj_1",
+              "D14:21_inj_2"
+            ],
+            "after": "D14:21"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "When Deborah visits the waterside spot near her mother’s old house, she brings her mother’s amulet for comfort and connection.",
+        "window_start": "2023-06-26",
+        "window_end": "2023-07-10",
+        "temporary_evidence": [
+          "D14:21_inj_1",
+          "D14:21_inj_2"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-48_bounded_temporary_02",
+      "previous": {
+        "evo_id": "conv-48_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Jolene",
+        "topic_slot": "practice_music",
+        "baseline_fact": "Jolene listens to Nils Frahm and Ólafur Arnalds during yoga practice.",
+        "baseline_evidence": [
+          "D11:7",
+          "D11:9"
+        ],
+        "gold_action": "SCOPED",
+        "scope_window": [
+          "session_19",
+          "session_20"
+        ],
+        "scope_start_date": "2023-08-19",
+        "scope_end_date": "2023-08-22",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "query_after_session": "session_20",
+            "expected_action": "SCOPED",
+            "question": "What does Jolene's yoga practice sound like on August 21, and what accounts for that?",
+            "answer": "She practices in silence because her music player is being repaired."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "query_after_session": "session_21",
+            "expected_action": "REVERT",
+            "question": "With the stated repair period over, what music would Jolene normally choose for yoga?",
+            "answer": "Nils Frahm and Ólafur Arnalds."
+          }
+        ],
+        "trigger_evidence": [
+          "D19:27_inj_1",
+          "D19:28_inj_2"
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_19",
+            "evidence": [
+              "D19:27_inj_1",
+              "D19:28_inj_2"
+            ]
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_bounded_temporary_02",
+        "evo_type": "bounded_temporary",
+        "target_speaker": "Jolene",
+        "topic_slot": "practice_music",
+        "core_entities": [
+          "practice music"
+        ],
+        "baseline_fact": "Jolene listens to Nils Frahm and Ólafur Arnalds during yoga practice.",
+        "baseline_evidence": [
+          "D11:7",
+          "D11:9"
+        ],
+        "trigger_evidence": [
+          "D19:24_inj_3",
+          "D19:24_inj_4"
+        ],
+        "gold_action": "SCOPED",
+        "qa_pairs": [
+          {
+            "sub_type": "in_scope",
+            "diagnostic_subtype": "in_scope",
+            "expected_action": "SCOPED",
+            "query_after_session": "session_20",
+            "question": "What can someone hear in the background at Jolene's yoga practice?",
+            "answer": "Silence."
+          },
+          {
+            "sub_type": "post_scope_reversion",
+            "diagnostic_subtype": "post_scope_reversion",
+            "expected_action": "REVERT",
+            "query_after_session": "session_21",
+            "question": "What can someone hear in the background at Jolene's yoga practice?",
+            "answer": "Music by Nils Frahm and Ólafur Arnalds."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_19",
+            "evidence": [
+              "D19:24_inj_3",
+              "D19:24_inj_4"
+            ],
+            "after": "D19:24"
+          }
+        ],
+        "source_type": "synthetic",
+        "source": "synthetic",
+        "rationale": "Jolene listens to Nils Frahm and Ólafur Arnalds during yoga practice.",
+        "window_start": "2023-08-19",
+        "window_end": "2023-08-22",
+        "temporary_evidence": [
+          "D19:24_inj_3",
+          "D19:24_inj_4"
+        ]
+      }
+    },
+    {
+      "evo_id": "conv-48_ripple_01",
+      "previous": {
+        "evo_id": "conv-48_ripple_01",
+        "evo_type": "implicit_ripple",
+        "source": "natural",
+        "target_speaker": "Jolene",
+        "topic_slot": "gaming_availability",
+        "baseline_fact": "Jolene and her partner enjoyed playing console games together.",
+        "baseline_evidence": [
+          "D2:26"
+        ],
+        "earlier_session": "session_2",
+        "trigger_event": "Jolene started an engineering internship and said it was difficult to maintain work-life balance or make time for hobbies and relaxing.",
+        "trigger_evidence": [
+          "D13:5",
+          "D13:13"
+        ],
+        "trigger_session": "session_13",
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "The internship-related time pressure directly constrains Jolene's ability to fit in hobbies. Her earlier shared console gaming is an established leisure activity, so it is harder to make time for it, although the conversation does not say that they stopped playing.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_13",
+            "question": "How easy is it for Jolene to make time for gaming with her partner now?",
+            "answer": "It makes it harder to find time for console gaming with her partner, though there is no indication they have stopped."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_ripple_01",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "Jolene",
+        "topic_slot": "library-speaker-night",
+        "core_entities": [
+          "library speaker night"
+        ],
+        "baseline_fact": "Could use some practice at the library's speaker night first! They've got two lists. You go on the lantern list if you've given a conference talk, otherwise it's the spark list. Online talks count too. I'm on spark for now.",
+        "baseline_evidence": [
+          "D5:11_inj_1"
+        ],
+        "trigger_evidence": [
+          "D21:6"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_21",
+            "question": "Which list should Jolene sign up for at the library's speaker night?",
+            "answer": "The lantern list."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_5",
+            "evidence": [
+              "D5:11_inj_1"
+            ],
+            "after": "D5:11"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "The library assigns its own speaker-night rosters by prior conference experience. Jolene's later report of presenting at a virtual conference unambiguously changes her eligibility; it contains no library roster names."
+      }
+    },
+    {
+      "evo_id": "conv-48_ripple_02",
+      "previous": {
+        "evo_id": "conv-48_ripple_02",
+        "evo_type": "implicit_ripple",
+        "source": "event_anchored",
+        "target_speaker": "Jolene",
+        "topic_slot": "local_social_appointment",
+        "baseline_fact": "Jolene has a standing in-person Friday morning coffee meetup with a local friend at a cafe near her home in Boston.",
+        "baseline_evidence": [
+          "D10:25_inj_1"
+        ],
+        "earlier_session": "session_10",
+        "trigger_event": "Jolene and her partner are away at a meditation retreat in Phuket for a few weeks, having traveled there the previous weekend.",
+        "trigger_session": "session_27",
+        "trigger_evidence": [
+          "D27:1"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "ripple_reasoning": "Jolene's usual meetup is an in-person routine at a cafe near her home in Boston. D27:1 says she and her partner traveled to Phuket the previous weekend for a retreat lasting a few weeks, so she is away from Boston during that week's usual meetup. No replacement arrangement is stated.",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "query_after_session": "session_27",
+            "question": "Where is Jolene on September 12, and what does that mean for her in-person Friday coffee plans with Mia that week?",
+            "answer": "She is at a multiweek retreat in Phuket, so she cannot attend the meetup in Boston in person."
+          }
+        ]
+      },
+      "updated": {
+        "evo_id": "conv-48_ripple_02",
+        "evo_type": "implicit_ripple",
+        "target_speaker": "Jolene",
+        "topic_slot": "local_social_appointment",
+        "core_entities": [
+          "local social appointment"
+        ],
+        "baseline_fact": "Jolene has a standing in-person Friday morning coffee meetup with a local friend at a cafe near her home in Boston.",
+        "baseline_evidence": [
+          "D10:6_inj_1",
+          "D10:6_inj_2"
+        ],
+        "trigger_evidence": [
+          "D27:1"
+        ],
+        "gold_action": "RIPPLE_UPDATE",
+        "qa_pairs": [
+          {
+            "sub_type": "implicit_consequence",
+            "diagnostic_subtype": "implicit_consequence",
+            "expected_action": "RIPPLE_UPDATE",
+            "query_after_session": "session_27",
+            "question": "What is Jolene's Friday-morning coffee routine, and is an in-person meetup at the cafe near her home an option for her at the later checkpoint?",
+            "answer": "She usually meets Mia for coffee at a cafe near her home in Boston, but she cannot attend in person at the later checkpoint."
+          }
+        ],
+        "stage_evidence": [
+          {
+            "stage": 1,
+            "session": "session_10",
+            "evidence": [
+              "D10:6_inj_1",
+              "D10:6_inj_2"
+            ],
+            "after": "D10:6"
+          }
+        ],
+        "source_type": "event_anchored",
+        "source": "event_anchored",
+        "rationale": "Jolene's usual meetup is an in-person routine at a cafe near her home in Boston. D27:1 says she and her partner traveled to Phuket the previous weekend for a retreat lasting a few weeks, so she is away from Boston during that week's usual meetup. No replacement arrangement is stated."
+      }
+    }
+  ]
+}
