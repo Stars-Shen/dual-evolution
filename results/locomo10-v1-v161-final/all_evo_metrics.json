@@ -1,0 +1,1382 @@
+{
+  "main": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 120,
+          "n": 164,
+          "score": 0.7317073170731707
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 60,
+            "n": 82,
+            "score": 0.7317073170731707
+          },
+          "Stability": {
+            "correct": 43,
+            "n": 61,
+            "score": 0.7049180327868853
+          },
+          "Historical Fidelity": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "SP-F1": 0.7180629000834957,
+          "Action-F1": 0.7890625
+        },
+        "paired_success": {
+          "correct": 37,
+          "n": 62,
+          "score": 0.5967741935483871
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 30,
+            "n": 42,
+            "score": 0.7142857142857143
+          },
+          "causal_shift": {
+            "correct": 34,
+            "n": 42,
+            "score": 0.8095238095238095
+          },
+          "emotional_noise": {
+            "correct": 14,
+            "n": 20,
+            "score": 0.7
+          },
+          "gradual_drift": {
+            "correct": 31,
+            "n": 40,
+            "score": 0.775
+          },
+          "implicit_ripple": {
+            "correct": 11,
+            "n": 20,
+            "score": 0.55
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 15,
+            "n": 20,
+            "score": 0.75
+          },
+          "after_stage_3": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "baseline_preserved": {
+            "correct": 14,
+            "n": 20,
+            "score": 0.7
+          },
+          "current_state": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "historical_state": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "implicit_consequence": {
+            "correct": 11,
+            "n": 20,
+            "score": 0.55
+          },
+          "in_scope": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "post_scope_reversion": {
+            "correct": 14,
+            "n": 21,
+            "score": 0.6666666666666666
+          }
+        }
+      },
+      "action": {
+        "tp": 101,
+        "fp": 12,
+        "fn": 42,
+        "precision": 0.8938053097345132,
+        "recall": 0.7062937062937062,
+        "action_f1": 0.7890625
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 81,
+          "n": 116,
+          "score": 0.6982758620689655
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 42,
+            "n": 58,
+            "score": 0.7241379310344828
+          },
+          "Stability": {
+            "correct": 27,
+            "n": 43,
+            "score": 0.627906976744186
+          },
+          "Historical Fidelity": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "SP-F1": 0.6725978647686832,
+          "Action-F1": 0.7613636363636365
+        },
+        "paired_success": {
+          "correct": 24,
+          "n": 44,
+          "score": 0.5454545454545454
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 21,
+            "n": 30,
+            "score": 0.7
+          },
+          "causal_shift": {
+            "correct": 23,
+            "n": 30,
+            "score": 0.7666666666666667
+          },
+          "emotional_noise": {
+            "correct": 8,
+            "n": 14,
+            "score": 0.5714285714285714
+          },
+          "gradual_drift": {
+            "correct": 20,
+            "n": 28,
+            "score": 0.7142857142857143
+          },
+          "implicit_ripple": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 10,
+            "n": 14,
+            "score": 0.7142857142857143
+          },
+          "after_stage_3": {
+            "correct": 10,
+            "n": 14,
+            "score": 0.7142857142857143
+          },
+          "baseline_preserved": {
+            "correct": 8,
+            "n": 14,
+            "score": 0.5714285714285714
+          },
+          "current_state": {
+            "correct": 11,
+            "n": 15,
+            "score": 0.7333333333333333
+          },
+          "historical_state": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "implicit_consequence": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "in_scope": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "post_scope_reversion": {
+            "correct": 9,
+            "n": 15,
+            "score": 0.6
+          }
+        }
+      },
+      "action": {
+        "tp": 67,
+        "fp": 8,
+        "fn": 34,
+        "precision": 0.8933333333333333,
+        "recall": 0.6633663366336634,
+        "action_f1": 0.7613636363636365
+      },
+      "cases": 72
+    }
+  },
+  "wo_ripple_materialization": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 116,
+          "n": 164,
+          "score": 0.7073170731707317
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 53,
+            "n": 82,
+            "score": 0.6463414634146342
+          },
+          "Stability": {
+            "correct": 46,
+            "n": 61,
+            "score": 0.7540983606557377
+          },
+          "Historical Fidelity": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "SP-F1": 0.6960742326909349,
+          "Action-F1": 0.7919999999999999
+        },
+        "paired_success": {
+          "correct": 37,
+          "n": 62,
+          "score": 0.5967741935483871
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 31,
+            "n": 42,
+            "score": 0.7380952380952381
+          },
+          "causal_shift": {
+            "correct": 34,
+            "n": 42,
+            "score": 0.8095238095238095
+          },
+          "emotional_noise": {
+            "correct": 15,
+            "n": 20,
+            "score": 0.75
+          },
+          "gradual_drift": {
+            "correct": 31,
+            "n": 40,
+            "score": 0.775
+          },
+          "implicit_ripple": {
+            "correct": 5,
+            "n": 20,
+            "score": 0.25
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "after_stage_3": {
+            "correct": 15,
+            "n": 20,
+            "score": 0.75
+          },
+          "baseline_preserved": {
+            "correct": 15,
+            "n": 20,
+            "score": 0.75
+          },
+          "current_state": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "historical_state": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "implicit_consequence": {
+            "correct": 5,
+            "n": 20,
+            "score": 0.25
+          },
+          "in_scope": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "post_scope_reversion": {
+            "correct": 15,
+            "n": 21,
+            "score": 0.7142857142857143
+          }
+        }
+      },
+      "action": {
+        "tp": 99,
+        "fp": 8,
+        "fn": 44,
+        "precision": 0.9252336448598131,
+        "recall": 0.6923076923076923,
+        "action_f1": 0.7919999999999999
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 78,
+          "n": 116,
+          "score": 0.6724137931034483
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 36,
+            "n": 58,
+            "score": 0.6206896551724138
+          },
+          "Stability": {
+            "correct": 30,
+            "n": 43,
+            "score": 0.6976744186046512
+          },
+          "Historical Fidelity": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "SP-F1": 0.6569343065693432,
+          "Action-F1": 0.7745664739884394
+        },
+        "paired_success": {
+          "correct": 24,
+          "n": 44,
+          "score": 0.5454545454545454
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 22,
+            "n": 30,
+            "score": 0.7333333333333333
+          },
+          "causal_shift": {
+            "correct": 23,
+            "n": 30,
+            "score": 0.7666666666666667
+          },
+          "emotional_noise": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "gradual_drift": {
+            "correct": 20,
+            "n": 28,
+            "score": 0.7142857142857143
+          },
+          "implicit_ripple": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 11,
+            "n": 14,
+            "score": 0.7857142857142857
+          },
+          "after_stage_3": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "baseline_preserved": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "current_state": {
+            "correct": 11,
+            "n": 15,
+            "score": 0.7333333333333333
+          },
+          "historical_state": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "implicit_consequence": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "in_scope": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "post_scope_reversion": {
+            "correct": 10,
+            "n": 15,
+            "score": 0.6666666666666666
+          }
+        }
+      },
+      "action": {
+        "tp": 67,
+        "fp": 5,
+        "fn": 34,
+        "precision": 0.9305555555555556,
+        "recall": 0.6633663366336634,
+        "action_f1": 0.7745664739884394
+      },
+      "cases": 72
+    }
+  },
+  "wo_event_axis": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 109,
+          "n": 164,
+          "score": 0.6646341463414634
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 49,
+            "n": 82,
+            "score": 0.5975609756097561
+          },
+          "Stability": {
+            "correct": 41,
+            "n": 61,
+            "score": 0.6721311475409836
+          },
+          "Historical Fidelity": {
+            "correct": 19,
+            "n": 21,
+            "score": 0.9047619047619048
+          },
+          "SP-F1": 0.6326562746024248,
+          "Action-F1": 0.4262295081967213
+        },
+        "paired_success": {
+          "correct": 29,
+          "n": 62,
+          "score": 0.46774193548387094
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 18,
+            "n": 42,
+            "score": 0.42857142857142855
+          },
+          "causal_shift": {
+            "correct": 35,
+            "n": 42,
+            "score": 0.8333333333333334
+          },
+          "emotional_noise": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "gradual_drift": {
+            "correct": 31,
+            "n": 40,
+            "score": 0.775
+          },
+          "implicit_ripple": {
+            "correct": 9,
+            "n": 20,
+            "score": 0.45
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "after_stage_3": {
+            "correct": 15,
+            "n": 20,
+            "score": 0.75
+          },
+          "baseline_preserved": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "current_state": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "historical_state": {
+            "correct": 19,
+            "n": 21,
+            "score": 0.9047619047619048
+          },
+          "implicit_consequence": {
+            "correct": 9,
+            "n": 20,
+            "score": 0.45
+          },
+          "in_scope": {
+            "correct": 9,
+            "n": 21,
+            "score": 0.42857142857142855
+          },
+          "post_scope_reversion": {
+            "correct": 9,
+            "n": 21,
+            "score": 0.42857142857142855
+          }
+        }
+      },
+      "action": {
+        "tp": 39,
+        "fp": 1,
+        "fn": 104,
+        "precision": 0.975,
+        "recall": 0.2727272727272727,
+        "action_f1": 0.4262295081967213
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 74,
+          "n": 116,
+          "score": 0.6379310344827587
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 33,
+            "n": 58,
+            "score": 0.5689655172413793
+          },
+          "Stability": {
+            "correct": 28,
+            "n": 43,
+            "score": 0.6511627906976745
+          },
+          "Historical Fidelity": {
+            "correct": 13,
+            "n": 15,
+            "score": 0.8666666666666667
+          },
+          "SP-F1": 0.6072954321393362,
+          "Action-F1": 0.4186046511627908
+        },
+        "paired_success": {
+          "correct": 18,
+          "n": 44,
+          "score": 0.4090909090909091
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 13,
+            "n": 30,
+            "score": 0.43333333333333335
+          },
+          "causal_shift": {
+            "correct": 23,
+            "n": 30,
+            "score": 0.7666666666666667
+          },
+          "emotional_noise": {
+            "correct": 10,
+            "n": 14,
+            "score": 0.7142857142857143
+          },
+          "gradual_drift": {
+            "correct": 20,
+            "n": 28,
+            "score": 0.7142857142857143
+          },
+          "implicit_ripple": {
+            "correct": 8,
+            "n": 14,
+            "score": 0.5714285714285714
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 11,
+            "n": 14,
+            "score": 0.7857142857142857
+          },
+          "after_stage_3": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "baseline_preserved": {
+            "correct": 10,
+            "n": 14,
+            "score": 0.7142857142857143
+          },
+          "current_state": {
+            "correct": 10,
+            "n": 15,
+            "score": 0.6666666666666666
+          },
+          "historical_state": {
+            "correct": 13,
+            "n": 15,
+            "score": 0.8666666666666667
+          },
+          "implicit_consequence": {
+            "correct": 8,
+            "n": 14,
+            "score": 0.5714285714285714
+          },
+          "in_scope": {
+            "correct": 6,
+            "n": 15,
+            "score": 0.4
+          },
+          "post_scope_reversion": {
+            "correct": 7,
+            "n": 15,
+            "score": 0.4666666666666667
+          }
+        }
+      },
+      "action": {
+        "tp": 27,
+        "fp": 1,
+        "fn": 74,
+        "precision": 0.9642857142857143,
+        "recall": 0.26732673267326734,
+        "action_f1": 0.4186046511627908
+      },
+      "cases": 72
+    }
+  },
+  "wo_belief_gate": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 108,
+          "n": 164,
+          "score": 0.6585365853658537
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 59,
+            "n": 82,
+            "score": 0.7195121951219512
+          },
+          "Stability": {
+            "correct": 35,
+            "n": 61,
+            "score": 0.5737704918032787
+          },
+          "Historical Fidelity": {
+            "correct": 14,
+            "n": 21,
+            "score": 0.6666666666666666
+          },
+          "SP-F1": 0.6384294326789303,
+          "Action-F1": 0.5016077170418005
+        },
+        "paired_success": {
+          "correct": 34,
+          "n": 62,
+          "score": 0.5483870967741935
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 28,
+            "n": 42,
+            "score": 0.6666666666666666
+          },
+          "causal_shift": {
+            "correct": 31,
+            "n": 42,
+            "score": 0.7380952380952381
+          },
+          "emotional_noise": {
+            "correct": 7,
+            "n": 20,
+            "score": 0.35
+          },
+          "gradual_drift": {
+            "correct": 33,
+            "n": 40,
+            "score": 0.825
+          },
+          "implicit_ripple": {
+            "correct": 9,
+            "n": 20,
+            "score": 0.45
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 16,
+            "n": 20,
+            "score": 0.8
+          },
+          "after_stage_3": {
+            "correct": 17,
+            "n": 20,
+            "score": 0.85
+          },
+          "baseline_preserved": {
+            "correct": 7,
+            "n": 20,
+            "score": 0.35
+          },
+          "current_state": {
+            "correct": 17,
+            "n": 21,
+            "score": 0.8095238095238095
+          },
+          "historical_state": {
+            "correct": 14,
+            "n": 21,
+            "score": 0.6666666666666666
+          },
+          "implicit_consequence": {
+            "correct": 9,
+            "n": 20,
+            "score": 0.45
+          },
+          "in_scope": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "post_scope_reversion": {
+            "correct": 12,
+            "n": 21,
+            "score": 0.5714285714285714
+          }
+        }
+      },
+      "action": {
+        "tp": 78,
+        "fp": 90,
+        "fn": 65,
+        "precision": 0.4642857142857143,
+        "recall": 0.5454545454545454,
+        "action_f1": 0.5016077170418005
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 75,
+          "n": 116,
+          "score": 0.646551724137931
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 40,
+            "n": 58,
+            "score": 0.6896551724137931
+          },
+          "Stability": {
+            "correct": 24,
+            "n": 43,
+            "score": 0.5581395348837209
+          },
+          "Historical Fidelity": {
+            "correct": 11,
+            "n": 15,
+            "score": 0.7333333333333333
+          },
+          "SP-F1": 0.6169665809768636,
+          "Action-F1": 0.5114155251141552
+        },
+        "paired_success": {
+          "correct": 25,
+          "n": 44,
+          "score": 0.5681818181818182
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 21,
+            "n": 30,
+            "score": 0.7
+          },
+          "causal_shift": {
+            "correct": 22,
+            "n": 30,
+            "score": 0.7333333333333333
+          },
+          "emotional_noise": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "gradual_drift": {
+            "correct": 22,
+            "n": 28,
+            "score": 0.7857142857142857
+          },
+          "implicit_ripple": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 11,
+            "n": 14,
+            "score": 0.7857142857142857
+          },
+          "after_stage_3": {
+            "correct": 11,
+            "n": 14,
+            "score": 0.7857142857142857
+          },
+          "baseline_preserved": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "current_state": {
+            "correct": 11,
+            "n": 15,
+            "score": 0.7333333333333333
+          },
+          "historical_state": {
+            "correct": 11,
+            "n": 15,
+            "score": 0.7333333333333333
+          },
+          "implicit_consequence": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          },
+          "in_scope": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "post_scope_reversion": {
+            "correct": 9,
+            "n": 15,
+            "score": 0.6
+          }
+        }
+      },
+      "action": {
+        "tp": 56,
+        "fp": 62,
+        "fn": 45,
+        "precision": 0.4745762711864407,
+        "recall": 0.5544554455445545,
+        "action_f1": 0.5114155251141552
+      },
+      "cases": 72
+    }
+  },
+  "wo_staged_buffer": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 80,
+          "n": 164,
+          "score": 0.4878048780487805
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 53,
+            "n": 82,
+            "score": 0.6463414634146342
+          },
+          "Stability": {
+            "correct": 19,
+            "n": 61,
+            "score": 0.3114754098360656
+          },
+          "Historical Fidelity": {
+            "correct": 8,
+            "n": 21,
+            "score": 0.38095238095238093
+          },
+          "SP-F1": 0.42037152995199334,
+          "Action-F1": 0.6696035242290748
+        },
+        "paired_success": {
+          "correct": 13,
+          "n": 62,
+          "score": 0.20967741935483872
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 19,
+            "n": 42,
+            "score": 0.4523809523809524
+          },
+          "causal_shift": {
+            "correct": 27,
+            "n": 42,
+            "score": 0.6428571428571429
+          },
+          "emotional_noise": {
+            "correct": 8,
+            "n": 20,
+            "score": 0.4
+          },
+          "gradual_drift": {
+            "correct": 15,
+            "n": 40,
+            "score": 0.375
+          },
+          "implicit_ripple": {
+            "correct": 11,
+            "n": 20,
+            "score": 0.55
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 8,
+            "n": 20,
+            "score": 0.4
+          },
+          "after_stage_3": {
+            "correct": 7,
+            "n": 20,
+            "score": 0.35
+          },
+          "baseline_preserved": {
+            "correct": 8,
+            "n": 20,
+            "score": 0.4
+          },
+          "current_state": {
+            "correct": 19,
+            "n": 21,
+            "score": 0.9047619047619048
+          },
+          "historical_state": {
+            "correct": 8,
+            "n": 21,
+            "score": 0.38095238095238093
+          },
+          "implicit_consequence": {
+            "correct": 11,
+            "n": 20,
+            "score": 0.55
+          },
+          "in_scope": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "post_scope_reversion": {
+            "correct": 3,
+            "n": 21,
+            "score": 0.14285714285714285
+          }
+        }
+      },
+      "action": {
+        "tp": 76,
+        "fp": 8,
+        "fn": 67,
+        "precision": 0.9047619047619048,
+        "recall": 0.5314685314685315,
+        "action_f1": 0.6696035242290748
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 56,
+          "n": 116,
+          "score": 0.4827586206896552
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 36,
+            "n": 58,
+            "score": 0.6206896551724138
+          },
+          "Stability": {
+            "correct": 15,
+            "n": 43,
+            "score": 0.3488372093023256
+          },
+          "Historical Fidelity": {
+            "correct": 5,
+            "n": 15,
+            "score": 0.3333333333333333
+          },
+          "SP-F1": 0.4466501240694789,
+          "Action-F1": 0.6538461538461539
+        },
+        "paired_success": {
+          "correct": 9,
+          "n": 44,
+          "score": 0.20454545454545456
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 15,
+            "n": 30,
+            "score": 0.5
+          },
+          "causal_shift": {
+            "correct": 18,
+            "n": 30,
+            "score": 0.6
+          },
+          "emotional_noise": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          },
+          "gradual_drift": {
+            "correct": 10,
+            "n": 28,
+            "score": 0.35714285714285715
+          },
+          "implicit_ripple": {
+            "correct": 7,
+            "n": 14,
+            "score": 0.5
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          },
+          "after_stage_3": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "baseline_preserved": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          },
+          "current_state": {
+            "correct": 13,
+            "n": 15,
+            "score": 0.8666666666666667
+          },
+          "historical_state": {
+            "correct": 5,
+            "n": 15,
+            "score": 0.3333333333333333
+          },
+          "implicit_consequence": {
+            "correct": 7,
+            "n": 14,
+            "score": 0.5
+          },
+          "in_scope": {
+            "correct": 12,
+            "n": 15,
+            "score": 0.8
+          },
+          "post_scope_reversion": {
+            "correct": 3,
+            "n": 15,
+            "score": 0.2
+          }
+        }
+      },
+      "action": {
+        "tp": 51,
+        "fp": 4,
+        "fn": 50,
+        "precision": 0.9272727272727272,
+        "recall": 0.504950495049505,
+        "action_f1": 0.6538461538461539
+      },
+      "cases": 72
+    }
+  },
+  "wo_hard_read_mask": {
+    "Full 10-Conv": {
+      "qa": {
+        "judged": 164,
+        "expected": 164,
+        "complete": true,
+        "overall": {
+          "correct": 88,
+          "n": 164,
+          "score": 0.5365853658536586
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 42,
+            "n": 82,
+            "score": 0.5121951219512195
+          },
+          "Stability": {
+            "correct": 30,
+            "n": 61,
+            "score": 0.4918032786885246
+          },
+          "Historical Fidelity": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "SP-F1": 0.5017921146953405,
+          "Action-F1": 0.792156862745098
+        },
+        "paired_success": {
+          "correct": 24,
+          "n": 62,
+          "score": 0.3870967741935484
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 15,
+            "n": 42,
+            "score": 0.35714285714285715
+          },
+          "causal_shift": {
+            "correct": 32,
+            "n": 42,
+            "score": 0.7619047619047619
+          },
+          "emotional_noise": {
+            "correct": 10,
+            "n": 20,
+            "score": 0.5
+          },
+          "gradual_drift": {
+            "correct": 24,
+            "n": 40,
+            "score": 0.6
+          },
+          "implicit_ripple": {
+            "correct": 7,
+            "n": 20,
+            "score": 0.35
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 14,
+            "n": 20,
+            "score": 0.7
+          },
+          "after_stage_3": {
+            "correct": 10,
+            "n": 20,
+            "score": 0.5
+          },
+          "baseline_preserved": {
+            "correct": 10,
+            "n": 20,
+            "score": 0.5
+          },
+          "current_state": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "historical_state": {
+            "correct": 16,
+            "n": 21,
+            "score": 0.7619047619047619
+          },
+          "implicit_consequence": {
+            "correct": 7,
+            "n": 20,
+            "score": 0.35
+          },
+          "in_scope": {
+            "correct": 9,
+            "n": 21,
+            "score": 0.42857142857142855
+          },
+          "post_scope_reversion": {
+            "correct": 6,
+            "n": 21,
+            "score": 0.2857142857142857
+          }
+        }
+      },
+      "action": {
+        "tp": 101,
+        "fp": 11,
+        "fn": 42,
+        "precision": 0.9017857142857143,
+        "recall": 0.7062937062937062,
+        "action_f1": 0.792156862745098
+      },
+      "cases": 102
+    },
+    "Unseen 7-Conv": {
+      "qa": {
+        "judged": 116,
+        "expected": 116,
+        "complete": true,
+        "overall": {
+          "correct": 54,
+          "n": 116,
+          "score": 0.46551724137931033
+        },
+        "metrics": {
+          "Plasticity": {
+            "correct": 27,
+            "n": 58,
+            "score": 0.46551724137931033
+          },
+          "Stability": {
+            "correct": 17,
+            "n": 43,
+            "score": 0.3953488372093023
+          },
+          "Historical Fidelity": {
+            "correct": 10,
+            "n": 15,
+            "score": 0.6666666666666666
+          },
+          "SP-F1": 0.4275733581741965,
+          "Action-F1": 0.7613636363636365
+        },
+        "paired_success": {
+          "correct": 14,
+          "n": 44,
+          "score": 0.3181818181818182
+        },
+        "by_evo_type": {
+          "bounded_temporary": {
+            "correct": 10,
+            "n": 30,
+            "score": 0.3333333333333333
+          },
+          "causal_shift": {
+            "correct": 20,
+            "n": 30,
+            "score": 0.6666666666666666
+          },
+          "emotional_noise": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "gradual_drift": {
+            "correct": 15,
+            "n": 28,
+            "score": 0.5357142857142857
+          },
+          "implicit_ripple": {
+            "correct": 5,
+            "n": 14,
+            "score": 0.35714285714285715
+          }
+        },
+        "by_sub_type": {
+          "after_stage_1": {
+            "correct": 9,
+            "n": 14,
+            "score": 0.6428571428571429
+          },
+          "after_stage_3": {
+            "correct": 6,
+            "n": 14,
+            "score": 0.42857142857142855
+          },
+          "baseline_preserved": {
+            "correct": 4,
+            "n": 14,
+            "score": 0.2857142857142857
+          },
+          "current_state": {
+            "correct": 10,
+            "n": 15,
+            "score": 0.6666666666666666
+          },
+          "historical_state": {
+            "correct": 10,
+            "n": 15,
+            "score": 0.6666666666666666
+          },
+          "implicit_consequence": {
+            "correct": 5,
+            "n": 14,
+            "score": 0.35714285714285715
+          },
+          "in_scope": {
+            "correct": 6,
+            "n": 15,
+            "score": 0.4
+          },
+          "post_scope_reversion": {
+            "correct": 4,
+            "n": 15,
+            "score": 0.26666666666666666
+          }
+        }
+      },
+      "action": {
+        "tp": 67,
+        "fp": 8,
+        "fn": 34,
+        "precision": 0.8933333333333333,
+        "recall": 0.6633663366336634,
+        "action_f1": 0.7613636363636365
+      },
+      "cases": 72
+    }
+  }
+}

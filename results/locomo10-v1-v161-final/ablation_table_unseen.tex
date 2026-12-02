@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccccccc|ccccc}
+\toprule
+\textbf{Method / Ablation} & \textbf{Overall} & \textbf{Plast.} & \textbf{Stab.} & \textbf{SP-F1} & \textbf{Hist.} & \textbf{Paired} & \textbf{Act-F1} & \textbf{Causal} & \textbf{Drift} & \textbf{Scoped} & \textbf{Noise} & \textbf{Ripple} \\
+\midrule
+TiMem (Qwen3-8B) & 44.0 & 37.9 & 48.8 & 42.7 & 53.3 & 20.5 & -- & 50.0 & 64.3 & 23.3 & 35.7 & 42.9 \\
+Nemori (Qwen3-8B) & 37.9 & 34.5 & 41.9 & 37.8 & 40.0 & 18.2 & -- & 33.3 & 53.6 & 33.3 & 35.7 & 28.6 \\
+\midrule
+Dual-Axis v1.5 (Frozen Init) & 69.8 & 67.2 & 67.4 & 67.3 & 86.7 & 59.1 & 70.5 & 83.3 & 75.0 & 73.3 & 64.3 & 28.6 \\
+\textbf{Dual-Axis v1.6.1 (Full)} & 69.8 & 72.4 & 62.8 & 67.3 & 80.0 & 54.5 & 76.1 & 76.7 & 71.4 & 70.0 & 57.1 & 64.3 \\
+\midrule
+w/o Event Axis & 63.8 & 56.9 & 65.1 & 60.7 & 86.7 & 40.9 & 41.9 & 76.7 & 71.4 & 43.3 & 71.4 & 57.1 \\
+w/o Belief Gate & 64.7 & 69.0 & 55.8 & 61.7 & 73.3 & 56.8 & 51.1 & 73.3 & 78.6 & 70.0 & 28.6 & 42.9 \\
+w/o Staged Buffer & 48.3 & 62.1 & 34.9 & 44.7 & 33.3 & 20.5 & 65.4 & 60.0 & 35.7 & 50.0 & 42.9 & 50.0 \\
+w/o Bidirectional Ripple & 67.2 & 62.1 & 69.8 & 65.7 & 80.0 & 54.5 & 77.5 & 76.7 & 71.4 & 73.3 & 64.3 & 28.6 \\
+w/o Partitioned Read Routing & 46.6 & 46.6 & 39.5 & 42.8 & 66.7 & 31.8 & 76.1 & 66.7 & 53.6 & 33.3 & 28.6 & 35.7 \\
+\bottomrule
+\end{tabular}
+\caption{Main and ablation results on LoCoMo-Evo (Unseen 7-Conv, Qwen3-8B backbone, locked GPT-6-Luna rubric).}
+\end{table*}
