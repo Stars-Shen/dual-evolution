@@ -1671,7 +1671,7 @@ class BeliefGate:
             and (cluster.boundary_type == self.cfg.hparams.channel_b_boundary_type or bounded_absence)
             and leaf.certainty_label == 'Factual_Action'
             and leaf.certainty_score >= self.cfg.hparams.m_fact
-            and (self.cfg.evolution.enable_channel_b or route == 'REVISE')
+            and ((not archived_ids) if self.cfg.evolution.enable_channel_b else (route == 'REVISE'))
         )
 
         ripple_targets: List[str] = []

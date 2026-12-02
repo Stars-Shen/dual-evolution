@@ -1000,13 +1000,14 @@ class DualRetriever:
         distinct = {entry.item.item_id: entry for entry in candidates}
         selected_baseline = _dedup_scored_entries(tuple(distinct.values()), budget)
 
-        selected_baseline = self._condition_hops(
-            selected_baseline,
-            tree,
-            events,
-            query_day,
-            unsafe_turns=unsafe_turns,
-        )
+        if self.cfg.evolution.enable_ripple:
+            selected_baseline = self._condition_hops(
+                selected_baseline,
+                tree,
+                events,
+                query_day,
+                unsafe_turns=unsafe_turns,
+            )
         selected_baseline = self._mark_overridden(selected_baseline, selected_scoped, events.nli_scorer)
 
         # 3. Historical Slice Routing (Archived items + explicit past notes):

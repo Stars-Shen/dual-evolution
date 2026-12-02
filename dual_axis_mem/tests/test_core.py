@@ -2236,3 +2236,48 @@ def test_v161_source_turn_prerequisite_and_moderate_scoped_override():
     assert '[Later premise evidence, day 4.0, source D3:4]: Ivo led an online seminar for engineers.' in res.formatted_context
     reader_sys = build_reader_messages('Which roster applies to Ivo?', res)[0]['content']
     assert '[Later premise evidence' in reader_sys and '[TEMPORARILY OVERRIDDEN]' in reader_sys
+
+    # 4. wo_ripple_materialization (enable_ripple=False) also disables read-time _condition_hops
+    cfg_no_rip = get_config('wo_ripple_materialization')
+    reader_no_rip = DualRetriever(cfg_no_rip, embedder=DualEncoder())
+    res_no_rip = reader_no_rip.retrieve('Which roster applies to Ivo?', 5.0, tree, events, query_embedding=q_vec)
+    assert '[Later premise evidence' not in res_no_rip.formatted_context
+
+
+def test_revise_archive_skips_redundant_channel_b_patches(monkeypatch):
+    from event_hierarchy import EventAttachResult
+
+    cfg = get_config('main')
+    tree = TemporalTree()
+    nli = RuleMockNLI(
+        rules=[
+            ('herbal tea instead', 'drinks espresso daily', (0.01, 0.97)),
+            ('caffeine shift summary', 'reads novels nightly', (0.01, 0.85)),
+        ]
+    )
+    events = EventHierarchy(cfg, nli_scorer=nli)
+    gate = BeliefGate(cfg, tree, events, nli_scorer=nli)
+    vec = _basis_vec(0)
+    tree.items['drink'] = _budget_item('drink', 'Uma', 'Uma drinks espresso daily.', vec).model_copy(
+        update={'domain': 'diet'}
+    )
+    tree.items['bystander'] = _budget_item('bystander', 'Uma', 'Uma reads novels nightly.', vec).model_copy(
+        update={'domain': 'hobby'}
+    )
+
+    async def attach(leaf, **kwargs):
+        cl = EventCluster(
+            cluster_id='c_rev', domain='diet', summary='Caffeine shift summary.',
+            centroid=vec, start_day=5.0, boundary_type='Permanent_Shift', leaf_ids=[leaf.leaf_id],
+        )
+        return EventAttachResult(cl, 1.0, True, False)
+
+    monkeypatch.setattr(events, 'ingest_leaf', attach)
+    rev_leaf = AtomicLeaf(
+        leaf_id='l_rev', speaker='Uma', text='Uma switched to herbal tea instead of espresso.',
+        timestamp_days=5.0, session_id=2, dia_id='D2:1', embedding=vec, certainty_label='Factual_Action',
+    )
+    log = asyncio.run(gate.process_leaf(rev_leaf))
+    assert log.route == 'REVISE' and log.archived_item_ids == ['drink']
+    assert not log.trigger_b and not log.patch_ids
+    assert not tree.items['bystander'].constraints
