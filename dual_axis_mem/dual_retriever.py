@@ -601,9 +601,24 @@ class DualRetriever:
             return item
         return item.model_copy(update={'constraints': [p for p in item.constraints if p.applies_at(day)]})
 
-    def _condition_hops(self, primary, tree, events, query_day):
-        rules = [(entry, clause) for entry in primary[:5]
-                 if (clause := prerequisite(entry.item.stmt))]
+    def _condition_hops(self, primary, tree, events, query_day, unsafe_turns=None):
+        unsafe_set = unsafe_turns if unsafe_turns is not None else set()
+        rules = []
+        for entry in primary[:10]:
+            clause = prerequisite(entry.item.stmt)
+            if not clause and tree is not None:
+                for _, _, _, raw_turn in _resolve_safe_source_turns(
+                    entry.item,
+                    tree,
+                    unsafe_set,
+                    enable_belief_gate=self.cfg.evolution.enable_belief_gate,
+                ):
+                    turn_body = raw_turn.split(':', 1)[1].strip() if ':' in raw_turn else raw_turn
+                    clause = prerequisite(turn_body)
+                    if clause:
+                        break
+            if clause:
+                rules.append((entry, clause))
         if not rules or self._embedder is None:
             return primary
         queries = ensure_l2_normalized(self._embedder.encode_query([clause for _, clause in rules]))
@@ -623,17 +638,20 @@ class DualRetriever:
                 if fact.embedding is None or not fact.leaf_ids or prerequisite(fact.stmt):
                     continue
                 sim = cosine_sim(query, fact.embedding)
-                if sim >= 0.55:
+                if sim >= 0.43:
                     matches.append((sim, rule.item.item_id, fact))
         evidence = {}
-        seen = set()
+        seen_per_rule = {}
+        total_added = 0
         for _, rule_id, fact in sorted(matches, key=lambda match: -match[0]):
             source = tuple(fact.leaf_ids)
-            if source in seen:
+            rule_seen = seen_per_rule.setdefault(rule_id, set())
+            if source in rule_seen or len(rule_seen) >= 2:
                 continue
-            seen.add(source)
+            rule_seen.add(source)
             evidence.setdefault(rule_id, []).append(fact)
-            if len(seen) == 3:
+            total_added += 1
+            if total_added == 4:
                 break
         return tuple(replace(entry, condition_evidence=tuple(evidence[entry.item.item_id]))
                      if entry.item.item_id in evidence else entry for entry in primary)
@@ -763,8 +781,12 @@ class DualRetriever:
             ):
                 spk_ok = (not mentioned_speakers) or (sc_item.speaker in mentioned_speakers)
                 rel_ok = (
-                    cos_val >= 0.45
-                    and cos_val + lex_b >= max(0.50, peak_active_cos - 0.16)
+                    (not act_embs_pre and cos_val >= 0.30)
+                    or (
+                        cos_val >= 0.34
+                        and (cos_val + lex_b) >= max(0.38, peak_active_cos - 0.26)
+                    )
+                    or (lex_b >= 0.05 and cos_val >= 0.32)
                 )
                 if spk_ok and rel_ok:
                     # Eq. (12): + delta_scope boost for active in-window temporary overrides
@@ -978,7 +1000,13 @@ class DualRetriever:
         distinct = {entry.item.item_id: entry for entry in candidates}
         selected_baseline = _dedup_scored_entries(tuple(distinct.values()), budget)
 
-        selected_baseline = self._condition_hops(selected_baseline, tree, events, query_day)
+        selected_baseline = self._condition_hops(
+            selected_baseline,
+            tree,
+            events,
+            query_day,
+            unsafe_turns=unsafe_turns,
+        )
         selected_baseline = self._mark_overridden(selected_baseline, selected_scoped, events.nli_scorer)
 
         # 3. Historical Slice Routing (Archived items + explicit past notes):
@@ -1074,10 +1102,9 @@ class DualRetriever:
                     sources = dict.fromkeys(tree.leaves[lid].dia_id if tree and lid in tree.leaves else lid
                                             for lid in fact.leaf_ids)
                     day = _format_day(fact.valid_start_day, t0)
-                    # A primary hit already renders its statement. Reference it by recording
-                    # date and source instead of feeding the same text to the Reader twice.
-                    detail = '' if fact.item_id in baseline_ids else f': {fact.stmt}'
-                    base_lines.append(f'  [Later premise evidence, {day}, source {", ".join(sources)}]{detail}')
+                    base_lines.append(
+                        f'  [Later premise evidence, {day}, source {", ".join(sources)}]: {fact.stmt}'
+                    )
                 if rank_idx < 18 and not it.constraints:
                     for sid, did, t_day, raw_turn in _resolve_safe_source_turns(
                         it,
@@ -1179,10 +1206,16 @@ def build_reader_messages(
         'using ONLY the structured memory blocks provided.\n'
         'Reading rules:\n'
         '1. If [ACTIVE TEMPORARY OVERRIDE] is present and applies to the asked date/situation, '
-        'prioritise that temporary override over the general baseline.\n'
+        'prioritise that temporary override (including any stated temporary restriction such as '
+        'omitting an element) over the general baseline and any item marked [TEMPORARILY OVERRIDDEN].\n'
         '2. If an item in [ACTIVE BASELINE] has an [ACTIVE CONSTRAINT FROM EVENT ...] line beneath it, '
         'you MUST incorporate that real-world constraint/limitation into your answer rather than '
-        'repeating the unconstrained old habit; do not invent unstated permissions or measurements.\n'
+        'repeating the unconstrained old habit (state specifically what is restricted or no longer '
+        'possible without over-generalizing beyond the affected entity or inventing unstated '
+        'permissions, replacements, or measurements). Likewise, if a conditional/eligibility rule in '
+        '[ACTIVE BASELINE] (or its [Source turn ...]) is paired with [Later premise evidence ...] or '
+        'a later-recorded baseline fact showing its prerequisite has been met, apply the newly '
+        'unlocked/updated outcome rather than the pre-condition default.\n'
         '3. If the question asks about a past/prior state ("before", "previously", "earlier"), '
         'use [ARCHIVED HISTORY] and earlier-dated memories that precede that change (respecting '
         'chronological order when comparing earlier history vs right before an arrangement). '

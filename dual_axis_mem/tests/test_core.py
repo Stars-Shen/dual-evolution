@@ -2158,3 +2158,81 @@ def test_override_admits_relevant_topic_and_marks_only_contradiction():
     assert [e.item.item_id for e in result.scoped_overrides] == ['on']
     assert [e.item.item_id for e in result.active_baseline if e.tag == 'TEMPORARILY OVERRIDDEN'] == ['base']
     assert result.formatted_context.count('[TEMPORARILY OVERRIDDEN]') == 1
+
+
+def test_v161_source_turn_prerequisite_and_moderate_scoped_override():
+    from condition_rules import prerequisite
+    from dual_retriever import build_reader_messages
+    from event_hierarchy import build_cluster_classification_messages
+
+    # 1. Restored v1.5 concrete Permanent_Shift cues alongside v1.6 asset/status clauses
+    cls_prompt = build_cluster_classification_messages(['Sample statement.'], session_day=1.0)[0]['content']
+    assert 'medical/allergy diagnosis' in cls_prompt
+    assert 'gaining or losing a family member or pet' in cls_prompt
+    assert 'inoperable' in cls_prompt
+
+    # 2. Restrictive-recipient eligibility & multi-sentence retrospective 'when' safety
+    assert prerequisite('The center offers a household pass to couples who live together.') == 'couples who live together'
+    assert prerequisite('When Ivo visited last month, the hall was quiet. Ivo can apply next term.') == ''
+    assert prerequisite(
+        'Ivo: They keep two rosters. You join the gold roster if you have led a seminar, otherwise the silver roster.'
+    ) == 'you have led a seminar'
+
+    # 3. _condition_hops extracts rule from safe source turn and renders premise text even when in baseline
+    q_vec = _basis_vec(0, 16)
+    cond_vec = _basis_vec(1, 16)
+
+    class DualEncoder:
+        def encode_query(self, texts):
+            assert texts == ['you have led a seminar']
+            return [cond_vec]
+
+    cfg = get_config()
+    tree = TemporalTree()
+    events = EventHierarchy(cfg)
+    reader = DualRetriever(cfg, embedder=DualEncoder())
+
+    leaf_rule = AtomicLeaf(
+        leaf_id='l_rule', sample_id='s', speaker='Ivo',
+        text='Ivo is on the silver roster for speaker night.',
+        timestamp_days=1.0, session_id=1, dia_id='D1:2', embedding=q_vec,
+        certainty_label='Factual_Action',
+    )
+    leaf_sat = AtomicLeaf(
+        leaf_id='l_sat', sample_id='s', speaker='Ivo',
+        text='Ivo led an online seminar for engineers.',
+        timestamp_days=4.0, session_id=3, dia_id='D3:4',
+        embedding=_vec_with_cosine(cond_vec, 0.48, ortho_axis=2),
+        certainty_label='Factual_Action',
+    )
+    tree.leaves['l_rule'] = leaf_rule
+    tree.leaves['l_sat'] = leaf_sat
+    tree.turn_texts[(1, 'D1:2')] = (
+        'Ivo: They keep two rosters. You join the gold roster if you have led a seminar, '
+        'otherwise it is the silver roster. Ivo is on silver for now.'
+    )
+    tree.items['rule_item'] = _budget_item('rule_item', 'Ivo', leaf_rule.text, q_vec).model_copy(
+        update={'valid_start_day': 1.0, 'leaf_ids': ['l_rule']}
+    )
+    tree.items['sat_item'] = _budget_item('sat_item', 'Ivo', leaf_sat.text, leaf_sat.embedding).model_copy(
+        update={'valid_start_day': 4.0, 'leaf_ids': ['l_sat']}
+    )
+    # Multi-clause scoped override with realistic moderate cosine (0.39) vs off-topic override (0.20)
+    tree.scoped_items['mod_on'] = _budget_item(
+        'mod_on', 'Ivo', 'Ivo leaves equipment at home and walks along the shore during roster week.',
+        _vec_with_cosine(q_vec, 0.39, ortho_axis=3),
+    ).model_copy(update={'scope_cluster_id': 'w1', 'valid_start_day': 3.0})
+    tree.scoped_items['mod_off'] = _budget_item(
+        'mod_off', 'Ivo', 'Ivo organizes kitchen shelves.',
+        _vec_with_cosine(q_vec, 0.20, ortho_axis=4),
+    ).model_copy(update={'scope_cluster_id': 'w1', 'valid_start_day': 3.0})
+    events.clusters['w1'] = EventCluster(
+        cluster_id='w1', domain='general', centroid=q_vec,
+        start_day=3.0, end_day=6.0, boundary_type='Bounded_Temporary',
+    )
+
+    res = reader.retrieve('Which roster applies to Ivo?', 5.0, tree, events, query_embedding=q_vec)
+    assert [e.item.item_id for e in res.scoped_overrides] == ['mod_on']
+    assert '[Later premise evidence, day 4.0, source D3:4]: Ivo led an online seminar for engineers.' in res.formatted_context
+    reader_sys = build_reader_messages('Which roster applies to Ivo?', res)[0]['content']
+    assert '[Later premise evidence' in reader_sys and '[TEMPORARILY OVERRIDDEN]' in reader_sys

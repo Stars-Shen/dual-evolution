@@ -359,6 +359,10 @@ _ABSENCE_RE = re.compile(
     r"\b(?:away|abroad|absent|out of town|elsewhere|travel(?:ling|ing|led|ed)?|"
     r"staying (?:at|in|with)|depart(?:ing|ed)?)\b", re.I,
 )
+_LOCAL_ROUTINE_CUE_RE = re.compile(
+    r'\b(?:in\s+[A-Z][a-z]+|down\s+the\s+street|near\s+(?:his|her|their|my)\s+'
+    r'(?:place|home|apartment|flat|house)|neighborhood|local\s+\w+|in[- ]person)\b',
+)
 _OBJECTIVE_SHIFT_CUE_RE = re.compile(
     r'\b(?:diagnosed|allergy|allergic|banned|closed\s+for\s+good|from\s+[A-Z][a-z]+\s+\d+|'
     r'through\s+[A-Z][a-z]+\s+\d+)\b',
@@ -1174,13 +1178,35 @@ class BeliefGate:
                         if probs[0] >= self.cfg.hparams.tau_nli}
 
         best_by_item: Dict[int, Tuple[float, int]] = {}
+        is_bounded_absence = bool(cluster.is_bounded and _ABSENCE_RE.search(leaf.text))
+        eff_bounded_end = (
+            cluster.end_day
+            if cluster.end_day is not None
+            else (
+                cluster.start_day + self.cfg.hparams.default_bounded_window_days
+                if cluster.is_bounded
+                else None
+            )
+        )
         for (i_idx, p_idx, c_val), p_contra in zip(candidate_pairs, scored_contra):
-            item_tokens = self._entity_tokens(cross_domain_items[i_idx].stmt)
+            item_stmt = cross_domain_items[i_idx].stmt
+            item_tokens = self._entity_tokens(item_stmt)
             shares_entity = bool(event_tokens & item_tokens)
+            local_absence_hit = (
+                is_bounded_absence
+                and c_val >= 0.44
+                and bool(_ONGOING_OR_RULE_CUE_RE.search(item_stmt))
+                and bool(_LOCAL_ROUTINE_CUE_RE.search(item_stmt))
+            )
             # Symmetric Eq. (11) with implicit-consequence floor when a probe aligns strongly
-            # (c_val >= 0.52) with an entity-linked ongoing baseline where literal NLI is neutral.
+            # with an entity-linked ongoing baseline (or a local in-person routine during bounded absence)
+            # where literal NLI is neutral.
             r_nli = c_val * max(float(p_contra), entailed.get(i_idx, 0.0))
-            r_implicit = (0.80 * c_val) if (shares_entity and c_val >= 0.52 and self._llm is not None) else 0.0
+            r_implicit = (
+                (0.85 * c_val if local_absence_hit else 0.80 * c_val)
+                if ((shares_entity and c_val >= 0.52) or local_absence_hit) and self._llm is not None
+                else 0.0
+            )
             r_val = float(min(1.0, max(0.0, r_nli, r_implicit)))
             prev = best_by_item.get(i_idx)
             if prev is None or r_val > prev[0]:
@@ -1265,7 +1291,7 @@ class BeliefGate:
                 constraint_text=constraint_text,
                 created_day=leaf.timestamp_days,
                 valid_from_day=cluster.start_day if cluster.is_bounded else None,
-                valid_until_day=cluster.end_day if cluster.is_bounded else None,
+                valid_until_day=eff_bounded_end if cluster.is_bounded else None,
                 probe_query=probes[best_p_idx],
                 ripple_score=r_score,
                 embedding=patch_emb,
@@ -1621,10 +1647,19 @@ class BeliefGate:
 
         # Step 4: Channel B — Independent Cross-Cluster Implicit Ripple Gate (Eq. 4 & §3.5).
         # Bypasses NLI conflict gate completely when enable_channel_b=True.
+        eff_cluster_end = (
+            cluster.end_day
+            if (cluster is not None and cluster.end_day is not None)
+            else (
+                cluster.start_day + self.cfg.hparams.default_bounded_window_days
+                if (cluster is not None and cluster.is_bounded)
+                else None
+            )
+        )
         bounded_absence = (
-            is_bounded and cluster.end_day is not None
-            and cluster.end_day >= cluster.start_day + 1
-            and leaf.timestamp_days <= cluster.end_day
+            is_bounded and eff_cluster_end is not None
+            and eff_cluster_end >= cluster.start_day + 1
+            and leaf.timestamp_days <= eff_cluster_end
             and bool(_ABSENCE_RE.search(leaf.text))
         )
         trigger_b = bool(
