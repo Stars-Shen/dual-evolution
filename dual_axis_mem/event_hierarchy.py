@@ -724,7 +724,8 @@ _TRANSITION_ARRIVAL_RE = re.compile(
     r'moved?\b|moving|rented|relocat\w*|lease|policy|restriction|'
     r'adopted|adopt\w*|goodbye|died|passed\s+away|put\s+down|'
     r'intern(?:ing|ship)|retreat|travel\w*|trip|vacation|visiting|'
-    r'repair\w*|broken|fixing|renov\w*|temporary|temporarily)\b'
+    r'malfunction\w*|inoperable|failed|damaged|acquired|transferred|departed|absent|'
+    r'authorized|revoked|qualified|disqualified|admitted|withdrawn|repair\w*|broken|fixing|renov\w*|temporary|temporarily)\b'
     r'|(?:辞职|搬家|确诊|过敏|禁止|关闭|停用|放弃|改用|换成|不再|领养|去世|维修|出差|休假|暂时)',
     re.IGNORECASE,
 )
@@ -806,13 +807,11 @@ def build_cluster_classification_messages(
         '- boundary_type:\n'
         '  * "Bounded_Temporary": ONLY events with a clear finite time window or bounded duration '
         'that temporarily alters, pauses, or relocates an ongoing daily habit/routine/schedule '
-        '(e.g. item/home repairs from date A to B, doctor restriction for N days, temporary survey, '
-        'multi-day trip/retreat). One-off static past anecdotes, single completed outings, or '
-        'photo-sharing descriptions MUST be classified as "Ongoing_Routine", NEVER "Bounded_Temporary".\n'
-        '  * "Permanent_Shift": concrete lasting life transition, medical/allergy diagnosis, '
-        'building rule ban, closure of a long-used venue or organization, permanent switch/abandonment of an old habit '
-        '("stopped X", "gave up X", "instead of X from now on", "committed to an ongoing recurring engagement"), '
-        'moving apartments/cities, household change such as gaining or losing a family member or pet, or starting a demanding job/internship. '
+        'including a finite cross-day change of physical presence. A completed one-off anecdote '
+        'is Ongoing_Routine.\n'
+        '  * "Permanent_Shift": an established, enduring change in capability or availability '
+        '(including an asset becoming inoperable), membership, possession, eligibility, status, '
+        'obligations, or ongoing practice. Require a realized transition with continuing effects. '
         'Do NOT label vague project setbacks, emotional remarks, or third-party stories as Permanent_Shift.\n'
         '  * "Ongoing_Routine": open-ended everyday habit, hobby, preference, static anecdote, '
         'photo description, or gradual interest.\n'
@@ -887,6 +886,10 @@ class EventHierarchy:
             if norm >= 1e-12:
                 out[dom] = (mean_vec / norm).tolist()
         return out
+
+    @property
+    def nli_scorer(self) -> Optional[NLIScorer]:
+        return self._nli
 
     def refresh_all_saliences(self) -> None:
         dom_centroids = self._domain_centroids()

@@ -3,7 +3,7 @@ and Three-Zone Physical Context Partitioning (spec v1.1 §3.6, Algorithm 2).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -11,12 +11,14 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
 try:
+    from .condition_rules import prerequisite
     from .belief_gate import TemporalTree
     from .config import DualAxisConfig
     from .event_hierarchy import EventHierarchy, cosine_sim
     from .schema import AtomicSummaryItem, EventCluster
     from .stage1_preprocess import EmbeddingEncoder, ensure_l2_normalized
 except ImportError:
+    from condition_rules import prerequisite
     from belief_gate import TemporalTree
     from config import DualAxisConfig
     from event_hierarchy import EventHierarchy, cosine_sim
@@ -558,6 +560,7 @@ class ScoredMemoryEntry:
     cosine: float
     cluster: Optional[EventCluster] = None
     tag: str = ''
+    condition_evidence: Tuple[AtomicSummaryItem, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -592,6 +595,65 @@ class DualRetriever:
             return vecs[0]
         raise RuntimeError('DualRetriever requires an EmbeddingEncoder or query_embedding override')
 
+    @staticmethod
+    def _at_checkpoint(item: AtomicSummaryItem, day: float) -> AtomicSummaryItem:
+        if all(p.applies_at(day) for p in item.constraints):
+            return item
+        return item.model_copy(update={'constraints': [p for p in item.constraints if p.applies_at(day)]})
+
+    def _condition_hops(self, primary, tree, events, query_day):
+        rules = [(entry, clause) for entry in primary[:5]
+                 if (clause := prerequisite(entry.item.stmt))]
+        if not rules or self._embedder is None:
+            return primary
+        queries = ensure_l2_normalized(self._embedder.encode_query([clause for _, clause in rules]))
+        matches = []
+        for (rule, _), query in zip(rules, queries, strict=True):
+            owner = rule.item.speaker
+            if not owner:
+                continue
+            pool = tree.active_items(speaker=owner) + [
+                it for it in tree.all_scoped_items(speaker=owner)
+                if _is_cluster_active_at(events.clusters.get(it.scope_cluster_id), query_day,
+                                         default_window_days=self.cfg.hparams.default_bounded_window_days)
+            ]
+            for fact in pool:
+                if not rule.item.valid_start_day < fact.valid_start_day <= query_day:
+                    continue
+                if fact.embedding is None or not fact.leaf_ids or prerequisite(fact.stmt):
+                    continue
+                sim = cosine_sim(query, fact.embedding)
+                if sim >= 0.55:
+                    matches.append((sim, rule.item.item_id, fact))
+        evidence = {}
+        seen = set()
+        for _, rule_id, fact in sorted(matches, key=lambda match: -match[0]):
+            source = tuple(fact.leaf_ids)
+            if source in seen:
+                continue
+            seen.add(source)
+            evidence.setdefault(rule_id, []).append(fact)
+            if len(seen) == 3:
+                break
+        return tuple(replace(entry, condition_evidence=tuple(evidence[entry.item.item_id]))
+                     if entry.item.item_id in evidence else entry for entry in primary)
+
+    def _mark_overridden(self, primary, scopes, nli):
+        if not scopes or nli is None:
+            return primary
+        candidates = [(entry, scoped) for entry in primary for scoped in scopes
+                      if entry.item.speaker == scoped.item.speaker
+                      and entry.item.valid_start_day <= scoped.item.valid_start_day
+                      and entry.item.embedding is not None and scoped.item.embedding is not None
+                      and cosine_sim(entry.item.embedding, scoped.item.embedding) >= 0.45]
+        if not candidates:
+            return primary
+        scores = nli.score_pairs([(sc.item.stmt, entry.item.stmt) for entry, sc in candidates])
+        displaced = {entry.item.item_id for (entry, _), (_, contra) in zip(candidates, scores, strict=True)
+                     if contra >= self.cfg.hparams.tau_nli}
+        return tuple(replace(entry, tag='TEMPORARILY OVERRIDDEN') if entry.item.item_id in displaced
+                     else entry for entry in primary)
+
     def _soft_unpartitioned_fallback(
         self,
         question: str,
@@ -618,7 +680,7 @@ class DualRetriever:
         lines = ['[MIXED MEMORY CONTEXT]']
         for entry in top_entries:
             lines.append(f'- ({entry.item.speaker}, {entry.item.status}): {entry.item.stmt}')
-            for patch in entry.item.constraints:
+            for patch in self._at_checkpoint(entry.item, query_day).constraints:
                 lines.append(f'  [CONSTRAINT]: {patch.constraint_text}')
         return RetrievalResult(
             question=question,
@@ -701,9 +763,8 @@ class DualRetriever:
             ):
                 spk_ok = (not mentioned_speakers) or (sc_item.speaker in mentioned_speakers)
                 rel_ok = (
-                    (not act_embs_pre)
-                    or (cos_val + lex_b) >= max(0.0, peak_active_cos - 0.24)
-                    or lex_b > 0.0
+                    cos_val >= 0.45
+                    and cos_val + lex_b >= max(0.50, peak_active_cos - 0.16)
                 )
                 if spk_ok and rel_ok:
                     # Eq. (12): + delta_scope boost for active in-window temporary overrides
@@ -766,7 +827,7 @@ class DualRetriever:
         turn_siblings_map: Dict[Tuple[int, str, str], List[ScoredMemoryEntry]] = {}
 
         cand_actives = [
-            it for it in tree.active_items(speaker=speaker_filter)
+            self._at_checkpoint(it, query_day) for it in tree.active_items(speaker=speaker_filter)
             if it.valid_start_day <= query_day + 1e-6
         ]
         q_arr = np.asarray(q_vec, dtype=np.float32)
@@ -917,6 +978,9 @@ class DualRetriever:
         distinct = {entry.item.item_id: entry for entry in candidates}
         selected_baseline = _dedup_scored_entries(tuple(distinct.values()), budget)
 
+        selected_baseline = self._condition_hops(selected_baseline, tree, events, query_day)
+        selected_baseline = self._mark_overridden(selected_baseline, selected_scoped, events.nli_scorer)
+
         # 3. Historical Slice Routing (Archived items + explicit past notes):
         archived_entries: List[ScoredMemoryEntry] = []
         if is_hist:
@@ -995,6 +1059,7 @@ class DualRetriever:
 
         # Block 2: [ACTIVE BASELINE] — current baseline facts + P_leaf source turns + ConstraintPatches
         base_lines = ['[ACTIVE BASELINE]']
+        baseline_ids = {entry.item.item_id for entry in active_baseline}
         emitted_turns: set[Tuple[int, str]] = set()
         unsafe_set = unsafe_turn_keys if unsafe_turn_keys is not None else set()
         if active_baseline:
@@ -1003,7 +1068,16 @@ class DualRetriever:
                 item_dt = (t0 + timedelta(days=float(it.valid_start_day))) if t0 is not None else None
                 spoken_str = _format_day(it.valid_start_day, t0)
                 rendered_stmt = _annotate_deictic_dates(it.stmt, item_dt)
-                base_lines.append(f'- ({it.speaker}, {it.domain}, recorded {spoken_str}): {rendered_stmt}')
+                label = '[TEMPORARILY OVERRIDDEN] ' if entry.tag == 'TEMPORARILY OVERRIDDEN' else ''
+                base_lines.append(f'- {label}({it.speaker}, {it.domain}, recorded {spoken_str}): {rendered_stmt}')
+                for fact in entry.condition_evidence:
+                    sources = dict.fromkeys(tree.leaves[lid].dia_id if tree and lid in tree.leaves else lid
+                                            for lid in fact.leaf_ids)
+                    day = _format_day(fact.valid_start_day, t0)
+                    # A primary hit already renders its statement. Reference it by recording
+                    # date and source instead of feeding the same text to the Reader twice.
+                    detail = '' if fact.item_id in baseline_ids else f': {fact.stmt}'
+                    base_lines.append(f'  [Later premise evidence, {day}, source {", ".join(sources)}]{detail}')
                 if rank_idx < 18 and not it.constraints:
                     for sid, did, t_day, raw_turn in _resolve_safe_source_turns(
                         it,

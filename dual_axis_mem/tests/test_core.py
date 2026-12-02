@@ -994,7 +994,10 @@ def test_bounded_temporary_window_robustness_locomo_dates_and_null_fallbacks():
     assert cl.end_day == pytest.approx(session_day + cfg.hparams.default_bounded_window_days, abs=1e-6)
 
     # Active at +3 days, cleanly hard-masked at +8 days (no NoneType error anywhere)
-    res_active = retriever.retrieve('Where is Maria staying?', session_day + 3.0, tree, events)
+    # This test isolates time masking. An unrelated hash-based mock embedding
+    # carries no semantic signal for these paraphrases.
+    res_active = retriever.retrieve('Where is Maria staying?', session_day + 3.0, tree, events,
+                                    query_embedding=vague_leaf.embedding)
     assert len(res_active.scoped_overrides) == 1
     res_expired = retriever.retrieve('Where is Maria staying now?', session_day + 8.0, tree, events)
     assert len(res_expired.scoped_overrides) == 0
@@ -2074,3 +2077,84 @@ def test_uniform_baseline_render_budget_preserves_named_detail():
         tree.items[key].embedding = _basis_vec(int(key)+1, 32)
     ret = DualRetriever(cfg).retrieve('Which instrument?', 3, tree, events, query_embedding=vec)
     assert len(ret.active_baseline) == 8
+
+
+def test_conditional_second_hop_observes_subject_checkpoint_and_provenance():
+    from dual_retriever import ScoredMemoryEntry
+
+    query = _basis_vec(0)
+    class Encoder:
+        def encode_query(self, texts):
+            assert texts == ['the seal is verified']
+            return [query]
+    tree = TemporalTree()
+    cfg = get_config()
+    events = EventHierarchy(cfg)
+    reader = DualRetriever(cfg, embedder=Encoder())
+    rule = _budget_item('rule', 'Ivo', 'Ivo may proceed if the seal is verified.', query)
+    baseline = (ScoredMemoryEntry(rule, 1, 1),)
+    for key, day, owner in [('late', 3, 'Ivo'), ('future', 8, 'Ivo'), ('early', 0, 'Ivo'), ('other', 2, 'Una')]:
+        tree.items[key] = _budget_item(key, owner, 'Verification completed.', query).model_copy(
+            update={'valid_start_day': day, 'leaf_ids': [key]})
+    tree.scoped_items['temporary'] = tree.items['late'].model_copy(update={
+        'item_id': 'temporary', 'leaf_ids': ['temp-source'], 'scope_cluster_id': 'scope'})
+    events.clusters['scope'] = EventCluster(cluster_id='scope', centroid=query, domain='general',
+                                            boundary_type='Bounded_Temporary', start_day=2, end_day=4)
+    for day, expected in [(4, {'late', 'temporary'}), (5, {'late'})]:
+        output = reader._condition_hops(baseline, tree, events, day)
+        assert {it.item_id for it in output[0].condition_evidence} == expected
+        context = reader.format_partitioned_context(query_day=day, scoped_overrides=[], active_baseline=output,
+                                                    archived_history=[], tree=tree)
+        assert 'source late' in context
+    ordinary = (ScoredMemoryEntry(tree.items['late'], 1, 1),)
+    assert reader._condition_hops(ordinary, tree, events, 5) is ordinary
+
+
+def test_conditional_premise_entailment_and_bounded_patch_lifetime():
+    cfg = get_config()
+    vec = _basis_vec(0)
+    tree = TemporalTree()
+    leaf = AtomicLeaf(leaf_id='event', speaker='Ivo', text='Ivo is away abroad for four days.',
+                      timestamp_days=2, session_id=2, dia_id='D2:1', embedding=vec, certainty_label='Factual_Action')
+    nli = RuleMockNLI(default_score=(0.98, 0.0))
+    events = EventHierarchy(cfg, nli_scorer=nli)
+    gate = BeliefGate(cfg, tree, events, nli_scorer=nli)
+    tree.items['rule'] = _budget_item('rule', 'Ivo', 'Ivo may delegate if Ivo is abroad.', vec)
+    tree.items['other'] = _budget_item('other', 'Ivo', 'Ivo collects stamps.', vec)
+    cluster = EventCluster(cluster_id='scope', domain='general', centroid=vec, start_day=2, end_day=6,
+                           boundary_type='Bounded_Temporary', leaf_ids=['event'])
+    from event_hierarchy import EventAttachResult
+    async def attach(*args, **kwargs):
+        return EventAttachResult(cluster, 1.0, True, False)
+    events.ingest_leaf = attach
+    events.clusters[cluster.cluster_id] = cluster
+    log = asyncio.run(gate.process_leaf(leaf))
+    assert log.trigger_b and len(log.patch_ids) == 1
+    assert not tree.items['other'].constraints
+    assert [(leaf.text, 'Ivo is abroad')] in nli.calls
+    reader = DualRetriever(cfg)
+    for day, visible in [(1, False), (2, True), (6, True), (7, False)]:
+        ret = reader.retrieve('Can Ivo delegate?', day, tree, events, query_embedding=vec)
+        assert ('[ACTIVE CONSTRAINT FROM EVENT' in ret.formatted_context) == visible
+
+
+def test_override_admits_relevant_topic_and_marks_only_contradiction():
+    cfg = get_config()
+    vec = _basis_vec(0)
+    nli = RuleMockNLI(rules=[('only vertically', 'only horizontally', (0.01, 0.98))])
+    reader = DualRetriever(cfg)
+    tree = TemporalTree()
+    events = EventHierarchy(cfg, nli_scorer=nli)
+    for key, statement, embedding in [('base', 'Ivo measures only horizontally.', vec),
+                                       ('compatible', 'Ivo labels the measurements.', _vec_with_cosine(vec, .80, 1))]:
+        tree.items[key] = _budget_item(key, 'Ivo', statement, embedding)
+    for key, text, emb in [('on', 'Ivo measures only vertically.', vec),
+                            ('off', 'Ivo inventories folders.', _basis_vec(2))]:
+        tree.scoped_items[key] = _budget_item(key, 'Ivo', text, emb).model_copy(
+            update={'scope_cluster_id': 'window', 'valid_start_day': 2})
+    events.clusters['window'] = EventCluster(cluster_id='window', domain='general', centroid=vec,
+                                              start_day=2, end_day=4, boundary_type='Bounded_Temporary')
+    result = reader.retrieve('How does Ivo measure?', 3, tree, events, query_embedding=vec)
+    assert [e.item.item_id for e in result.scoped_overrides] == ['on']
+    assert [e.item.item_id for e in result.active_baseline if e.tag == 'TEMPORARILY OVERRIDDEN'] == ['base']
+    assert result.formatted_context.count('[TEMPORARILY OVERRIDDEN]') == 1

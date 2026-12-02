@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 from pydantic import BaseModel, ConfigDict, Field
 
 try:
+    from .condition_rules import prerequisite
     from .config import DualAxisConfig
     from .event_hierarchy import (
         CANONICAL_DOMAINS,
@@ -33,6 +34,7 @@ try:
     )
     from .stage1_preprocess import AsyncLLMClient, EmbeddingEncoder, ensure_l2_normalized
 except ImportError:
+    from condition_rules import prerequisite
     from config import DualAxisConfig
     from event_hierarchy import (
         CANONICAL_DOMAINS,
@@ -255,14 +257,11 @@ def build_ripple_probe_messages(
     n_probes: int,
 ) -> List[Dict[str, str]]:
     sys_msg = (
-        f'Given a major permanent life shift for {speaker} in domain "{cluster_domain}", '
-        f'generate {n_probes} concrete declarative constraint statements describing what '
-        'other-domain ongoing habits, daily routines, rules/contracts, location or distance references, '
-        'future meetup/travel plans, time availability, routines or counts of owned things, or diet '
-        'choices would now be restricted, invalidated, or updated by this event. Preserve exact entity '
-        'names (people, places, substances) from the event and phrase each probe as an explicit '
-        'restriction/invalidation statement so NLI contradiction against incompatible old baselines '
-        'is clear. Return strict JSON {"probes": [...]}.'
+        f'Given a confirmed state change for {speaker} in domain "{cluster_domain}", '
+        f'generate {n_probes} declarative probes about its necessary cross-domain effects. '
+        'Describe concrete incompatibilities or newly satisfied prerequisites. Preserve affected '
+        'subjects, entities, time limits and polarity. Do not invent entitlements or prior rules. '
+        'Return strict JSON {"probes": [...]}.'
     )
     user_msg = f'Event summary: {cluster_summary}\nLatest statement: {trigger_text}'
     return [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user_msg}]
@@ -274,6 +273,7 @@ def build_constraint_materialization_messages(
     target_item: AtomicSummaryItem,
     *,
     event_speaker: str,
+    bounded_absence: bool = False,
 ) -> List[Dict[str, str]]:
     sys_msg = (
         'Determine whether the major life event imposes a direct, concrete, undeniable '
@@ -301,6 +301,19 @@ def build_constraint_materialization_messages(
         'invent unstated permissions or measurements. '
         'When false, set "constraint_text" to "". Return compact single-line JSON.'
     )
+    if bounded_absence:
+        sys_msg += (' For this finite change of location, require that the old activity actually '
+                    'needs the affected subject physically present. Limit any consequence to the stated window.')
+    condition = prerequisite(target_item.stmt)
+    if condition:
+        sys_msg += (
+            f' The stated prerequisite is "{condition}". A patch can also apply if the confirmed '
+            'event directly establishes that prerequisite. Identify the applicable branch using '
+            'the original polarity, including exceptions and termination conditions. Describe '
+            'only what the rule permits or requires, without claiming the action took place.'
+        )
+    else:
+        sys_msg += ' Do not infer activation or permission for an unconditional baseline.'
     user_msg = (
         f'Major event ({event_speaker}): {cluster_summary} ({trigger_text})\n'
         f'Existing baseline statement ({target_item.speaker}, {target_item.domain}): {target_item.stmt}'
@@ -342,6 +355,10 @@ _ENTITY_STOPWORDS = frozenset({
     'into', 'about', 'after', 'before', 'last',
     'week', 'ago', 'two', 'new', 'very', 'much', 'lots', 'some', 'more', 'most', 'also', 'just',
 })
+_ABSENCE_RE = re.compile(
+    r"\b(?:away|abroad|absent|out of town|elsewhere|travel(?:ling|ing|led|ed)?|"
+    r"staying (?:at|in|with)|depart(?:ing|ed)?)\b", re.I,
+)
 _OBJECTIVE_SHIFT_CUE_RE = re.compile(
     r'\b(?:diagnosed|allergy|allergic|banned|closed\s+for\s+good|from\s+[A-Z][a-z]+\s+\d+|'
     r'through\s+[A-Z][a-z]+\s+\d+)\b',
@@ -1146,13 +1163,23 @@ class BeliefGate:
         else:
             scored_contra = [1.0] * len(nli_fwd)
 
+        # Only the observed event may establish a rule premise. A generated probe is
+        # a retrieval cue and cannot supply evidence of an enabling state change.
+        premises = {i: prerequisite(cross_domain_items[i].stmt) for i, _, _ in candidate_pairs}
+        premise_pairs = [(i, clause) for i, clause in premises.items() if clause]
+        entailed = {}
+        if premise_pairs and self._nli is not None:
+            scores = self._nli.score_pairs([(leaf.text, clause) for _, clause in premise_pairs])
+            entailed = {i: probs[0] for (i, _), probs in zip(premise_pairs, scores, strict=True)
+                        if probs[0] >= self.cfg.hparams.tau_nli}
+
         best_by_item: Dict[int, Tuple[float, int]] = {}
         for (i_idx, p_idx, c_val), p_contra in zip(candidate_pairs, scored_contra):
             item_tokens = self._entity_tokens(cross_domain_items[i_idx].stmt)
             shares_entity = bool(event_tokens & item_tokens)
             # Symmetric Eq. (11) with implicit-consequence floor when a probe aligns strongly
             # (c_val >= 0.52) with an entity-linked ongoing baseline where literal NLI is neutral.
-            r_nli = c_val * float(p_contra)
+            r_nli = c_val * max(float(p_contra), entailed.get(i_idx, 0.0))
             r_implicit = (0.80 * c_val) if (shares_entity and c_val >= 0.52 and self._llm is not None) else 0.0
             r_val = float(min(1.0, max(0.0, r_nli, r_implicit)))
             prev = best_by_item.get(i_idx)
@@ -1191,7 +1218,8 @@ class BeliefGate:
                     0,
                 )
             mat_msgs = build_constraint_materialization_messages(
-                summary_text, turn_event_text, item, event_speaker=leaf.speaker
+                summary_text, leaf.text if cluster.is_bounded else turn_event_text, item,
+                event_speaker=leaf.speaker, bounded_absence=cluster.is_bounded
             )
             mat_resp = await self._llm.complete_json(
                 mat_msgs,
@@ -1236,6 +1264,8 @@ class BeliefGate:
                 source_cluster_id=cluster.cluster_id,
                 constraint_text=constraint_text,
                 created_day=leaf.timestamp_days,
+                valid_from_day=cluster.start_day if cluster.is_bounded else None,
+                valid_until_day=cluster.end_day if cluster.is_bounded else None,
                 probe_query=probes[best_p_idx],
                 ripple_score=r_score,
                 embedding=patch_emb,
@@ -1591,13 +1621,19 @@ class BeliefGate:
 
         # Step 4: Channel B — Independent Cross-Cluster Implicit Ripple Gate (Eq. 4 & §3.5).
         # Bypasses NLI conflict gate completely when enable_channel_b=True.
+        bounded_absence = (
+            is_bounded and cluster.end_day is not None
+            and cluster.end_day >= cluster.start_day + 1
+            and leaf.timestamp_days <= cluster.end_day
+            and bool(_ABSENCE_RE.search(leaf.text))
+        )
         trigger_b = bool(
             self.cfg.evolution.enable_event_axis
             and self.cfg.evolution.enable_ripple
             and not turn_quarantined_vent
             and not other_speaker_subject
             and cluster is not None
-            and cluster.boundary_type == self.cfg.hparams.channel_b_boundary_type
+            and (cluster.boundary_type == self.cfg.hparams.channel_b_boundary_type or bounded_absence)
             and leaf.certainty_label == 'Factual_Action'
             and leaf.certainty_score >= self.cfg.hparams.m_fact
             and (self.cfg.evolution.enable_channel_b or route == 'REVISE')

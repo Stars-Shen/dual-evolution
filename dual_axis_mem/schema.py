@@ -125,6 +125,13 @@ class ConstraintPatch(_Model):
     source_cluster_id: str = Field(min_length=1)  # Permanent_Shift cluster ID that triggered it
     constraint_text: str = Field(min_length=1)  # concrete natural-language constraint description
     created_day: float = Field(ge=0.0)  # effective timestamp
+    valid_from_day: Optional[float] = None
+    valid_until_day: Optional[float] = None
+
+    def applies_at(self, day: float) -> bool:
+        start = self.created_day if self.valid_from_day is None else max(self.created_day, self.valid_from_day)
+        return start <= day and (self.valid_until_day is None or day <= self.valid_until_day)
+
     probe_query: Optional[str] = None  # optional Q_probe(C_k) query that hit the target item
     ripple_score: Optional[float] = None  # optional Eq. 11 R(C_k, h)
     embedding: Optional[List[float]] = None  # optional e(stmt + constraint_text) for read-time recall
