@@ -1933,6 +1933,8 @@ def test_no_devset_hardcoding_in_source_and_prompts():
         'scented', 'fellowship', 'creek', 'trail distance', 'no-dogs', 'band gig',
         'two dogs', 'three dogs', 'mile from', 'pineapple', 'banana', 'sorbet',
         'metal detector', 'skateboard', 'poetry', 'yoga',
+        '21 december 2022', 'around august 2022', 'in 2013',
+        'the summer of 2022', 'the weekend before 22 july 2023',
     ]
     ds = pkg.parent / 'locomo3_minidev_v3.json'
     if ds.is_file():
@@ -1945,9 +1947,32 @@ def test_no_devset_hardcoding_in_source_and_prompts():
     for py in pkg.glob('*.py'):
         text = py.read_text(encoding='utf-8').lower()
         for tok in set(forbidden):
-            if re.search(rf'(?<![a-z]){re.escape(tok)}(?![a-z])', text):
+            if re.search(rf'(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])', text):
                 offenders.append((py.name, tok))
     assert not offenders, f'dev-set hardcoding found: {offenders}'
+
+    # Also verify no date-format example quoted in build_reader_messages coincides with any
+    # reference answer in locomo3_source.json.
+    src_ds = pkg.parent / 'locomo3_source.json'
+    if src_ds.is_file():
+        from dual_retriever import RetrievalResult, build_reader_messages
+        dummy = RetrievalResult(
+            question='When?', query_day=0.0, is_historical=False,
+            scoped_overrides=(), active_baseline=(), archived_history=(), formatted_context='',
+        )
+        sys_prompt = build_reader_messages('When?', dummy)[0]['content']
+        m_eg = re.search(r'\(e\.g\. ([^)]+)\)', sys_prompt)
+        assert m_eg is not None
+        date_examples = [s.lower() for s in re.findall(r'"([^"]+)"', m_eg.group(1))]
+        assert date_examples
+        ref_answers = {
+            str(qa['answer']).strip().lower()
+            for conv in json.loads(src_ds.read_text(encoding='utf-8'))
+            for qa in conv.get('qa', [])
+            if 'answer' in qa
+        }
+        leaked_dates = [ex for ex in date_examples if ex in ref_answers]
+        assert not leaked_dates, f'Reader date examples coincide with LoCoMo answers: {leaked_dates}'
 
 
 def _budget_item(item_id, speaker, statement, vector):
